@@ -5,7 +5,7 @@ import { registryName } from "@www/lib/registry";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://trynearby-ds.vercel.app"),
+  metadataBase: new URL("https://trynearby-ds.agencidev.com"),
   title: { default: `${registryName} design system`, template: `%s | ${registryName} design system` },
   description: `Tokens, the pin, the chalk rings, the drawings and every component for building ${registryName} interfaces, pages and assets.`,
   icons: { icon: [{ url: "/trynearby-ds/logo/favicon.svg", type: "image/svg+xml" }, { url: "/trynearby-ds/icons/favicon-32.png", sizes: "32x32" }], apple: "/trynearby-ds/icons/apple-touch-icon.png" },

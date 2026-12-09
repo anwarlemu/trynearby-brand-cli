@@ -2,7 +2,7 @@
   "name": "TryNearby",
   "bin": "trynearby-ds",
   "source": "github:anwarlemu/trynearby-brand-cli#release",
-  "registryUrl": "https://trynearby-ds.vercel.app",
+  "registryUrl": "https://trynearby-ds.agencidev.com",
   "site": "https://www.trynearby.com",
   "reference": "https://trynearby-hero-preview.vercel.app",
   "domain": "trynearby.com",

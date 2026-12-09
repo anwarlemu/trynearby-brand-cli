@@ -11,7 +11,8 @@ import styles from 'virtual:tw'
 // viewport, in the top layer. `open` (reflected) with `open-change`; close() closes it.
 
 // Button.tsx's classes for a small secondary button, in its order.
-const TRIGGER = 'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control whitespace-nowrap select-none transition-[background-color,color] duration-150 ease-standard disabled:cursor-not-allowed disabled:bg-action-disabled disabled:text-action-disabled-fg h-control-sm gap-1.5 type-ui px-4 bg-action-secondary text-action-secondary-fg hover:not-disabled:text-action-secondary-fg-hover active:not-disabled:text-action-press-ink active:transition-none'
+// The small secondary button's classes, written out so this element's styles include them (button.ts buttonClasses).
+const TRIGGER = 'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control whitespace-nowrap select-none transition-[background-color,color,box-shadow,translate] duration-150 ease-out disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none h-control-sm gap-2 border-2 type-label px-4 border-edge-strong bg-action-secondary text-action-secondary-fg shadow-ds-control hover:not-disabled:bg-action-secondary-hover hover:not-disabled:shadow-ds-control-hover active:not-disabled:shadow-ds-control-press hover:not-disabled:-translate-x-px hover:not-disabled:-translate-y-px active:not-disabled:translate-x-0.5 active:not-disabled:translate-y-0.5 motion-reduce:hover:not-disabled:translate-none active:transition-none'
 
 /**
  * @summary A panel for any content, opened from a button.

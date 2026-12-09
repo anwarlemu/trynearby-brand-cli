@@ -7,7 +7,7 @@ interfaces and assets on brand. How it looks traces to trynearby.com (its source
 branch pages/first-sketches: styles/tokens.css, controls.css, forms.css and public/illustrations);
 `brand/site-coverage.md` maps every part to its source. Anything else is an error, never a guess.
 
-Library site: https://trynearby-ds.vercel.app (the `apps/www` Next.js app in this repository).
+Library site: https://trynearby-ds.agencidev.com (the `apps/www` Next.js app in this repository).
 
 ## Use it in an app
 

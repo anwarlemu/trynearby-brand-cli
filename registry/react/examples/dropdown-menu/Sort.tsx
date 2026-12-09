@@ -10,7 +10,7 @@ export default function Sort() {
   const [order, setOrder] = useState('Newest')
   return (
     <div className="flex h-56 w-full items-start justify-center pt-2">
-      <DropdownMenu label="Sort restaurants" width="200px" trigger={<><span>Sort: {order}</span><ChevronDown size={16} strokeWidth={1.5} aria-hidden="true" /></>}>
+      <DropdownMenu label="Sort restaurants" width="200px" trigger={<><span>{`Sort: ${order}`}</span><ChevronDown size={16} strokeWidth={1.5} aria-hidden="true" /></>}>
         {orders.map((o) => (
           <MenuItem key={o} role="menuitemradio" aria-checked={o === order} onSelect={() => setOrder(o)}>
             <span className="min-w-0 flex-1 truncate">{o}</span>
