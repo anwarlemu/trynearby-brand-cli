@@ -1,0 +1,308 @@
+{
+  "name": "site-header",
+  "title": "Site header",
+  "type": "registry:ui",
+  "group": "site",
+  "description": "The site's bar: the lockup, a divider and menus that drop a white panel in a drawn ink outline (links over a peach drawing), quiet links and the small dark button; a hairline under it once the page scrolls, and one list behind a toggle on phones.",
+  "use_for": "The top of every marketing page.",
+  "never": [
+    "A second dark button: one loud call, the rest quiet",
+    "Moving the bar or its links on hover: color and a skeleton fill only",
+    "A panel without its outline"
+  ],
+  "source": "components/sections/Nav.tsx and styles/nav.css: a 68px bar, the 28px lockup, a 1 by 24 divider in line-strong, 16px triggers and links in ink-soft (40px, 8px radius, the skeleton fill under the pointer and while open), the panel (2px ink, the wide drawn corner, the soft lift), items with a Parkinsans title over a 13px line, the peach art panel, and the small .btn-ink.",
+  "body": "",
+  "requires": [
+    "button",
+    "logo"
+  ],
+  "dependencies": [
+    "lucide-react@0.479.0"
+  ],
+  "files": [
+    {
+      "path": "react/components/site/SiteHeader.tsx",
+      "content": "'use client'\nimport { useEffect, useRef, useState } from 'react'\nimport { ChevronDown, Menu, X } from 'lucide-react'\nimport { Logo } from '@/react/components/visuals/Logo'\nimport { Button } from '@/react/components/ui/Button'\nimport { cn } from '@/react/lib/cn'\n\n// The site's bar (components/sections/Nav.tsx, styles/nav.css): 68px on the cream page, an ink line under it once the\n// page scrolls. Left: the 28px lockup, a short divider, then menus (16px, soft ink, a skeleton fill under the pointer\n// and while open) that drop a white panel in a 2px ink outline with the drawn corner and a soft lift: a list of links\n// (a Parkinsans title over a 13px line) beside a peach panel with a drawing. Right: quiet links, a divider, and the small\n// dark button. Under 768 the menus and links fold into a toggle that opens them as one list under the bar. The chevron\n// turns while its menu is open; nothing else moves.\nexport interface SiteHeaderLink {\n  label: string\n  href: string\n  /** One line under the label, in a menu. */\n  description?: string\n}\n\nexport interface SiteHeaderMenu {\n  label: string\n  links: SiteHeaderLink[]\n  /** A drawing beside the links (brand/art name), on peach. */\n  art?: string\n}\n\nexport interface SiteHeaderProps {\n  /** Menus, left of the bar. */\n  menus?: SiteHeaderMenu[]\n  /** Quiet links, right. */\n  links?: SiteHeaderLink[]\n  /** The dark button, right. */\n  primary?: SiteHeaderLink\n  /** Where the lockup goes. */\n  homeHref?: string\n  /** Where the drawings are served (the brand's asset base). */\n  artBase?: string\n  /** Pinned to the top of the window, an ink line arriving as the page scrolls under it. */\n  fixed?: boolean\n  className?: string\n}\n\nconst LINK = 'inline-flex h-control-sm items-center rounded-field px-3 type-ui text-fg-soft whitespace-nowrap transition-[background-color,color] duration-150 ease-out hover:bg-action-ghost-hover hover:text-fg active:text-fg active:transition-none'\n\nexport function SiteHeader({ menus = [], links = [], primary, homeHref = '/', artBase = '/trynearby-ds/art', fixed = false, className }: SiteHeaderProps) {\n  const [open, setOpen] = useState<number | null>(null)\n  const [phone, setPhone] = useState(false)\n  const [scrolled, setScrolled] = useState(false)\n  const root = useRef<HTMLElement>(null)\n  useEffect(() => {\n    if (!fixed) return\n    const read = () => setScrolled(window.scrollY > 8)\n    read()\n    window.addEventListener('scroll', read, { passive: true })\n    return () => window.removeEventListener('scroll', read)\n  }, [fixed])\n  useEffect(() => {\n    if (open === null && !phone) return\n    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(null); setPhone(false) } }\n    const onDown = (e: PointerEvent) => { if (root.current && !e.composedPath().includes(root.current)) setOpen(null) }\n    window.addEventListener('keydown', onKey)\n    window.addEventListener('pointerdown', onDown)\n    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('pointerdown', onDown) }\n  }, [open, phone])\n  return (\n    <header ref={root} data-ds=\"site-header\" data-scrolled={scrolled ? 'true' : 'false'} className={cn('z-30 w-full border-b bg-surface transition-[border-color] duration-200 ease-out', scrolled ? 'border-edge' : 'border-transparent', fixed ? 'fixed inset-x-0 top-0' : 'relative', className)}>\n      <div className=\"mx-auto flex h-(--ds-size-header) w-full max-w-(--ds-layout-page) items-center gap-6 px-(--ds-layout-gutter)\">\n        <a href={homeHref} aria-label=\"Home\" className=\"flex shrink-0 items-center\" onClick={() => setPhone(false)}>\n          <Logo variant=\"horizontal\" height={28} />\n        </a>\n        {menus.length > 0 && <span aria-hidden=\"true\" className=\"h-6 w-px bg-edge-surface max-md:hidden\" />}\n        <nav aria-label=\"Sections\" className=\"flex items-center gap-1 max-md:hidden\">\n          {menus.map((m, i) => (\n            <div key={m.label} className=\"relative\">\n              <button type=\"button\" aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)} className={cn(LINK, 'cursor-pointer gap-1 pr-2', open === i && 'bg-action-ghost-hover text-fg')}>\n                {m.label}\n                <ChevronDown aria-hidden=\"true\" size={16} strokeWidth={2} className={cn('transition-transform duration-200 ease-out motion-reduce:transition-none', open === i && 'rotate-180')} />\n              </button>\n              {open === i && (\n                <div className=\"ds-header-panel absolute top-full left-0 mt-2 flex w-max gap-1 rounded-container border-2 border-edge-strong bg-surface-raised p-1 shadow-ds-float\">\n                  <ul className=\"grid w-80 content-start gap-1 p-1\">\n                    {m.links.map((l) => (\n                      <li key={l.href}>\n                        <a href={l.href} className=\"grid gap-0.5 rounded-field p-3 transition-[background-color] duration-150 ease-out hover:bg-action-ghost-hover\">\n                          <span className=\"type-label text-fg\">{l.label}</span>\n                          {l.description && <span className=\"type-caption text-fg-soft\">{l.description}</span>}\n                        </a>\n                      </li>\n                    ))}\n                  </ul>\n                  {m.art && (\n                    <div className=\"flex w-56 items-end justify-center rounded-field bg-surface-peach p-6\">\n                      <img src={`${artBase}/${m.art}.svg`} alt=\"\" className=\"h-auto w-full\" />\n                    </div>\n                  )}\n                </div>\n              )}\n            </div>\n          ))}\n        </nav>\n        <div className=\"ml-auto flex items-center gap-2\">\n          {links.map((l, i) => (\n            <span key={l.href} className=\"flex items-center gap-2 max-md:hidden\">\n              {i > 0 && <span aria-hidden=\"true\" className=\"h-6 w-px bg-edge-surface\" />}\n              <a href={l.href} className={LINK}>{l.label}</a>\n            </span>\n          ))}\n          {primary && <Button href={primary.href} size=\"sm\" className=\"ml-4 max-md:ml-0\">{primary.label}</Button>}\n          {(menus.length > 0 || links.length > 0) && (\n            <div className=\"flex md:hidden\">\n              <Button variant=\"ghost\" size=\"sm\" icon aria-expanded={phone} aria-label={phone ? 'Close menu' : 'Menu'} onClick={() => setPhone(!phone)}>\n                {phone ? <X aria-hidden=\"true\" size={20} strokeWidth={2} /> : <Menu aria-hidden=\"true\" size={20} strokeWidth={2} />}\n              </Button>\n            </div>\n          )}\n        </div>\n      </div>\n      {phone && (\n        <nav aria-label=\"Menu\" className=\"ds-header-panel border-t border-edge bg-surface px-(--ds-layout-gutter) pt-2 pb-6 md:hidden\">\n          {menus.map((m) => (\n            <div key={m.label} className=\"border-b border-edge py-4\">\n              <p className=\"type-heading-4 text-fg\">{m.label}</p>\n              <ul className=\"mt-2 grid gap-1\">\n                {m.links.map((l) => <li key={l.href}><a href={l.href} className={cn(LINK, 'w-full')}>{l.label}</a></li>)}\n              </ul>\n            </div>\n          ))}\n          <ul className=\"grid gap-1 pt-4\">\n            {links.map((l) => <li key={l.href}><a href={l.href} className={cn(LINK, 'w-full')}>{l.label}</a></li>)}\n          </ul>\n        </nav>\n      )}\n      <style href=\"ds-site-header\" precedence=\"ds\">{css}</style>\n    </header>\n  )\n}\n\nexport default SiteHeader\n\nconst css = `\n@media (prefers-reduced-motion: no-preference) { .ds-header-panel { animation: ds-header-in var(--ds-duration-enter) var(--ds-easing-out); } }\n@keyframes ds-header-in { from { opacity: 0; transform: translateY(-4px); } }\n`\n"
+    },
+    {
+      "path": "lib/pages/chrome.ts",
+      "content": "// The site's bar and footer content, shared by every page template in both flavors. The brand's own words; replace\n// them with yours when a page is installed.\nexport const HEADER = {\n\tmenus: [\n\t\t{ label: 'For restaurants', art: 'owner-waving', links: [\n\t\t\t{ label: 'How it works', href: '#how', description: 'Local creators visit, film and post, every month.' },\n\t\t\t{ label: 'Results', href: '#results', description: 'What changed for owners once their neighbors posted.' },\n\t\t\t{ label: 'Pricing', href: '#pricing', description: 'One plan, everything included.' },\n\t\t] },\n\t\t{ label: 'For creators', art: 'hand-filming', links: [\n\t\t\t{ label: 'Become a creator', href: '/creators', description: 'Free to join, no follower minimum.' },\n\t\t\t{ label: 'Rewards', href: '/creators#rewards', description: 'Points and prizes for every visit.' },\n\t\t] },\n\t],\n\tlinks: [{ label: 'Refer a restaurant', href: '/refer' }, { label: 'Log in', href: '/login' }],\n\tprimary: { label: 'Get started', href: '/signup' },\n}\n\nexport const FOOTER = {\n\tabout: 'Local creators for local businesses. Neighbors film the spots near them, and their neighbors walk in.',\n\tcolumns: [\n\t\t{ title: 'For restaurants', links: [{ label: 'How it works', href: '#how' }, { label: 'Results', href: '#results' }, { label: 'Pricing', href: '#pricing' }, { label: 'Cities', href: '/cities' }, { label: 'Refer a restaurant', href: '/refer', badge: 'Get $500' }, { label: 'Questions', href: '#questions' }] },\n\t\t{ title: 'For creators', links: [{ label: 'Become a creator', href: '/creators' }, { label: 'Rewards', href: '/creators#rewards' }, { label: 'Sign up free', href: '/creators#join' }] },\n\t\t{ title: 'Company', links: [{ label: 'Log in', href: '/login' }, { label: 'Contact us', href: '#ask' }] },\n\t],\n\tsocial: [{ label: 'Instagram', href: '#' }, { label: 'TikTok', href: '#' }],\n\tlegal: [{ label: '© 2026 TryNearby', href: '#' }, { label: 'Privacy policy', href: '/privacy' }, { label: 'Terms of service', href: '/terms' }],\n\tstreet: ['noodle-bar', 'taco-truck', 'creator', 'cafe'],\n}\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Bar",
+      "label": "The bar",
+      "center": false,
+      "half": false,
+      "bleed": true,
+      "path": "react/examples/site-header/Bar.tsx",
+      "content": "import { SiteHeader } from '@/react/components/site/SiteHeader'\n// The bar as the site sets it: two menus, two quiet links and the dark button. Open a menu to see its panel.\n\nconst menus = [\n  { label: 'For restaurants', art: 'owner-waving', links: [\n    { label: 'How it works', href: '#', description: 'Local creators visit, film and post, every month.' },\n    { label: 'Results', href: '#', description: 'What changed for owners once their neighbors posted.' },\n    { label: 'Pricing', href: '#', description: 'One plan, everything included.' },\n  ] },\n  { label: 'For creators', art: 'hand-filming', links: [\n    { label: 'Become a creator', href: '#', description: 'Free to join, no follower minimum.' },\n    { label: 'Rewards', href: '#', description: 'Points and prizes for every visit.' },\n  ] },\n]\n\nexport default function Bar() {\n  return (\n    <SiteHeader\n      menus={menus}\n      links={[{ label: 'Refer a restaurant', href: '#' }, { label: 'Log in', href: '#' }]}\n      primary={{ label: 'Get started', href: '#' }}\n    />\n  )\n}\n",
+      "requires": [
+        "button",
+        "logo"
+      ],
+      "packages": [
+        "lucide-react"
+      ]
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/site/SiteHeader.tsx",
+          "content": "'use client'\nimport { useEffect, useRef, useState } from 'react'\nimport { ChevronDown, Menu, X } from 'lucide-react'\nimport { Logo } from '@/react/components/visuals/Logo'\nimport { Button } from '@/react/components/ui/Button'\nimport { cn } from '@/react/lib/cn'\n\n// The site's bar (components/sections/Nav.tsx, styles/nav.css): 68px on the cream page, an ink line under it once the\n// page scrolls. Left: the 28px lockup, a short divider, then menus (16px, soft ink, a skeleton fill under the pointer\n// and while open) that drop a white panel in a 2px ink outline with the drawn corner and a soft lift: a list of links\n// (a Parkinsans title over a 13px line) beside a peach panel with a drawing. Right: quiet links, a divider, and the small\n// dark button. Under 768 the menus and links fold into a toggle that opens them as one list under the bar. The chevron\n// turns while its menu is open; nothing else moves.\nexport interface SiteHeaderLink {\n  label: string\n  href: string\n  /** One line under the label, in a menu. */\n  description?: string\n}\n\nexport interface SiteHeaderMenu {\n  label: string\n  links: SiteHeaderLink[]\n  /** A drawing beside the links (brand/art name), on peach. */\n  art?: string\n}\n\nexport interface SiteHeaderProps {\n  /** Menus, left of the bar. */\n  menus?: SiteHeaderMenu[]\n  /** Quiet links, right. */\n  links?: SiteHeaderLink[]\n  /** The dark button, right. */\n  primary?: SiteHeaderLink\n  /** Where the lockup goes. */\n  homeHref?: string\n  /** Where the drawings are served (the brand's asset base). */\n  artBase?: string\n  /** Pinned to the top of the window, an ink line arriving as the page scrolls under it. */\n  fixed?: boolean\n  className?: string\n}\n\nconst LINK = 'inline-flex h-control-sm items-center rounded-field px-3 type-ui text-fg-soft whitespace-nowrap transition-[background-color,color] duration-150 ease-out hover:bg-action-ghost-hover hover:text-fg active:text-fg active:transition-none'\n\nexport function SiteHeader({ menus = [], links = [], primary, homeHref = '/', artBase = '/trynearby-ds/art', fixed = false, className }: SiteHeaderProps) {\n  const [open, setOpen] = useState<number | null>(null)\n  const [phone, setPhone] = useState(false)\n  const [scrolled, setScrolled] = useState(false)\n  const root = useRef<HTMLElement>(null)\n  useEffect(() => {\n    if (!fixed) return\n    const read = () => setScrolled(window.scrollY > 8)\n    read()\n    window.addEventListener('scroll', read, { passive: true })\n    return () => window.removeEventListener('scroll', read)\n  }, [fixed])\n  useEffect(() => {\n    if (open === null && !phone) return\n    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(null); setPhone(false) } }\n    const onDown = (e: PointerEvent) => { if (root.current && !e.composedPath().includes(root.current)) setOpen(null) }\n    window.addEventListener('keydown', onKey)\n    window.addEventListener('pointerdown', onDown)\n    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('pointerdown', onDown) }\n  }, [open, phone])\n  return (\n    <header ref={root} data-ds=\"site-header\" data-scrolled={scrolled ? 'true' : 'false'} className={cn('z-30 w-full border-b bg-surface transition-[border-color] duration-200 ease-out', scrolled ? 'border-edge' : 'border-transparent', fixed ? 'fixed inset-x-0 top-0' : 'relative', className)}>\n      <div className=\"mx-auto flex h-(--ds-size-header) w-full max-w-(--ds-layout-page) items-center gap-6 px-(--ds-layout-gutter)\">\n        <a href={homeHref} aria-label=\"Home\" className=\"flex shrink-0 items-center\" onClick={() => setPhone(false)}>\n          <Logo variant=\"horizontal\" height={28} />\n        </a>\n        {menus.length > 0 && <span aria-hidden=\"true\" className=\"h-6 w-px bg-edge-surface max-md:hidden\" />}\n        <nav aria-label=\"Sections\" className=\"flex items-center gap-1 max-md:hidden\">\n          {menus.map((m, i) => (\n            <div key={m.label} className=\"relative\">\n              <button type=\"button\" aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)} className={cn(LINK, 'cursor-pointer gap-1 pr-2', open === i && 'bg-action-ghost-hover text-fg')}>\n                {m.label}\n                <ChevronDown aria-hidden=\"true\" size={16} strokeWidth={2} className={cn('transition-transform duration-200 ease-out motion-reduce:transition-none', open === i && 'rotate-180')} />\n              </button>\n              {open === i && (\n                <div className=\"ds-header-panel absolute top-full left-0 mt-2 flex w-max gap-1 rounded-container border-2 border-edge-strong bg-surface-raised p-1 shadow-ds-float\">\n                  <ul className=\"grid w-80 content-start gap-1 p-1\">\n                    {m.links.map((l) => (\n                      <li key={l.href}>\n                        <a href={l.href} className=\"grid gap-0.5 rounded-field p-3 transition-[background-color] duration-150 ease-out hover:bg-action-ghost-hover\">\n                          <span className=\"type-label text-fg\">{l.label}</span>\n                          {l.description && <span className=\"type-caption text-fg-soft\">{l.description}</span>}\n                        </a>\n                      </li>\n                    ))}\n                  </ul>\n                  {m.art && (\n                    <div className=\"flex w-56 items-end justify-center rounded-field bg-surface-peach p-6\">\n                      <img src={`${artBase}/${m.art}.svg`} alt=\"\" className=\"h-auto w-full\" />\n                    </div>\n                  )}\n                </div>\n              )}\n            </div>\n          ))}\n        </nav>\n        <div className=\"ml-auto flex items-center gap-2\">\n          {links.map((l, i) => (\n            <span key={l.href} className=\"flex items-center gap-2 max-md:hidden\">\n              {i > 0 && <span aria-hidden=\"true\" className=\"h-6 w-px bg-edge-surface\" />}\n              <a href={l.href} className={LINK}>{l.label}</a>\n            </span>\n          ))}\n          {primary && <Button href={primary.href} size=\"sm\" className=\"ml-4 max-md:ml-0\">{primary.label}</Button>}\n          {(menus.length > 0 || links.length > 0) && (\n            <div className=\"flex md:hidden\">\n              <Button variant=\"ghost\" size=\"sm\" icon aria-expanded={phone} aria-label={phone ? 'Close menu' : 'Menu'} onClick={() => setPhone(!phone)}>\n                {phone ? <X aria-hidden=\"true\" size={20} strokeWidth={2} /> : <Menu aria-hidden=\"true\" size={20} strokeWidth={2} />}\n              </Button>\n            </div>\n          )}\n        </div>\n      </div>\n      {phone && (\n        <nav aria-label=\"Menu\" className=\"ds-header-panel border-t border-edge bg-surface px-(--ds-layout-gutter) pt-2 pb-6 md:hidden\">\n          {menus.map((m) => (\n            <div key={m.label} className=\"border-b border-edge py-4\">\n              <p className=\"type-heading-4 text-fg\">{m.label}</p>\n              <ul className=\"mt-2 grid gap-1\">\n                {m.links.map((l) => <li key={l.href}><a href={l.href} className={cn(LINK, 'w-full')}>{l.label}</a></li>)}\n              </ul>\n            </div>\n          ))}\n          <ul className=\"grid gap-1 pt-4\">\n            {links.map((l) => <li key={l.href}><a href={l.href} className={cn(LINK, 'w-full')}>{l.label}</a></li>)}\n          </ul>\n        </nav>\n      )}\n      <style href=\"ds-site-header\" precedence=\"ds\">{css}</style>\n    </header>\n  )\n}\n\nexport default SiteHeader\n\nconst css = `\n@media (prefers-reduced-motion: no-preference) { .ds-header-panel { animation: ds-header-in var(--ds-duration-enter) var(--ds-easing-out); } }\n@keyframes ds-header-in { from { opacity: 0; transform: translateY(-4px); } }\n`\n"
+        },
+        {
+          "path": "lib/pages/chrome.ts",
+          "content": "// The site's bar and footer content, shared by every page template in both flavors. The brand's own words; replace\n// them with yours when a page is installed.\nexport const HEADER = {\n\tmenus: [\n\t\t{ label: 'For restaurants', art: 'owner-waving', links: [\n\t\t\t{ label: 'How it works', href: '#how', description: 'Local creators visit, film and post, every month.' },\n\t\t\t{ label: 'Results', href: '#results', description: 'What changed for owners once their neighbors posted.' },\n\t\t\t{ label: 'Pricing', href: '#pricing', description: 'One plan, everything included.' },\n\t\t] },\n\t\t{ label: 'For creators', art: 'hand-filming', links: [\n\t\t\t{ label: 'Become a creator', href: '/creators', description: 'Free to join, no follower minimum.' },\n\t\t\t{ label: 'Rewards', href: '/creators#rewards', description: 'Points and prizes for every visit.' },\n\t\t] },\n\t],\n\tlinks: [{ label: 'Refer a restaurant', href: '/refer' }, { label: 'Log in', href: '/login' }],\n\tprimary: { label: 'Get started', href: '/signup' },\n}\n\nexport const FOOTER = {\n\tabout: 'Local creators for local businesses. Neighbors film the spots near them, and their neighbors walk in.',\n\tcolumns: [\n\t\t{ title: 'For restaurants', links: [{ label: 'How it works', href: '#how' }, { label: 'Results', href: '#results' }, { label: 'Pricing', href: '#pricing' }, { label: 'Cities', href: '/cities' }, { label: 'Refer a restaurant', href: '/refer', badge: 'Get $500' }, { label: 'Questions', href: '#questions' }] },\n\t\t{ title: 'For creators', links: [{ label: 'Become a creator', href: '/creators' }, { label: 'Rewards', href: '/creators#rewards' }, { label: 'Sign up free', href: '/creators#join' }] },\n\t\t{ title: 'Company', links: [{ label: 'Log in', href: '/login' }, { label: 'Contact us', href: '#ask' }] },\n\t],\n\tsocial: [{ label: 'Instagram', href: '#' }, { label: 'TikTok', href: '#' }],\n\tlegal: [{ label: '© 2026 TryNearby', href: '#' }, { label: 'Privacy policy', href: '/privacy' }, { label: 'Terms of service', href: '/terms' }],\n\tstreet: ['noodle-bar', 'taco-truck', 'creator', 'cafe'],\n}\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "logo"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "SiteHeader",
+            "file": "react/components/site/SiteHeader.tsx",
+            "props": [
+              {
+                "name": "menus",
+                "type": "SiteHeaderMenu[]",
+                "required": false,
+                "default": "[]",
+                "description": "Menus, left of the bar."
+              },
+              {
+                "name": "links",
+                "type": "SiteHeaderLink[]",
+                "required": false,
+                "default": "[]",
+                "description": "Quiet links, right."
+              },
+              {
+                "name": "primary",
+                "type": "SiteHeaderLink",
+                "required": false,
+                "description": "The dark button, right."
+              },
+              {
+                "name": "homeHref",
+                "type": "string",
+                "required": false,
+                "default": "'/'",
+                "description": "Where the lockup goes."
+              },
+              {
+                "name": "artBase",
+                "type": "string",
+                "required": false,
+                "default": "'/trynearby-ds/art'",
+                "description": "Where the drawings are served (the brand's asset base)."
+              },
+              {
+                "name": "fixed",
+                "type": "boolean",
+                "required": false,
+                "default": "false",
+                "description": "Pinned to the top of the window, an ink line arriving as the page scrolls under it."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Bar",
+          "label": "The bar",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "react/examples/site-header/Bar.tsx",
+          "content": "import { SiteHeader } from '@/react/components/site/SiteHeader'\n// The bar as the site sets it: two menus, two quiet links and the dark button. Open a menu to see its panel.\n\nconst menus = [\n  { label: 'For restaurants', art: 'owner-waving', links: [\n    { label: 'How it works', href: '#', description: 'Local creators visit, film and post, every month.' },\n    { label: 'Results', href: '#', description: 'What changed for owners once their neighbors posted.' },\n    { label: 'Pricing', href: '#', description: 'One plan, everything included.' },\n  ] },\n  { label: 'For creators', art: 'hand-filming', links: [\n    { label: 'Become a creator', href: '#', description: 'Free to join, no follower minimum.' },\n    { label: 'Rewards', href: '#', description: 'Points and prizes for every visit.' },\n  ] },\n]\n\nexport default function Bar() {\n  return (\n    <SiteHeader\n      menus={menus}\n      links={[{ label: 'Refer a restaurant', href: '#' }, { label: 'Log in', href: '#' }]}\n      primary={{ label: 'Get started', href: '#' }}\n    />\n  )\n}\n",
+          "registryDependencies": [
+            "button",
+            "logo"
+          ],
+          "dependencies": [
+            "lucide-react@0.479.0"
+          ]
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/site/site-header.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { ChevronDown, Menu, X } from 'lucide'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport { icon } from '@/elements/lib/icon'\nimport '@/elements/components/visuals/logo'\nimport '@/elements/components/ui/button'\nimport styles from 'virtual:tw'\n\n// SiteHeader.tsx as <tn-site-header>: the lockup, a divider and menus that drop a white panel in a drawn ink outline;\n// quiet links and the small dark button on the right; under 768 a toggle that opens the menus as one list.\nexport interface SiteHeaderLink { label: string; href: string; description?: string }\nexport interface SiteHeaderMenu { label: string; links: SiteHeaderLink[]; art?: string }\n\nconst LINK = 'inline-flex h-control-sm items-center rounded-field px-3 type-ui text-fg-soft whitespace-nowrap transition-[background-color,color] duration-150 ease-out hover:bg-action-ghost-hover hover:text-fg active:text-fg active:transition-none'\n\n/**\n * @summary The site's bar: the lockup, menus, quiet links and the dark button.\n */\nexport class SiteHeader extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"site-header\"]'))\n\tstatic properties = {\n\t\tmenus: { type: Array },\n\t\tlinks: { type: Array },\n\t\tprimary: { type: Object },\n\t\thomeHref: { attribute: 'home-href' },\n\t\tartBase: { attribute: 'art-base' },\n\t\tfixed: { type: Boolean },\n\t\topen: { state: true },\n\t\tphone: { state: true },\n\t\tscrolled: { state: true },\n\t}\n\t/** Menus: [{ label, links: [{ label, href, description }], art }]. */\n\tmenus: SiteHeaderMenu[] = []\n\t/** Quiet links, right: [{ label, href }]. */\n\tlinks: SiteHeaderLink[] = []\n\t/** The dark button ({ label, href }). */\n\tprimary?: SiteHeaderLink\n\t/** Where the lockup goes. */\n\thomeHref = '/'\n\t/** Where the drawings are served. */\n\tartBase = '/trynearby-ds/art'\n\t/** Pinned to the top of the window, an ink line arriving as the page scrolls under it. */\n\tfixed = false\n\tprivate open: number | null = null\n\tprivate phone = false\n\tprivate scrolled = false\n\tprivate readonly onScroll = () => (this.scrolled = window.scrollY > 8)\n\tprivate readonly onKey = (e: KeyboardEvent) => {\n\t\tif (e.key === 'Escape') { this.open = null; this.phone = false }\n\t}\n\tprivate readonly onDown = (e: PointerEvent) => {\n\t\tif (!e.composedPath().includes(this)) this.open = null\n\t}\n\n\tconnectedCallback() {\n\t\tsuper.connectedCallback()\n\t\twindow.addEventListener('scroll', this.onScroll, { passive: true })\n\t\twindow.addEventListener('keydown', this.onKey)\n\t\twindow.addEventListener('pointerdown', this.onDown)\n\t}\n\tdisconnectedCallback() {\n\t\tsuper.disconnectedCallback()\n\t\twindow.removeEventListener('scroll', this.onScroll)\n\t\twindow.removeEventListener('keydown', this.onKey)\n\t\twindow.removeEventListener('pointerdown', this.onDown)\n\t}\n\n\trender() {\n\t\tconst menus = this.menus ?? []\n\t\tconst links = this.links ?? []\n\t\tconst scrolled = this.fixed && this.scrolled\n\t\treturn html`<header data-ds=\"site-header\" data-scrolled=${scrolled ? 'true' : 'false'} class=${`z-30 w-full border-b bg-surface transition-[border-color] duration-200 ease-out ${scrolled ? 'border-edge' : 'border-transparent'} ${this.fixed ? 'fixed inset-x-0 top-0' : 'relative'}`}>\n\t\t\t<div class=\"mx-auto flex h-(--ds-size-header) w-full max-w-(--ds-layout-page) items-center gap-6 px-(--ds-layout-gutter)\">\n\t\t\t\t<a href=${this.homeHref} aria-label=\"Home\" class=\"flex shrink-0 items-center\" @click=${() => (this.phone = false)}><tn-logo variant=\"horizontal\" height=\"28\"></tn-logo></a>\n\t\t\t\t${menus.length ? html`<span aria-hidden=\"true\" class=\"h-6 w-px bg-edge-surface max-md:hidden\"></span>` : nothing}\n\t\t\t\t<nav aria-label=\"Sections\" class=\"flex items-center gap-1 max-md:hidden\">\n\t\t\t\t\t${menus.map((m, i) => html`<div class=\"relative\">\n\t\t\t\t\t\t<button type=\"button\" aria-expanded=${String(this.open === i)} @click=${() => (this.open = this.open === i ? null : i)} class=${[LINK, 'cursor-pointer gap-1 pr-2', this.open === i ? 'bg-action-ghost-hover text-fg' : ''].join(' ').trim()}>${m.label}${icon(ChevronDown, 'chevron-down', { size: 16, class: ['transition-transform duration-200 ease-out motion-reduce:transition-none', this.open === i ? 'rotate-180' : ''].join(' ').trim(), attrs: { 'aria-hidden': 'true' } })}</button>\n\t\t\t\t\t\t${this.open === i ? html`<div class=\"ds-header-panel absolute top-full left-0 mt-2 flex w-max gap-1 rounded-container border-2 border-edge-strong bg-surface-raised p-1 shadow-ds-float\">\n\t\t\t\t\t\t\t<ul class=\"grid w-80 content-start gap-1 p-1\">${m.links.map((l) => html`<li><a href=${l.href} class=\"grid gap-0.5 rounded-field p-3 transition-[background-color] duration-150 ease-out hover:bg-action-ghost-hover\"><span class=\"type-label text-fg\">${l.label}</span>${l.description ? html`<span class=\"type-caption text-fg-soft\">${l.description}</span>` : nothing}</a></li>`)}</ul>\n\t\t\t\t\t\t\t${m.art ? html`<div class=\"flex w-56 items-end justify-center rounded-field bg-surface-peach p-6\"><img src=${`${this.artBase}/${m.art}.svg`} alt=\"\" class=\"h-auto w-full\"></div>` : nothing}\n\t\t\t\t\t\t</div>` : nothing}\n\t\t\t\t\t</div>`)}\n\t\t\t\t</nav>\n\t\t\t\t<div class=\"ml-auto flex items-center gap-2\">\n\t\t\t\t\t${links.map((l, i) => html`<span class=\"flex items-center gap-2 max-md:hidden\">${i > 0 ? html`<span aria-hidden=\"true\" class=\"h-6 w-px bg-edge-surface\"></span>` : nothing}<a href=${l.href} class=${LINK}>${l.label}</a></span>`)}\n\t\t\t\t\t${this.primary ? html`<tn-button href=${this.primary.href} size=\"sm\" class=\"ml-4 max-md:ml-0\">${this.primary.label}</tn-button>` : nothing}\n\t\t\t\t\t${menus.length || links.length ? html`<div class=\"flex md:hidden\"><tn-button variant=\"ghost\" size=\"sm\" icon aria-expanded=${String(this.phone)} aria-label=${this.phone ? 'Close menu' : 'Menu'} @click=${() => (this.phone = !this.phone)}>${this.phone ? icon(X, 'x', { size: 20, attrs: { 'aria-hidden': 'true' } }) : icon(Menu, 'menu', { size: 20, attrs: { 'aria-hidden': 'true' } })}</tn-button></div>` : nothing}\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t${this.phone ? html`<nav aria-label=\"Menu\" class=\"ds-header-panel border-t border-edge bg-surface px-(--ds-layout-gutter) pt-2 pb-6 md:hidden\">\n\t\t\t\t${menus.map((m) => html`<div class=\"border-b border-edge py-4\"><p class=\"type-heading-4 text-fg\">${m.label}</p><ul class=\"mt-2 grid gap-1\">${m.links.map((l) => html`<li><a href=${l.href} class=${`${LINK} w-full`}>${l.label}</a></li>`)}</ul></div>`)}\n\t\t\t\t<ul class=\"grid gap-1 pt-4\">${links.map((l) => html`<li><a href=${l.href} class=${`${LINK} w-full`}>${l.label}</a></li>`)}</ul>\n\t\t\t</nav>` : nothing}\n\t\t</header>`\n\t}\n}\n\ndefine('site-header', SiteHeader)\n"
+        },
+        {
+          "path": "elements/components/site/site-header.css",
+          "content": "/* SiteHeader.tsx's panel entrance, as it is. */\n@media (prefers-reduced-motion: no-preference) { .ds-header-panel { animation: ds-header-in var(--ds-duration-enter) var(--ds-easing-out); } }\n@keyframes ds-header-in { from { opacity: 0; transform: translateY(-4px); } }\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/site-header.js",
+        "elements/logo.js",
+        "elements/button.js"
+      ],
+      "tag": "tn-site-header",
+      "tags": [
+        "tn-site-header"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "logo"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "tn-site-header",
+            "name": "SiteHeader",
+            "module": "elements/site-header.js",
+            "description": "The site's bar: the lockup, menus, quiet links and the dark button.",
+            "attributes": [
+              {
+                "name": "menus",
+                "field": "menus",
+                "type": "SiteHeaderMenu[]",
+                "default": "[]",
+                "description": "Menus: [{ label, links: [{ label, href, description }], art }]."
+              },
+              {
+                "name": "links",
+                "field": "links",
+                "type": "SiteHeaderLink[]",
+                "default": "[]",
+                "description": "Quiet links, right: [{ label, href }]."
+              },
+              {
+                "name": "primary",
+                "field": "primary",
+                "type": "SiteHeaderLink | undefined",
+                "description": "The dark button ({ label, href })."
+              },
+              {
+                "name": "home-href",
+                "field": "homeHref",
+                "type": "string",
+                "default": "'/'",
+                "description": "Where the lockup goes."
+              },
+              {
+                "name": "art-base",
+                "field": "artBase",
+                "type": "string",
+                "default": "'/trynearby-ds/art'",
+                "description": "Where the drawings are served."
+              },
+              {
+                "name": "fixed",
+                "field": "fixed",
+                "type": "boolean",
+                "default": "false",
+                "description": "Pinned to the top of the window, an ink line arriving as the page scrolls under it."
+              },
+              {
+                "name": "open",
+                "field": "open",
+                "type": "number | null",
+                "default": "null"
+              },
+              {
+                "name": "phone",
+                "field": "phone",
+                "type": "boolean",
+                "default": "false"
+              },
+              {
+                "name": "scrolled",
+                "field": "scrolled",
+                "type": "boolean",
+                "default": "false"
+              }
+            ],
+            "properties": [
+              {
+                "name": "menus",
+                "type": "SiteHeaderMenu[]",
+                "default": "[]",
+                "description": "Menus: [{ label, links: [{ label, href, description }], art }].",
+                "attribute": "menus"
+              },
+              {
+                "name": "links",
+                "type": "SiteHeaderLink[]",
+                "default": "[]",
+                "description": "Quiet links, right: [{ label, href }].",
+                "attribute": "links"
+              },
+              {
+                "name": "primary",
+                "type": "SiteHeaderLink | undefined",
+                "description": "The dark button ({ label, href }).",
+                "attribute": "primary"
+              },
+              {
+                "name": "homeHref",
+                "type": "string",
+                "default": "'/'",
+                "description": "Where the lockup goes.",
+                "attribute": "home-href"
+              },
+              {
+                "name": "artBase",
+                "type": "string",
+                "default": "'/trynearby-ds/art'",
+                "description": "Where the drawings are served.",
+                "attribute": "art-base"
+              },
+              {
+                "name": "fixed",
+                "type": "boolean",
+                "default": "false",
+                "description": "Pinned to the top of the window, an ink line arriving as the page scrolls under it.",
+                "attribute": "fixed"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Bar",
+          "label": "The bar",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "elements/examples/site-header/Bar.html",
+          "content": "<!-- The bar as the site sets it: two menus, two quiet links and the dark button. Open a menu to see its panel. -->\n<tn-site-header\n  menus='[{\"label\":\"For restaurants\",\"art\":\"owner-waving\",\"links\":[{\"label\":\"How it works\",\"href\":\"#\",\"description\":\"Local creators visit, film and post, every month.\"},{\"label\":\"Results\",\"href\":\"#\",\"description\":\"What changed for owners once their neighbors posted.\"},{\"label\":\"Pricing\",\"href\":\"#\",\"description\":\"One plan, everything included.\"}]},{\"label\":\"For creators\",\"art\":\"hand-filming\",\"links\":[{\"label\":\"Become a creator\",\"href\":\"#\",\"description\":\"Free to join, no follower minimum.\"},{\"label\":\"Rewards\",\"href\":\"#\",\"description\":\"Points and prizes for every visit.\"}]}]'\n  links='[{\"label\":\"Refer a restaurant\",\"href\":\"#\"},{\"label\":\"Log in\",\"href\":\"#\"}]'\n  primary='{\"label\":\"Get started\",\"href\":\"#\"}'\n></tn-site-header>\n"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "name": "banner",
+  "title": "Banner",
+  "type": "registry:ui",
+  "group": "site",
+  "description": "A one-line ask in a peach or lavender card with a drawn ink outline and shadow: a drawing, a Parkinsans title over a soft line, and two small buttons (the dark one with an arrow, then a white one).",
+  "use_for": "Refer an owner, join as a creator: short asks at the foot of a page, one or two in a stack.",
+  "never": [
+    "More than two buttons",
+    "A paragraph of copy: one line"
+  ],
+  "source": "The home page's .share (peach or lavender, 2px ink, the wide drawn corner, a 4px shadow, 20px 28px in; h2.share-title Parkinsans 20; the small .btn-ink and .btn-ghost).",
+  "body": "",
+  "requires": [
+    "button",
+    "illustration"
+  ],
+  "dependencies": [
+    "lucide-react@0.479.0"
+  ],
+  "files": [
+    {
+      "path": "react/components/site/Banner.tsx",
+      "content": "import { ArrowRight } from 'lucide-react'\nimport { artSrc } from '@/lib/art'\nimport { Button } from '@/react/components/ui/Button'\nimport { cn } from '@/react/lib/cn'\n\n// A one-line ask (the home page's .share): a peach or lavender card in a 2px ink outline with the wide drawn corner and\n// a 4px ink shadow; a drawing on the left, a Parkinsans title over a soft line, and two buttons on the right (the dark\n// one with an arrow, then a white one). Stacks on phones.\nexport interface BannerProps {\n  title: string\n  text?: string\n  primary?: { label: string; href: string }\n  secondary?: { label: string; href: string }\n  /** The drawing (brand/art name). */\n  art?: string\n  tone?: 'peach' | 'lavender'\n  artBase?: string\n  className?: string\n}\n\nexport function Banner({ title, text, primary, secondary, art, tone = 'peach', artBase, className }: BannerProps) {\n  return (\n    <aside data-ds=\"banner\" className={cn('flex w-full items-center gap-6 rounded-container border-2 border-edge-strong px-7 py-5 shadow-ds-card max-md:flex-col max-md:items-start', tone === 'lavender' ? 'bg-surface-lavender' : 'bg-surface-peach', className)}>\n      {art && <img src={artSrc(art, artBase)} alt=\"\" className=\"block h-16 w-22 shrink-0 object-contain\" />}\n      <div className=\"flex min-w-0 flex-1 flex-col gap-1\">\n        <h2 className=\"type-heading-4 text-fg\">{title}</h2>\n        {text && <p className=\"type-ui text-fg-soft\">{text}</p>}\n      </div>\n      {(primary || secondary) && (\n        <div className=\"flex shrink-0 flex-wrap gap-3\">\n          {primary && <Button href={primary.href} size=\"sm\">{primary.label}<ArrowRight aria-hidden=\"true\" size={16} strokeWidth={2.5} /></Button>}\n          {secondary && <Button href={secondary.href} variant=\"secondary\" size=\"sm\">{secondary.label}</Button>}\n        </div>\n      )}\n    </aside>\n  )\n}\n\nexport default Banner\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Asks",
+      "label": "Two asks",
+      "center": true,
+      "half": false,
+      "path": "react/examples/banner/Asks.tsx",
+      "content": "import { Banner } from '@/react/components/site/Banner'\n// The two asks at the foot of the home page: refer an owner, and join as a creator.\n\nexport default function Asks() {\n  return (\n    <div className=\"flex w-full max-w-5xl flex-col gap-6\">\n      <Banner art=\"taco-stand\" title=\"Know an owner who should hear about this?\" text=\"Get $500 for every restaurant that joins. Free to refer, no cap.\" primary={{ label: 'Refer a restaurant', href: '#' }} secondary={{ label: 'Share', href: '#' }} />\n      <Banner tone=\"lavender\" art=\"hand-filming\" title=\"Make food content near you?\" text=\"Get invites to new local spots by text, eat and post. Free to join, no follower minimum.\" primary={{ label: 'Join free', href: '#' }} secondary={{ label: 'How it works', href: '#' }} />\n    </div>\n  )\n}\n",
+      "requires": [
+        "button",
+        "illustration"
+      ],
+      "packages": [
+        "lucide-react"
+      ]
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/site/Banner.tsx",
+          "content": "import { ArrowRight } from 'lucide-react'\nimport { artSrc } from '@/lib/art'\nimport { Button } from '@/react/components/ui/Button'\nimport { cn } from '@/react/lib/cn'\n\n// A one-line ask (the home page's .share): a peach or lavender card in a 2px ink outline with the wide drawn corner and\n// a 4px ink shadow; a drawing on the left, a Parkinsans title over a soft line, and two buttons on the right (the dark\n// one with an arrow, then a white one). Stacks on phones.\nexport interface BannerProps {\n  title: string\n  text?: string\n  primary?: { label: string; href: string }\n  secondary?: { label: string; href: string }\n  /** The drawing (brand/art name). */\n  art?: string\n  tone?: 'peach' | 'lavender'\n  artBase?: string\n  className?: string\n}\n\nexport function Banner({ title, text, primary, secondary, art, tone = 'peach', artBase, className }: BannerProps) {\n  return (\n    <aside data-ds=\"banner\" className={cn('flex w-full items-center gap-6 rounded-container border-2 border-edge-strong px-7 py-5 shadow-ds-card max-md:flex-col max-md:items-start', tone === 'lavender' ? 'bg-surface-lavender' : 'bg-surface-peach', className)}>\n      {art && <img src={artSrc(art, artBase)} alt=\"\" className=\"block h-16 w-22 shrink-0 object-contain\" />}\n      <div className=\"flex min-w-0 flex-1 flex-col gap-1\">\n        <h2 className=\"type-heading-4 text-fg\">{title}</h2>\n        {text && <p className=\"type-ui text-fg-soft\">{text}</p>}\n      </div>\n      {(primary || secondary) && (\n        <div className=\"flex shrink-0 flex-wrap gap-3\">\n          {primary && <Button href={primary.href} size=\"sm\">{primary.label}<ArrowRight aria-hidden=\"true\" size={16} strokeWidth={2.5} /></Button>}\n          {secondary && <Button href={secondary.href} variant=\"secondary\" size=\"sm\">{secondary.label}</Button>}\n        </div>\n      )}\n    </aside>\n  )\n}\n\nexport default Banner\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "illustration"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "Banner",
+            "file": "react/components/site/Banner.tsx",
+            "props": [
+              {
+                "name": "title",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "text",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "primary",
+                "type": "{ label: string; href: string }",
+                "required": false
+              },
+              {
+                "name": "secondary",
+                "type": "{ label: string; href: string }",
+                "required": false
+              },
+              {
+                "name": "art",
+                "type": "string",
+                "required": false,
+                "description": "The drawing (brand/art name)."
+              },
+              {
+                "name": "tone",
+                "type": "'peach' | 'lavender'",
+                "required": false,
+                "default": "'peach'"
+              },
+              {
+                "name": "artBase",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Asks",
+          "label": "Two asks",
+          "center": true,
+          "half": false,
+          "path": "react/examples/banner/Asks.tsx",
+          "content": "import { Banner } from '@/react/components/site/Banner'\n// The two asks at the foot of the home page: refer an owner, and join as a creator.\n\nexport default function Asks() {\n  return (\n    <div className=\"flex w-full max-w-5xl flex-col gap-6\">\n      <Banner art=\"taco-stand\" title=\"Know an owner who should hear about this?\" text=\"Get $500 for every restaurant that joins. Free to refer, no cap.\" primary={{ label: 'Refer a restaurant', href: '#' }} secondary={{ label: 'Share', href: '#' }} />\n      <Banner tone=\"lavender\" art=\"hand-filming\" title=\"Make food content near you?\" text=\"Get invites to new local spots by text, eat and post. Free to join, no follower minimum.\" primary={{ label: 'Join free', href: '#' }} secondary={{ label: 'How it works', href: '#' }} />\n    </div>\n  )\n}\n",
+          "registryDependencies": [
+            "button",
+            "illustration"
+          ],
+          "dependencies": [
+            "lucide-react@0.479.0"
+          ]
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/site/banner.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { ArrowRight } from 'lucide'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport { icon } from '@/elements/lib/icon'\nimport { artSrc } from '@/lib/art'\nimport '@/elements/components/ui/button'\nimport styles from 'virtual:tw'\n\n// Banner.tsx as <tn-banner>: a peach or lavender card with a drawing, a title and a line, and two small buttons.\n\n/**\n * @summary A one-line ask in a drawn card.\n */\nexport class Banner extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"banner\"]'))\n\tstatic properties = { heading: {}, text: {}, primary: { type: Object }, secondary: { type: Object }, art: {}, tone: {}, artBase: { attribute: 'art-base' } }\n\t/** The title (React's `title`). */\n\theading = ''\n\ttext?: string\n\tprimary?: { label: string; href: string }\n\tsecondary?: { label: string; href: string }\n\tart?: string\n\ttone: 'peach' | 'lavender' = 'peach'\n\tartBase?: string\n\n\trender() {\n\t\treturn html`<aside data-ds=\"banner\" class=${`flex w-full items-center gap-6 rounded-container border-2 border-edge-strong px-7 py-5 shadow-ds-card max-md:flex-col max-md:items-start ${this.tone === 'lavender' ? 'bg-surface-lavender' : 'bg-surface-peach'}`}>\n\t\t\t${this.art ? html`<img src=${artSrc(this.art, this.artBase)} alt=\"\" class=\"block h-16 w-22 shrink-0 object-contain\">` : nothing}\n\t\t\t<div class=\"flex min-w-0 flex-1 flex-col gap-1\"><h2 class=\"type-heading-4 text-fg\">${this.heading}</h2>${this.text ? html`<p class=\"type-ui text-fg-soft\">${this.text}</p>` : nothing}</div>\n\t\t\t${this.primary || this.secondary ? html`<div class=\"flex shrink-0 flex-wrap gap-3\">${this.primary ? html`<tn-button href=${this.primary.href} size=\"sm\">${this.primary.label}${icon(ArrowRight, 'arrow-right', { size: 16, strokeWidth: 2.5, attrs: { 'aria-hidden': 'true' } })}</tn-button>` : nothing}${this.secondary ? html`<tn-button href=${this.secondary.href} variant=\"secondary\" size=\"sm\">${this.secondary.label}</tn-button>` : nothing}</div>` : nothing}\n\t\t</aside>`\n\t}\n}\n\ndefine('banner', Banner)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/banner.js",
+        "elements/button.js"
+      ],
+      "tag": "tn-banner",
+      "tags": [
+        "tn-banner"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "tn-banner",
+            "name": "Banner",
+            "module": "elements/banner.js",
+            "description": "A one-line ask in a drawn card.",
+            "attributes": [
+              {
+                "name": "heading",
+                "field": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The title (React's `title`)."
+              },
+              {
+                "name": "text",
+                "field": "text",
+                "type": "string | undefined"
+              },
+              {
+                "name": "primary",
+                "field": "primary",
+                "type": "{ label: string; href: string; } | undefined"
+              },
+              {
+                "name": "secondary",
+                "field": "secondary",
+                "type": "{ label: string; href: string; } | undefined"
+              },
+              {
+                "name": "art",
+                "field": "art",
+                "type": "string | undefined"
+              },
+              {
+                "name": "tone",
+                "field": "tone",
+                "type": "\"peach\" | \"lavender\"",
+                "default": "'peach'"
+              },
+              {
+                "name": "art-base",
+                "field": "artBase",
+                "type": "string | undefined"
+              }
+            ],
+            "properties": [
+              {
+                "name": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The title (React's `title`).",
+                "attribute": "heading"
+              },
+              {
+                "name": "text",
+                "type": "string | undefined",
+                "attribute": "text"
+              },
+              {
+                "name": "primary",
+                "type": "{ label: string; href: string; } | undefined",
+                "attribute": "primary"
+              },
+              {
+                "name": "secondary",
+                "type": "{ label: string; href: string; } | undefined",
+                "attribute": "secondary"
+              },
+              {
+                "name": "art",
+                "type": "string | undefined",
+                "attribute": "art"
+              },
+              {
+                "name": "tone",
+                "type": "\"peach\" | \"lavender\"",
+                "default": "'peach'",
+                "attribute": "tone"
+              },
+              {
+                "name": "artBase",
+                "type": "string | undefined",
+                "attribute": "art-base"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Asks",
+          "label": "Two asks",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/banner/Asks.html",
+          "content": "<!-- The two asks at the foot of the home page: refer an owner, and join as a creator. -->\n<div class=\"flex w-full max-w-5xl flex-col gap-6\">\n  <tn-banner art=\"taco-stand\" heading=\"Know an owner who should hear about this?\" text=\"Get $500 for every restaurant that joins. Free to refer, no cap.\" primary='{\"label\":\"Refer a restaurant\",\"href\":\"#\"}' secondary='{\"label\":\"Share\",\"href\":\"#\"}'></tn-banner>\n  <tn-banner tone=\"lavender\" art=\"hand-filming\" heading=\"Make food content near you?\" text=\"Get invites to new local spots by text, eat and post. Free to join, no follower minimum.\" primary='{\"label\":\"Join free\",\"href\":\"#\"}' secondary='{\"label\":\"How it works\",\"href\":\"#\"}'></tn-banner>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

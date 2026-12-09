@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "neighborhood",
+  "type": "registry:ui",
+  "title": "Neighborhood",
+  "description": "A row of drawn houses standing on one line whose windows light up one after another, as word gets around; with reduced motion every other house stays lit.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://trynearby-ds.agencidev.com/r/react/illustration.json"
+  ],
+  "files": [
+    {
+      "path": "components/visuals/Neighborhood.tsx",
+      "type": "registry:ui",
+      "content": "import type { CSSProperties } from 'react'\nimport { artSrc } from '@/lib/art'\nimport { cn } from '@/lib/cn'\n\n// The site's neighborhood (components/Neighborhood.tsx): a row of drawn houses standing on one line, their windows\n// lighting up one house after another, as word gets around. Each house holds its lit twin over it; the lit one fades on\n// for about two seconds of a 7.2s cycle, 1.2s after the house before it. With reduced motion every other house stays lit.\nexport type NeighborhoodHouse = 'house-left' | 'houses' | 'house-tall' | 'house-right'\n\nexport interface NeighborhoodProps {\n  /** The houses, left to right. */\n  houses?: NeighborhoodHouse[]\n  /** Where the drawings are served. */\n  artBase?: string\n  className?: string\n}\n\nexport function Neighborhood({ houses = ['house-left', 'houses', 'house-tall', 'house-right'], artBase, className }: NeighborhoodProps) {\n  return (\n    <div data-ds=\"neighborhood\" aria-hidden=\"true\" className={cn('flex w-full items-end justify-center gap-4', className)}>\n      <style href=\"ds-neighborhood\" precedence=\"ds\">{css}</style>\n      {houses.map((h, i) => (\n        <div key={`${h}-${i}`} className=\"ds-home grid min-w-0 flex-[1_1_0]\" style={{ '--n': i } as CSSProperties}>\n          <img src={artSrc(h, artBase)} alt=\"\" className=\"col-start-1 row-start-1 block h-auto w-full\" />\n          <img src={artSrc(`${h}-lit`, artBase)} alt=\"\" className=\"ds-home-lit col-start-1 row-start-1 block h-auto w-full opacity-0\" />\n        </div>\n      ))}\n    </div>\n  )\n}\n\nexport default Neighborhood\n\nconst css = `\n@media (prefers-reduced-motion: no-preference) {\n  .ds-home-lit { animation: ds-home-lit 7.2s var(--ds-easing-out) infinite; animation-delay: calc(var(--n) * 1.2s); }\n}\n@media (prefers-reduced-motion: reduce) { .ds-home:nth-child(odd of .ds-home) .ds-home-lit { opacity: 1; } }\n@keyframes ds-home-lit { 0% { opacity: 0; } 5%, 32% { opacity: 1; } 46%, 100% { opacity: 0; } }\n`\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "name": "steps",
+  "title": "Steps",
+  "type": "registry:ui",
+  "group": "site",
+  "description": "How it works, in drawings: each step a drawing over a Parkinsans title and a short soft line, centered, joined by dotted orange curves that dip and rise in turn; stacked on phones.",
+  "use_for": "Three or four steps of a flow: how a restaurant gets visits, how a creator gets invites, how a referral pays.",
+  "never": [
+    "Numbers in place of the drawings (Offer has the numbered list)",
+    "More than four steps in a row"
+  ],
+  "source": "The home page's .flow-steps (img.flow-illo about 150px tall, h3 Parkinsans 600 20px -0.025em, 16px ink-soft lines, dotted orange connectors) and the creators and refer pages' How it works rows.",
+  "body": "",
+  "requires": [
+    "illustration"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/site/Steps.tsx",
+      "content": "import { artSrc } from '@/lib/art'\nimport { cn } from '@/react/lib/cn'\n\n// How it works, in drawings (the home page's .flow-steps): each step a drawing over a Parkinsans title and a short line\n// in soft ink, centered; dotted orange curves join the drawings, dipping and rising in turn. On phones the steps stack\n// and the curves go.\nexport interface Step {\n  /** The drawing (brand/art name). */\n  art?: string\n  title: string\n  text?: string\n}\n\nexport interface StepsProps {\n  steps: Step[]\n  artBase?: string\n  className?: string\n}\n\nexport function Steps({ steps, artBase, className }: StepsProps) {\n  return (\n    <ol data-ds=\"steps\" className={cn('flex w-full items-start justify-center max-md:flex-col max-md:items-center max-md:gap-12', className)}>\n      {steps.map((s, i) => (\n        <li key={s.title} className=\"contents\">\n          {i > 0 && (\n            <svg aria-hidden=\"true\" viewBox=\"0 0 120 40\" fill=\"none\" className=\"mt-12 w-24 shrink-0 stroke-surface-accent max-md:hidden\">\n              <path d={i % 2 ? 'M4 8 C 40 4, 80 36, 116 32' : 'M4 32 C 40 36, 80 4, 116 8'} strokeWidth=\"3\" strokeLinecap=\"round\" strokeDasharray=\"1 9\" />\n            </svg>\n          )}\n          <div className=\"flex max-w-64 min-w-0 flex-1 flex-col items-center gap-3 text-center\">\n            {s.art && <img src={artSrc(s.art, artBase)} alt=\"\" className=\"mb-3 block h-36 w-auto\" />}\n            <h3 className=\"type-heading-4 text-fg\">{s.title}</h3>\n            {s.text && <p className=\"type-ui text-fg-soft\">{s.text}</p>}\n          </div>\n        </li>\n      ))}\n    </ol>\n  )\n}\n\nexport default Steps\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Flow",
+      "label": "How it works",
+      "center": true,
+      "half": false,
+      "path": "react/examples/steps/Flow.tsx",
+      "content": "import { SectionHead } from '@/react/components/site/SectionHead'\nimport { Steps } from '@/react/components/site/Steps'\n// How it works, as the home page sets it under its head.\n\nexport default function Post() {\n  return (\n    <div className=\"flex w-full max-w-5xl flex-col gap-14\">\n      <SectionHead title=\"How TryNearby works\" intro=\"For local food spots, and the locals who love them.\" />\n      <Steps steps={[\n        { art: 'shop', title: 'A restaurant signs up', text: 'We start getting you discovered by locals right away.' },\n        { art: 'hand-filming', title: 'Local creators visit, film and post', text: 'Seen by people who live near you, your next customers.' },\n        { art: 'walk-in', title: 'Your neighborhood walks in', text: 'Word of mouth starts to spread.' },\n      ]} />\n    </div>\n  )\n}\n",
+      "requires": [
+        "illustration",
+        "section-head"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/site/Steps.tsx",
+          "content": "import { artSrc } from '@/lib/art'\nimport { cn } from '@/react/lib/cn'\n\n// How it works, in drawings (the home page's .flow-steps): each step a drawing over a Parkinsans title and a short line\n// in soft ink, centered; dotted orange curves join the drawings, dipping and rising in turn. On phones the steps stack\n// and the curves go.\nexport interface Step {\n  /** The drawing (brand/art name). */\n  art?: string\n  title: string\n  text?: string\n}\n\nexport interface StepsProps {\n  steps: Step[]\n  artBase?: string\n  className?: string\n}\n\nexport function Steps({ steps, artBase, className }: StepsProps) {\n  return (\n    <ol data-ds=\"steps\" className={cn('flex w-full items-start justify-center max-md:flex-col max-md:items-center max-md:gap-12', className)}>\n      {steps.map((s, i) => (\n        <li key={s.title} className=\"contents\">\n          {i > 0 && (\n            <svg aria-hidden=\"true\" viewBox=\"0 0 120 40\" fill=\"none\" className=\"mt-12 w-24 shrink-0 stroke-surface-accent max-md:hidden\">\n              <path d={i % 2 ? 'M4 8 C 40 4, 80 36, 116 32' : 'M4 32 C 40 36, 80 4, 116 8'} strokeWidth=\"3\" strokeLinecap=\"round\" strokeDasharray=\"1 9\" />\n            </svg>\n          )}\n          <div className=\"flex max-w-64 min-w-0 flex-1 flex-col items-center gap-3 text-center\">\n            {s.art && <img src={artSrc(s.art, artBase)} alt=\"\" className=\"mb-3 block h-36 w-auto\" />}\n            <h3 className=\"type-heading-4 text-fg\">{s.title}</h3>\n            {s.text && <p className=\"type-ui text-fg-soft\">{s.text}</p>}\n          </div>\n        </li>\n      ))}\n    </ol>\n  )\n}\n\nexport default Steps\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "illustration"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "Steps",
+            "file": "react/components/site/Steps.tsx",
+            "props": [
+              {
+                "name": "steps",
+                "type": "Step[]",
+                "required": true
+              },
+              {
+                "name": "artBase",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Flow",
+          "label": "How it works",
+          "center": true,
+          "half": false,
+          "path": "react/examples/steps/Flow.tsx",
+          "content": "import { SectionHead } from '@/react/components/site/SectionHead'\nimport { Steps } from '@/react/components/site/Steps'\n// How it works, as the home page sets it under its head.\n\nexport default function Post() {\n  return (\n    <div className=\"flex w-full max-w-5xl flex-col gap-14\">\n      <SectionHead title=\"How TryNearby works\" intro=\"For local food spots, and the locals who love them.\" />\n      <Steps steps={[\n        { art: 'shop', title: 'A restaurant signs up', text: 'We start getting you discovered by locals right away.' },\n        { art: 'hand-filming', title: 'Local creators visit, film and post', text: 'Seen by people who live near you, your next customers.' },\n        { art: 'walk-in', title: 'Your neighborhood walks in', text: 'Word of mouth starts to spread.' },\n      ]} />\n    </div>\n  )\n}\n",
+          "registryDependencies": [
+            "illustration",
+            "section-head"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/site/steps.ts",
+          "content": "import { html, svg, nothing } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport { artSrc } from '@/lib/art'\nimport styles from 'virtual:tw'\n\n// Steps.tsx as <tn-steps>: drawings over titles and short lines, joined by dotted orange curves.\nexport interface Step { art?: string; title: string; text?: string }\n\n/**\n * @summary How it works, in drawings joined by dotted curves.\n */\nexport class Steps extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"steps\"]'))\n\tstatic properties = { steps: { type: Array }, artBase: { attribute: 'art-base' } }\n\t/** [{ art, title, text }]. */\n\tsteps: Step[] = []\n\tartBase?: string\n\n\trender() {\n\t\treturn html`<ol data-ds=\"steps\" class=\"flex w-full items-start justify-center max-md:flex-col max-md:items-center max-md:gap-12\">${(this.steps ?? []).map((s, i) => html`<li class=\"contents\">${i > 0 ? html`<svg aria-hidden=\"true\" viewBox=\"0 0 120 40\" fill=\"none\" class=\"mt-12 w-24 shrink-0 stroke-surface-accent max-md:hidden\">${svg`<path d=${i % 2 ? 'M4 8 C 40 4, 80 36, 116 32' : 'M4 32 C 40 36, 80 4, 116 8'} stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"1 9\"></path>`}</svg>` : nothing}<div class=\"flex max-w-64 min-w-0 flex-1 flex-col items-center gap-3 text-center\">${s.art ? html`<img src=${artSrc(s.art, this.artBase)} alt=\"\" class=\"mb-3 block h-36 w-auto\">` : nothing}<h3 class=\"type-heading-4 text-fg\">${s.title}</h3>${s.text ? html`<p class=\"type-ui text-fg-soft\">${s.text}</p>` : nothing}</div></li>`)}</ol>`\n\t}\n}\n\ndefine('steps', Steps)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/steps.js",
+        "elements/section-head.js"
+      ],
+      "tag": "tn-steps",
+      "tags": [
+        "tn-steps"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "tn-steps",
+            "name": "Steps",
+            "module": "elements/steps.js",
+            "description": "How it works, in drawings joined by dotted curves.",
+            "attributes": [
+              {
+                "name": "steps",
+                "field": "steps",
+                "type": "Step[]",
+                "default": "[]",
+                "description": "[{ art, title, text }]."
+              },
+              {
+                "name": "art-base",
+                "field": "artBase",
+                "type": "string | undefined"
+              }
+            ],
+            "properties": [
+              {
+                "name": "steps",
+                "type": "Step[]",
+                "default": "[]",
+                "description": "[{ art, title, text }].",
+                "attribute": "steps"
+              },
+              {
+                "name": "artBase",
+                "type": "string | undefined",
+                "attribute": "art-base"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Flow",
+          "label": "How it works",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/steps/Flow.html",
+          "content": "<!-- How it works, as the home page sets it under its head. -->\n<div class=\"flex w-full max-w-5xl flex-col gap-14\">\n  <tn-section-head heading=\"How TryNearby works\" intro=\"For local food spots, and the locals who love them.\"></tn-section-head>\n  <tn-steps steps='[{\"art\":\"shop\",\"title\":\"A restaurant signs up\",\"text\":\"We start getting you discovered by locals right away.\"},{\"art\":\"hand-filming\",\"title\":\"Local creators visit, film and post\",\"text\":\"Seen by people who live near you, your next customers.\"},{\"art\":\"walk-in\",\"title\":\"Your neighborhood walks in\",\"text\":\"Word of mouth starts to spread.\"}]'></tn-steps>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

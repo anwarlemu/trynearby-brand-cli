@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "offer",
+  "type": "registry:ui",
+  "title": "Offer",
+  "description": "The offer to one audience: a big drawing beside a kicker, the title, the price with a soft note, numbered steps (each number in an orange circle with an ink ring) and the dark button.",
+  "dependencies": [
+    "lucide-react@0.479.0"
+  ],
+  "registryDependencies": [
+    "https://trynearby-ds.agencidev.com/r/react/button.json",
+    "https://trynearby-ds.agencidev.com/r/react/illustration.json"
+  ],
+  "files": [
+    {
+      "path": "components/site/Offer.tsx",
+      "type": "registry:ui",
+      "content": "import { ArrowRight } from 'lucide-react'\nimport { artSrc } from '@/lib/art'\nimport { Button } from '@/components/ui/Button'\nimport { cn } from '@/lib/cn'\n\n// The offer to one audience (the home page's .role, \"For restaurant owners\"): a big drawing on one side; on the other a\n// kicker (an orange dot and a label), the title at 48px, the price in Parkinsans with a soft note under it, a small head\n// and numbered steps (each number in an orange circle with an ink ring, a Parkinsans title over a 14px line), then the\n// dark button. `flip` puts the drawing on the right.\nexport interface OfferStep { title: string; text?: string }\n\nexport interface OfferProps {\n  kicker?: string\n  title: string\n  /** The price line (\"$399/month per location\"). */\n  price?: string\n  /** Under the price (\"No contract, cancel anytime\"). */\n  note?: string\n  /** A small head over the steps (\"Your first month\"). */\n  stepsTitle?: string\n  steps?: OfferStep[]\n  action?: { label: string; href: string }\n  /** The drawing (brand/art name). */\n  art?: string\n  flip?: boolean\n  artBase?: string\n  className?: string\n}\n\nexport function Offer({ kicker, title, price, note, stepsTitle, steps = [], action, art, flip = false, artBase, className }: OfferProps) {\n  return (\n    <section data-ds=\"offer\" className={cn('mx-auto grid w-full max-w-(--ds-layout-page) items-center gap-12 px-(--ds-layout-gutter) md:grid-cols-2 md:gap-20', className)}>\n      {art && <img src={artSrc(art, artBase)} alt=\"\" className={cn('mx-auto block h-auto w-full max-w-100', flip && 'md:order-2')} />}\n      <div className=\"flex flex-col items-start gap-4\">\n        {kicker && <p className=\"flex items-center gap-2 type-label text-fg\"><span aria-hidden=\"true\" className=\"size-3 rounded-full border-[1.5px] border-edge-strong bg-surface-accent\" />{kicker}</p>}\n        <h2 className=\"type-display-s text-fg md:text-(length:--ds-text-heading-2)\">{title}</h2>\n        {(price || note) && (\n          <p className=\"flex flex-col\">\n            {price && <span className=\"type-heading-4 text-fg\">{price}</span>}\n            {note && <span className=\"type-body text-fg-soft\">{note}</span>}\n          </p>\n        )}\n        {steps.length > 0 && (\n          <div className=\"mt-4 flex flex-col gap-4\">\n            {stepsTitle && <h3 className=\"type-heading-4 text-fg\">{stepsTitle}</h3>}\n            <ol className=\"flex flex-col gap-4\">\n              {steps.map((s, i) => (\n                <li key={s.title} className=\"flex items-start gap-4\">\n                  <span aria-hidden=\"true\" className=\"flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-edge-strong bg-surface-accent type-label text-fg-on-accent\">{i + 1}</span>\n                  <span className=\"flex flex-col\">\n                    <span className=\"type-heading-4 text-fg\">{s.title}</span>\n                    {s.text && <span className=\"type-ui text-fg-soft\">{s.text}</span>}\n                  </span>\n                </li>\n              ))}\n            </ol>\n          </div>\n        )}\n        {action && (\n          <Button href={action.href} className=\"mt-6\">{action.label}<ArrowRight aria-hidden=\"true\" size={16} strokeWidth={2.5} /></Button>\n        )}\n      </div>\n    </section>\n  )\n}\n\nexport default Offer\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

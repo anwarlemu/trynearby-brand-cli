@@ -1,0 +1,258 @@
+{
+  "name": "home-page",
+  "title": "Home page",
+  "type": "registry:ui",
+  "group": "pages",
+  "description": "The home page as the site lays it out: the bar; the lead with the blinking pin on its rings and the figures; an owner's word; how it works; what you get every month beside a phone; the offer to owners; owners' results; the plan; questions and answers; the contact card; two asks; the footer with its street.",
+  "use_for": "A complete home page to start from: replace lib/pages/home.ts with your words and figures, keep the order.",
+  "never": [
+    "Figures, quotes or results the business cannot stand behind",
+    "Sections in another order without a reason: the page argues owner first, then proof, then price"
+  ],
+  "source": "The site's home page (app/page.tsx and components/sections): every section as it is set at 1440 and 390, the real names and media replaced with Acme.",
+  "body": "",
+  "requires": [
+    "ask-card",
+    "banner",
+    "feature-split",
+    "hero",
+    "offer",
+    "phone-frame",
+    "plan-card",
+    "qa-signs",
+    "quote",
+    "section-head",
+    "site-footer",
+    "site-header",
+    "stats",
+    "steps",
+    "story-cards"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/pages/HomePage.tsx",
+      "content": "import { FOOTER, HEADER } from '@/lib/pages/chrome'\nimport { HOME } from '@/lib/pages/home'\nimport { AskCard } from '@/react/components/site/AskCard'\nimport { Banner } from '@/react/components/site/Banner'\nimport { FeatureSplit } from '@/react/components/site/FeatureSplit'\nimport { Hero } from '@/react/components/site/Hero'\nimport { Offer } from '@/react/components/site/Offer'\nimport { PhoneFrame } from '@/react/components/site/PhoneFrame'\nimport { PlanCard } from '@/react/components/site/PlanCard'\nimport { QaSigns } from '@/react/components/site/QaSigns'\nimport { Quote } from '@/react/components/site/Quote'\nimport { SectionHead } from '@/react/components/site/SectionHead'\nimport { SiteFooter } from '@/react/components/site/SiteFooter'\nimport { SiteHeader } from '@/react/components/site/SiteHeader'\nimport { Stats } from '@/react/components/site/Stats'\nimport { Steps } from '@/react/components/site/Steps'\nimport { StoryCards } from '@/react/components/site/StoryCards'\nimport { cn } from '@/react/lib/cn'\n\n// The home page as the site lays it out (app/page.tsx): the bar; the lead with the pin on its rings and the figures;\n// an owner's word; how it works; what you get every month beside a phone; the offer to owners; owners' results; the\n// plan; questions and answers; the contact card; the two asks; the footer with its street. Content from\n// lib/pages/home.ts: replace it with yours. Sections sit 104px apart (56 on phones).\nexport interface HomePageProps {\n  /** Where the drawings are served. */\n  artBase?: string\n  className?: string\n}\n\nconst SECTION = 'py-(--ds-layout-section)'\nconst WRAP = 'mx-auto w-full max-w-(--ds-layout-page) px-(--ds-layout-gutter)'\n\nexport function HomePage({ artBase, className }: HomePageProps) {\n  const h = HOME\n  return (\n    <div data-ds=\"home-page\" className={cn('min-h-screen bg-surface text-fg', className)}>\n      <SiteHeader {...HEADER} artBase={artBase} />\n      <main>\n        <Hero badge={h.hero.badge} title={h.hero.title} accent={h.hero.accent} lead={h.hero.lead} actions={h.hero.actions}>\n          <Stats stats={h.hero.stats} />\n        </Hero>\n        <div className={SECTION}><Quote {...h.quote} artBase={artBase} /></div>\n        <section id=\"how\" className={cn(SECTION, WRAP, 'flex flex-col gap-14')}>\n          <SectionHead title={h.how.title} intro={h.how.intro} />\n          <Steps steps={h.how.steps} artBase={artBase} />\n        </section>\n        <div className={SECTION}>\n          <FeatureSplit title={h.monthly.title} text={h.monthly.text} points={h.monthly.points} action={h.monthly.action} media={<PhoneFrame post={h.monthly.post} note={h.monthly.note} />} />\n        </div>\n        <div className={SECTION}><Offer {...h.offer} artBase={artBase} /></div>\n        <section id=\"results\" className={cn(SECTION, WRAP, 'flex flex-col gap-10')}>\n          <SectionHead title={h.stories.title} intro={h.stories.intro} />\n          <StoryCards stories={h.stories.items} />\n        </section>\n        <section id=\"pricing\" className={cn(SECTION, WRAP, 'flex flex-col gap-10')}>\n          <SectionHead title={h.plan.title} />\n          <PlanCard plans={h.plan.plans} title={h.plan.head} included={h.plan.included} action={h.plan.action} art={h.plan.art} artBase={artBase} />\n        </section>\n        <section id=\"questions\" className={cn(SECTION, WRAP, 'flex flex-col gap-14')}>\n          <SectionHead title={h.questions.title} />\n          <QaSigns items={h.questions.items} />\n        </section>\n        <div id=\"ask\" className={cn(SECTION, WRAP)}><AskCard text={h.ask.text} /></div>\n        <div className={cn(WRAP, 'flex flex-col gap-6 pb-(--ds-layout-section)')}>\n          {h.banners.map((b) => <Banner key={b.title} {...b} artBase={artBase} />)}\n        </div>\n      </main>\n      <SiteFooter {...FOOTER} artBase={artBase} />\n    </div>\n  )\n}\n\nexport default HomePage\n"
+    },
+    {
+      "path": "lib/pages/home.ts",
+      "content": "// The home page's content (the site's home, with Acme where the site names real people or places), shared by both\n// flavors of the home page template.\nexport const HOME = {\n\thero: {\n\t\tbadge: 'Backed by Acme Ventures',\n\t\ttitle: 'Word of mouth',\n\t\taccent: 'for local businesses.',\n\t\tlead: 'We help local restaurants get discovered by the people who live around them.',\n\t\tactions: [{ label: 'Start growing today', href: '/signup', arrow: true }, { label: 'Are you a creator?', href: '/creators' }],\n\t\tstats: [{ value: '200+', label: 'restaurants on TryNearby' }, { live: 4589, label: 'creator visits through TryNearby' }, { value: '600+', label: 'zip codes with local creators' }],\n\t},\n\tquote: {\n\t\tscene: ['taco-shop', 'pointer', 'couple', 'filmer'],\n\t\tquote: \"I was messaging food influencers every week, and most of their followers didn't even live here.\",\n\t\tturn: 'Now our neighbors are the ones walking in.',\n\t\tname: 'Alex Rivera',\n\t\trole: 'Owner, Acme Tacos',\n\t},\n\thow: {\n\t\ttitle: 'How TryNearby works',\n\t\tintro: 'For local food spots, and the locals who love them.',\n\t\tsteps: [\n\t\t\t{ art: 'shop', title: 'A restaurant signs up', text: 'We start getting you discovered by locals right away.' },\n\t\t\t{ art: 'hand-filming', title: 'Local creators visit, film and post', text: 'Seen by people who live near you, your next customers.' },\n\t\t\t{ art: 'walk-in', title: 'Your neighborhood walks in', text: 'Word of mouth starts to spread.' },\n\t\t],\n\t},\n\tmonthly: {\n\t\ttitle: 'What you get every month',\n\t\ttext: 'A new group of local creators comes in, eats, films and posts. These are a few from last month.',\n\t\tpoints: ['Local creators visit and post within 7 days', 'Seen by people who live nearby, on short-video apps', 'Every view, like and save tracked in your dashboard', 'No contract, cancel any time'],\n\t\taction: { label: 'Start growing today', href: '/signup' },\n\t\tpost: { handle: '@acme.eats', caption: 'ten minutes of total silence', place: 'Acme Pita · Westside', likes: '1,890', comments: '145', saves: '312', shares: '86' },\n\t\tnote: \"From last month's visits\",\n\t},\n\toffer: {\n\t\tart: 'owner-waving',\n\t\tkicker: 'For restaurant owners',\n\t\ttitle: 'We bring your neighbors in.',\n\t\tprice: '$399/month per location',\n\t\tnote: 'No contract, cancel anytime',\n\t\tstepsTitle: 'Your first month',\n\t\tsteps: [\n\t\t\t{ title: 'Sign up', text: 'Tell us about your restaurant. It takes a few minutes.' },\n\t\t\t{ title: 'Creators get matched and booked', text: 'Within days, local creators are matched to you and booked.' },\n\t\t\t{ title: 'They post within 7 days', text: 'Each creator posts within 7 days of their visit.' },\n\t\t\t{ title: 'Updates all along the way', text: 'We text you as visits are booked and videos go live.' },\n\t\t],\n\t\taction: { label: 'Start growing today', href: '/signup' },\n\t},\n\tstories: {\n\t\ttitle: 'Hear it from owners',\n\t\tintro: 'Owners in your area, and what changed once their neighbors started posting.',\n\t\titems: [\n\t\t\t{ name: 'Alex Rivera', place: 'Acme Tacos · Pasadena', result: 'Lines out the door by week three', quote: 'People came in holding their phones, showing us the video.', stats: [{ value: '120K', label: 'local views' }, { value: '14', label: 'creator visits' }] },\n\t\t\t{ name: 'Sam Lee', place: 'Acme Noodles · Torrance', result: 'Our slow Tuesdays filled up', quote: 'Neighbors we had never seen are regulars now.', stats: [{ value: '86K', label: 'local views' }, { value: '11', label: 'creator visits' }] },\n\t\t\t{ name: 'Jordan Park', place: 'Acme Cafe · Long Beach', result: 'Reviews doubled in a month', quote: 'They post, their friends come, and then they post too.', stats: [{ value: '64K', label: 'local views' }, { value: '9', label: 'creator visits' }] },\n\t\t],\n\t},\n\tplan: {\n\t\ttitle: 'Ready to get your business on TryNearby?',\n\t\tart: 'taco-stand',\n\t\tplans: [\n\t\t\t{ label: 'Monthly', price: '$399', unit: '/mo per location', note: 'Month to month. Cancel any time.' },\n\t\t\t{ label: 'Quarterly', price: '$332', unit: '/mo per location, billed quarterly', note: 'Billed every three months.', badge: 'Save 17%' },\n\t\t],\n\t\thead: 'One plan. Everything included.',\n\t\tincluded: ['A new group of creators every month', 'Fully managed creator flow', 'Analytics dashboard and reporting', 'Dedicated account support'],\n\t\taction: { label: 'Start growing today', href: '/signup' },\n\t},\n\tquestions: {\n\t\ttitle: 'Questions and answers',\n\t\titems: [\n\t\t\t{ q: 'Do I need to do anything?', a: 'Nothing. You just serve the customer when they walk in. We handle all outreach, scheduling and follow-up, and text you whenever a creator books or posts.' },\n\t\t\t{ q: 'What is the commitment?', a: 'No contracts. It is month to month and you can cancel any time.' },\n\t\t\t{ q: 'How quickly will I see results?', a: 'Creators visit, film and post within 7 days of signing up.' },\n\t\t\t{ q: 'What kind of businesses is this for?', a: 'Restaurants, cafes, bakeries and other food and drink spots that want more locals through the door.' },\n\t\t\t{ q: 'Where is TryNearby live?', a: 'Southern California today, with more cities opening. Vote for yours on the cities page.' },\n\t\t],\n\t},\n\task: { text: 'Send us a note and a real person will get back to you within 24 hours.' },\n\tbanners: [\n\t\t{ art: 'taco-stand', title: 'Know an owner who should hear about this?', text: 'Get $500 for every restaurant that joins. Free to refer, no cap.', primary: { label: 'Refer a restaurant', href: '/refer' }, secondary: { label: 'Share', href: '#' }, tone: 'peach' as const },\n\t\t{ art: 'hand-filming', title: 'Make food content near you?', text: 'Get invites to new local spots by text, eat and post. Free to join, no follower minimum.', primary: { label: 'Join free', href: '/creators' }, secondary: { label: 'How it works', href: '/creators#how' }, tone: 'lavender' as const },\n\t],\n}\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Home",
+      "label": "The home page",
+      "center": false,
+      "half": false,
+      "bleed": true,
+      "path": "react/examples/home-page/Home.tsx",
+      "content": "import { HomePage } from '@/react/components/pages/HomePage'\n// The whole home page, as the site lays it out. Its content is lib/pages/home.ts.\n\nexport default function Home() {\n  return <HomePage />\n}\n",
+      "requires": [
+        "ask-card",
+        "banner",
+        "feature-split",
+        "hero",
+        "offer",
+        "phone-frame",
+        "plan-card",
+        "qa-signs",
+        "quote",
+        "section-head",
+        "site-footer",
+        "site-header",
+        "stats",
+        "steps",
+        "story-cards"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/pages/HomePage.tsx",
+          "content": "import { FOOTER, HEADER } from '@/lib/pages/chrome'\nimport { HOME } from '@/lib/pages/home'\nimport { AskCard } from '@/react/components/site/AskCard'\nimport { Banner } from '@/react/components/site/Banner'\nimport { FeatureSplit } from '@/react/components/site/FeatureSplit'\nimport { Hero } from '@/react/components/site/Hero'\nimport { Offer } from '@/react/components/site/Offer'\nimport { PhoneFrame } from '@/react/components/site/PhoneFrame'\nimport { PlanCard } from '@/react/components/site/PlanCard'\nimport { QaSigns } from '@/react/components/site/QaSigns'\nimport { Quote } from '@/react/components/site/Quote'\nimport { SectionHead } from '@/react/components/site/SectionHead'\nimport { SiteFooter } from '@/react/components/site/SiteFooter'\nimport { SiteHeader } from '@/react/components/site/SiteHeader'\nimport { Stats } from '@/react/components/site/Stats'\nimport { Steps } from '@/react/components/site/Steps'\nimport { StoryCards } from '@/react/components/site/StoryCards'\nimport { cn } from '@/react/lib/cn'\n\n// The home page as the site lays it out (app/page.tsx): the bar; the lead with the pin on its rings and the figures;\n// an owner's word; how it works; what you get every month beside a phone; the offer to owners; owners' results; the\n// plan; questions and answers; the contact card; the two asks; the footer with its street. Content from\n// lib/pages/home.ts: replace it with yours. Sections sit 104px apart (56 on phones).\nexport interface HomePageProps {\n  /** Where the drawings are served. */\n  artBase?: string\n  className?: string\n}\n\nconst SECTION = 'py-(--ds-layout-section)'\nconst WRAP = 'mx-auto w-full max-w-(--ds-layout-page) px-(--ds-layout-gutter)'\n\nexport function HomePage({ artBase, className }: HomePageProps) {\n  const h = HOME\n  return (\n    <div data-ds=\"home-page\" className={cn('min-h-screen bg-surface text-fg', className)}>\n      <SiteHeader {...HEADER} artBase={artBase} />\n      <main>\n        <Hero badge={h.hero.badge} title={h.hero.title} accent={h.hero.accent} lead={h.hero.lead} actions={h.hero.actions}>\n          <Stats stats={h.hero.stats} />\n        </Hero>\n        <div className={SECTION}><Quote {...h.quote} artBase={artBase} /></div>\n        <section id=\"how\" className={cn(SECTION, WRAP, 'flex flex-col gap-14')}>\n          <SectionHead title={h.how.title} intro={h.how.intro} />\n          <Steps steps={h.how.steps} artBase={artBase} />\n        </section>\n        <div className={SECTION}>\n          <FeatureSplit title={h.monthly.title} text={h.monthly.text} points={h.monthly.points} action={h.monthly.action} media={<PhoneFrame post={h.monthly.post} note={h.monthly.note} />} />\n        </div>\n        <div className={SECTION}><Offer {...h.offer} artBase={artBase} /></div>\n        <section id=\"results\" className={cn(SECTION, WRAP, 'flex flex-col gap-10')}>\n          <SectionHead title={h.stories.title} intro={h.stories.intro} />\n          <StoryCards stories={h.stories.items} />\n        </section>\n        <section id=\"pricing\" className={cn(SECTION, WRAP, 'flex flex-col gap-10')}>\n          <SectionHead title={h.plan.title} />\n          <PlanCard plans={h.plan.plans} title={h.plan.head} included={h.plan.included} action={h.plan.action} art={h.plan.art} artBase={artBase} />\n        </section>\n        <section id=\"questions\" className={cn(SECTION, WRAP, 'flex flex-col gap-14')}>\n          <SectionHead title={h.questions.title} />\n          <QaSigns items={h.questions.items} />\n        </section>\n        <div id=\"ask\" className={cn(SECTION, WRAP)}><AskCard text={h.ask.text} /></div>\n        <div className={cn(WRAP, 'flex flex-col gap-6 pb-(--ds-layout-section)')}>\n          {h.banners.map((b) => <Banner key={b.title} {...b} artBase={artBase} />)}\n        </div>\n      </main>\n      <SiteFooter {...FOOTER} artBase={artBase} />\n    </div>\n  )\n}\n\nexport default HomePage\n"
+        },
+        {
+          "path": "lib/pages/home.ts",
+          "content": "// The home page's content (the site's home, with Acme where the site names real people or places), shared by both\n// flavors of the home page template.\nexport const HOME = {\n\thero: {\n\t\tbadge: 'Backed by Acme Ventures',\n\t\ttitle: 'Word of mouth',\n\t\taccent: 'for local businesses.',\n\t\tlead: 'We help local restaurants get discovered by the people who live around them.',\n\t\tactions: [{ label: 'Start growing today', href: '/signup', arrow: true }, { label: 'Are you a creator?', href: '/creators' }],\n\t\tstats: [{ value: '200+', label: 'restaurants on TryNearby' }, { live: 4589, label: 'creator visits through TryNearby' }, { value: '600+', label: 'zip codes with local creators' }],\n\t},\n\tquote: {\n\t\tscene: ['taco-shop', 'pointer', 'couple', 'filmer'],\n\t\tquote: \"I was messaging food influencers every week, and most of their followers didn't even live here.\",\n\t\tturn: 'Now our neighbors are the ones walking in.',\n\t\tname: 'Alex Rivera',\n\t\trole: 'Owner, Acme Tacos',\n\t},\n\thow: {\n\t\ttitle: 'How TryNearby works',\n\t\tintro: 'For local food spots, and the locals who love them.',\n\t\tsteps: [\n\t\t\t{ art: 'shop', title: 'A restaurant signs up', text: 'We start getting you discovered by locals right away.' },\n\t\t\t{ art: 'hand-filming', title: 'Local creators visit, film and post', text: 'Seen by people who live near you, your next customers.' },\n\t\t\t{ art: 'walk-in', title: 'Your neighborhood walks in', text: 'Word of mouth starts to spread.' },\n\t\t],\n\t},\n\tmonthly: {\n\t\ttitle: 'What you get every month',\n\t\ttext: 'A new group of local creators comes in, eats, films and posts. These are a few from last month.',\n\t\tpoints: ['Local creators visit and post within 7 days', 'Seen by people who live nearby, on short-video apps', 'Every view, like and save tracked in your dashboard', 'No contract, cancel any time'],\n\t\taction: { label: 'Start growing today', href: '/signup' },\n\t\tpost: { handle: '@acme.eats', caption: 'ten minutes of total silence', place: 'Acme Pita · Westside', likes: '1,890', comments: '145', saves: '312', shares: '86' },\n\t\tnote: \"From last month's visits\",\n\t},\n\toffer: {\n\t\tart: 'owner-waving',\n\t\tkicker: 'For restaurant owners',\n\t\ttitle: 'We bring your neighbors in.',\n\t\tprice: '$399/month per location',\n\t\tnote: 'No contract, cancel anytime',\n\t\tstepsTitle: 'Your first month',\n\t\tsteps: [\n\t\t\t{ title: 'Sign up', text: 'Tell us about your restaurant. It takes a few minutes.' },\n\t\t\t{ title: 'Creators get matched and booked', text: 'Within days, local creators are matched to you and booked.' },\n\t\t\t{ title: 'They post within 7 days', text: 'Each creator posts within 7 days of their visit.' },\n\t\t\t{ title: 'Updates all along the way', text: 'We text you as visits are booked and videos go live.' },\n\t\t],\n\t\taction: { label: 'Start growing today', href: '/signup' },\n\t},\n\tstories: {\n\t\ttitle: 'Hear it from owners',\n\t\tintro: 'Owners in your area, and what changed once their neighbors started posting.',\n\t\titems: [\n\t\t\t{ name: 'Alex Rivera', place: 'Acme Tacos · Pasadena', result: 'Lines out the door by week three', quote: 'People came in holding their phones, showing us the video.', stats: [{ value: '120K', label: 'local views' }, { value: '14', label: 'creator visits' }] },\n\t\t\t{ name: 'Sam Lee', place: 'Acme Noodles · Torrance', result: 'Our slow Tuesdays filled up', quote: 'Neighbors we had never seen are regulars now.', stats: [{ value: '86K', label: 'local views' }, { value: '11', label: 'creator visits' }] },\n\t\t\t{ name: 'Jordan Park', place: 'Acme Cafe · Long Beach', result: 'Reviews doubled in a month', quote: 'They post, their friends come, and then they post too.', stats: [{ value: '64K', label: 'local views' }, { value: '9', label: 'creator visits' }] },\n\t\t],\n\t},\n\tplan: {\n\t\ttitle: 'Ready to get your business on TryNearby?',\n\t\tart: 'taco-stand',\n\t\tplans: [\n\t\t\t{ label: 'Monthly', price: '$399', unit: '/mo per location', note: 'Month to month. Cancel any time.' },\n\t\t\t{ label: 'Quarterly', price: '$332', unit: '/mo per location, billed quarterly', note: 'Billed every three months.', badge: 'Save 17%' },\n\t\t],\n\t\thead: 'One plan. Everything included.',\n\t\tincluded: ['A new group of creators every month', 'Fully managed creator flow', 'Analytics dashboard and reporting', 'Dedicated account support'],\n\t\taction: { label: 'Start growing today', href: '/signup' },\n\t},\n\tquestions: {\n\t\ttitle: 'Questions and answers',\n\t\titems: [\n\t\t\t{ q: 'Do I need to do anything?', a: 'Nothing. You just serve the customer when they walk in. We handle all outreach, scheduling and follow-up, and text you whenever a creator books or posts.' },\n\t\t\t{ q: 'What is the commitment?', a: 'No contracts. It is month to month and you can cancel any time.' },\n\t\t\t{ q: 'How quickly will I see results?', a: 'Creators visit, film and post within 7 days of signing up.' },\n\t\t\t{ q: 'What kind of businesses is this for?', a: 'Restaurants, cafes, bakeries and other food and drink spots that want more locals through the door.' },\n\t\t\t{ q: 'Where is TryNearby live?', a: 'Southern California today, with more cities opening. Vote for yours on the cities page.' },\n\t\t],\n\t},\n\task: { text: 'Send us a note and a real person will get back to you within 24 hours.' },\n\tbanners: [\n\t\t{ art: 'taco-stand', title: 'Know an owner who should hear about this?', text: 'Get $500 for every restaurant that joins. Free to refer, no cap.', primary: { label: 'Refer a restaurant', href: '/refer' }, secondary: { label: 'Share', href: '#' }, tone: 'peach' as const },\n\t\t{ art: 'hand-filming', title: 'Make food content near you?', text: 'Get invites to new local spots by text, eat and post. Free to join, no follower minimum.', primary: { label: 'Join free', href: '/creators' }, secondary: { label: 'How it works', href: '/creators#how' }, tone: 'lavender' as const },\n\t],\n}\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "ask-card",
+        "banner",
+        "feature-split",
+        "hero",
+        "offer",
+        "phone-frame",
+        "plan-card",
+        "qa-signs",
+        "quote",
+        "section-head",
+        "site-footer",
+        "site-header",
+        "stats",
+        "steps",
+        "story-cards"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "HomePage",
+            "file": "react/components/pages/HomePage.tsx",
+            "props": [
+              {
+                "name": "artBase",
+                "type": "string",
+                "required": false,
+                "description": "Where the drawings are served."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Home",
+          "label": "The home page",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "react/examples/home-page/Home.tsx",
+          "content": "import { HomePage } from '@/react/components/pages/HomePage'\n// The whole home page, as the site lays it out. Its content is lib/pages/home.ts.\n\nexport default function Home() {\n  return <HomePage />\n}\n",
+          "registryDependencies": [
+            "ask-card",
+            "banner",
+            "feature-split",
+            "hero",
+            "offer",
+            "phone-frame",
+            "plan-card",
+            "qa-signs",
+            "quote",
+            "section-head",
+            "site-footer",
+            "site-header",
+            "stats",
+            "steps",
+            "story-cards"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/pages/home-page.ts",
+          "content": "import { html } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport { FOOTER, HEADER } from '@/lib/pages/chrome'\nimport { HOME } from '@/lib/pages/home'\nimport '@/elements/components/site/site-header'\nimport '@/elements/components/site/site-footer'\nimport '@/elements/components/site/hero'\nimport '@/elements/components/site/stats'\nimport '@/elements/components/site/quote'\nimport '@/elements/components/site/section-head'\nimport '@/elements/components/site/steps'\nimport '@/elements/components/site/feature-split'\nimport '@/elements/components/site/phone-frame'\nimport '@/elements/components/site/offer'\nimport '@/elements/components/site/story-cards'\nimport '@/elements/components/site/plan-card'\nimport '@/elements/components/site/qa-signs'\nimport '@/elements/components/site/ask-card'\nimport '@/elements/components/site/banner'\nimport styles from 'virtual:tw'\n\n// HomePage.tsx as <tn-home-page>: the whole home page from lib/pages/home.ts, in the site's order.\nconst SECTION = 'py-(--ds-layout-section)'\nconst WRAP = 'mx-auto w-full max-w-(--ds-layout-page) px-(--ds-layout-gutter)'\n\n/**\n * @summary The home page: lead, quote, how it works, what you get, offer, stories, plan, questions, contact, asks.\n */\nexport class HomePage extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"home-page\"]'))\n\tstatic properties = { artBase: { attribute: 'art-base' } }\n\t/** Where the drawings are served. */\n\tartBase?: string\n\n\trender() {\n\t\tconst h = HOME\n\t\tconst a = this.artBase\n\t\treturn html`<div data-ds=\"home-page\" class=\"min-h-screen bg-surface text-fg\">\n\t\t\t<tn-site-header .menus=${HEADER.menus} .links=${HEADER.links} .primary=${HEADER.primary} .artBase=${a ?? '/trynearby-ds/art'}></tn-site-header>\n\t\t\t<main>\n\t\t\t\t<tn-hero badge=${h.hero.badge} heading=${h.hero.title} accent=${h.hero.accent} lead=${h.hero.lead} .actions=${h.hero.actions}><tn-stats .stats=${h.hero.stats}></tn-stats></tn-hero>\n\t\t\t\t<div class=${SECTION}><tn-quote .scene=${h.quote.scene} quote=${h.quote.quote} turn=${h.quote.turn} name=${h.quote.name} person-role=${h.quote.role} .artBase=${a}></tn-quote></div>\n\t\t\t\t<section id=\"how\" class=${`${SECTION} ${WRAP} flex flex-col gap-14`}><tn-section-head heading=${h.how.title} intro=${h.how.intro}></tn-section-head><tn-steps .steps=${h.how.steps} .artBase=${a}></tn-steps></section>\n\t\t\t\t<div class=${SECTION}><tn-feature-split heading=${h.monthly.title} text=${h.monthly.text} .points=${h.monthly.points} .action=${h.monthly.action}><tn-phone-frame slot=\"media\" .post=${h.monthly.post} note=${h.monthly.note}></tn-phone-frame></tn-feature-split></div>\n\t\t\t\t<div class=${SECTION}><tn-offer art=${h.offer.art} kicker=${h.offer.kicker} heading=${h.offer.title} price=${h.offer.price} note=${h.offer.note} steps-title=${h.offer.stepsTitle} .steps=${h.offer.steps} .action=${h.offer.action} .artBase=${a}></tn-offer></div>\n\t\t\t\t<section id=\"results\" class=${`${SECTION} ${WRAP} flex flex-col gap-10`}><tn-section-head heading=${h.stories.title} intro=${h.stories.intro}></tn-section-head><tn-story-cards .stories=${h.stories.items}></tn-story-cards></section>\n\t\t\t\t<section id=\"pricing\" class=${`${SECTION} ${WRAP} flex flex-col gap-10`}><tn-section-head heading=${h.plan.title}></tn-section-head><tn-plan-card .plans=${h.plan.plans} heading=${h.plan.head} .included=${h.plan.included} .action=${h.plan.action} art=${h.plan.art} .artBase=${a}></tn-plan-card></section>\n\t\t\t\t<section id=\"questions\" class=${`${SECTION} ${WRAP} flex flex-col gap-14`}><tn-section-head heading=${h.questions.title}></tn-section-head><tn-qa-signs .items=${h.questions.items}></tn-qa-signs></section>\n\t\t\t\t<div id=\"ask\" class=${`${SECTION} ${WRAP}`}><tn-ask-card text=${h.ask.text}></tn-ask-card></div>\n\t\t\t\t<div class=${`${WRAP} flex flex-col gap-6 pb-(--ds-layout-section)`}>${h.banners.map((b) => html`<tn-banner art=${b.art} heading=${b.title} text=${b.text} .primary=${b.primary} .secondary=${b.secondary} tone=${b.tone} .artBase=${a}></tn-banner>`)}</div>\n\t\t\t</main>\n\t\t\t<tn-site-footer about=${FOOTER.about} .columns=${FOOTER.columns} .social=${FOOTER.social} .legal=${FOOTER.legal} .street=${FOOTER.street} .artBase=${a ?? '/trynearby-ds/art'}></tn-site-footer>\n\t\t</div>`\n\t}\n}\n\ndefine('home-page', HomePage)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/home-page.js",
+        "elements/site-header.js",
+        "elements/site-footer.js",
+        "elements/hero.js",
+        "elements/stats.js",
+        "elements/quote.js",
+        "elements/section-head.js",
+        "elements/steps.js",
+        "elements/feature-split.js",
+        "elements/phone-frame.js",
+        "elements/offer.js",
+        "elements/story-cards.js",
+        "elements/plan-card.js",
+        "elements/qa-signs.js",
+        "elements/ask-card.js",
+        "elements/banner.js",
+        "elements/logo.js",
+        "elements/button.js",
+        "elements/chalk-rings.js",
+        "elements/flip-counter.js"
+      ],
+      "tag": "tn-home-page",
+      "tags": [
+        "tn-home-page"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "ask-card",
+        "banner",
+        "button",
+        "chalk-rings",
+        "feature-split",
+        "flip-counter",
+        "hero",
+        "logo",
+        "offer",
+        "phone-frame",
+        "plan-card",
+        "qa-signs",
+        "quote",
+        "section-head",
+        "site-footer",
+        "site-header",
+        "stats",
+        "steps",
+        "story-cards"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "tn-home-page",
+            "name": "HomePage",
+            "module": "elements/home-page.js",
+            "description": "The home page: lead, quote, how it works, what you get, offer, stories, plan, questions, contact, asks.",
+            "attributes": [
+              {
+                "name": "art-base",
+                "field": "artBase",
+                "type": "string | undefined",
+                "description": "Where the drawings are served."
+              }
+            ],
+            "properties": [
+              {
+                "name": "artBase",
+                "type": "string | undefined",
+                "description": "Where the drawings are served.",
+                "attribute": "art-base"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Home",
+          "label": "The home page",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "elements/examples/home-page/Home.html",
+          "content": "<!-- The whole home page, as the site lays it out. Its content is lib/pages/home.ts. -->\n<tn-home-page></tn-home-page>\n"
+        }
+      ]
+    }
+  }
+}

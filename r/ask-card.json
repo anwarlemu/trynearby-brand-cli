@@ -1,0 +1,235 @@
+{
+  "name": "ask-card",
+  "title": "Ask card",
+  "type": "registry:ui",
+  "group": "site",
+  "description": "A contact card: lavender in a drawn ink outline and shadow, a title and a line of copy beside a short form (name and email side by side, a message, the orange submit across). Fields are white in an ink ring; focused, an orange slab drops under them.",
+  "use_for": "Still have a question? at the foot of a page; any short form that should feel friendly.",
+  "never": [
+    "More than four fields: a long form is a page (Form)",
+    "A dark submit here: the form's submit is orange"
+  ],
+  "source": "The home page's .ask (lavender, 2px ink, the wide drawn corner, a 6px shadow, 56px in) and styles/forms.css (inputs 48px, an inset 2px ink ring, an 8px corner, cream on hover, a 4px orange slab on focus, placeholders in ink-soft at 60%; the .btn-accent submit).",
+  "body": "",
+  "requires": [
+    "button",
+    "illustration"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/site/AskCard.tsx",
+      "content": "'use client'\nimport type { FormEvent } from 'react'\nimport { artSrc } from '@/lib/art'\nimport { Button } from '@/react/components/ui/Button'\nimport { cn } from '@/react/lib/cn'\n\n// \"Still have a question?\" (the home page's .ask): a lavender card in a 2px ink outline with the wide drawn corner and a\n// 6px ink shadow. Left: a drawing, the title at the section size and a line of copy. Right: name and email side by side,\n// a message, and the orange submit across the full width. Fields are white with a 2px ink ring and an 8px corner; under\n// the pointer they turn cream; focused, an orange slab drops under them. onSubmit gets the values; the page sends them.\nexport interface AskCardProps {\n  title?: string\n  text?: string\n  /** A drawing above the title (brand/art name). */\n  art?: string\n  submitLabel?: string\n  onSubmit?: (values: { name: string; email: string; message: string }) => void\n  artBase?: string\n  className?: string\n}\n\nconst FIELD = 'h-control-field w-full rounded-field border-0 bg-surface-raised px-4 type-input text-fg shadow-[inset_0_0_0_2px_var(--ds-color-ink)] outline-none transition-[box-shadow,background-color] duration-150 ease-out placeholder:text-fg-faint hover:not-focus:bg-surface-hover focus:shadow-[inset_0_0_0_2px_var(--ds-color-ink),var(--ds-shadow-field-focus)]'\n\nexport function AskCard({ title = 'Still have a question?', text, art, submitLabel = 'Send message', onSubmit, artBase, className }: AskCardProps) {\n  const submit = (e: FormEvent<HTMLFormElement>) => {\n    e.preventDefault()\n    const f = new FormData(e.currentTarget)\n    onSubmit?.({ name: String(f.get('name') ?? ''), email: String(f.get('email') ?? ''), message: String(f.get('message') ?? '') })\n  }\n  return (\n    <section data-ds=\"ask-card\" className={cn('grid w-full items-center gap-10 rounded-container border-2 border-edge-strong bg-surface-lavender p-14 shadow-ds-panel max-md:p-6 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]', className)}>\n      <div className=\"flex flex-col items-start gap-6\">\n        {art && <img src={artSrc(art, artBase)} alt=\"\" className=\"block h-24 w-auto\" />}\n        <h2 className=\"type-section text-fg\">{title}</h2>\n        {text && <p className=\"max-w-88 type-body text-fg\">{text}</p>}\n      </div>\n      <form onSubmit={submit} className=\"flex flex-col gap-4\">\n        <div className=\"grid gap-3 sm:grid-cols-2\">\n          <label className=\"flex flex-col gap-2 type-ui-strong text-fg\">Name<input name=\"name\" autoComplete=\"name\" placeholder=\"Your name\" className={FIELD} /></label>\n          <label className=\"flex flex-col gap-2 type-ui-strong text-fg\">Email<input name=\"email\" type=\"email\" autoComplete=\"email\" placeholder=\"you@acme.com\" className={FIELD} /></label>\n        </div>\n        <label className=\"flex flex-col gap-2 type-ui-strong text-fg\">Message<textarea name=\"message\" rows={4} placeholder=\"How can we help you?\" className={cn(FIELD, 'h-auto resize-y py-3')} /></label>\n        <Button type=\"submit\" variant=\"accent\" size=\"form\" className=\"mt-2 w-full\">{submitLabel}</Button>\n      </form>\n    </section>\n  )\n}\n\nexport default AskCard\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Ask",
+      "label": "The contact card",
+      "center": true,
+      "half": false,
+      "path": "react/examples/ask-card/Ask.tsx",
+      "content": "import { AskCard } from '@/react/components/site/AskCard'\n// The contact card at the foot of the home page.\n\nexport default function Ask() {\n  return <AskCard className=\"max-w-5xl\" text=\"Send us a note and a real person will get back to you within 24 hours.\" />\n}\n",
+      "requires": [
+        "button",
+        "illustration"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/site/AskCard.tsx",
+          "content": "'use client'\nimport type { FormEvent } from 'react'\nimport { artSrc } from '@/lib/art'\nimport { Button } from '@/react/components/ui/Button'\nimport { cn } from '@/react/lib/cn'\n\n// \"Still have a question?\" (the home page's .ask): a lavender card in a 2px ink outline with the wide drawn corner and a\n// 6px ink shadow. Left: a drawing, the title at the section size and a line of copy. Right: name and email side by side,\n// a message, and the orange submit across the full width. Fields are white with a 2px ink ring and an 8px corner; under\n// the pointer they turn cream; focused, an orange slab drops under them. onSubmit gets the values; the page sends them.\nexport interface AskCardProps {\n  title?: string\n  text?: string\n  /** A drawing above the title (brand/art name). */\n  art?: string\n  submitLabel?: string\n  onSubmit?: (values: { name: string; email: string; message: string }) => void\n  artBase?: string\n  className?: string\n}\n\nconst FIELD = 'h-control-field w-full rounded-field border-0 bg-surface-raised px-4 type-input text-fg shadow-[inset_0_0_0_2px_var(--ds-color-ink)] outline-none transition-[box-shadow,background-color] duration-150 ease-out placeholder:text-fg-faint hover:not-focus:bg-surface-hover focus:shadow-[inset_0_0_0_2px_var(--ds-color-ink),var(--ds-shadow-field-focus)]'\n\nexport function AskCard({ title = 'Still have a question?', text, art, submitLabel = 'Send message', onSubmit, artBase, className }: AskCardProps) {\n  const submit = (e: FormEvent<HTMLFormElement>) => {\n    e.preventDefault()\n    const f = new FormData(e.currentTarget)\n    onSubmit?.({ name: String(f.get('name') ?? ''), email: String(f.get('email') ?? ''), message: String(f.get('message') ?? '') })\n  }\n  return (\n    <section data-ds=\"ask-card\" className={cn('grid w-full items-center gap-10 rounded-container border-2 border-edge-strong bg-surface-lavender p-14 shadow-ds-panel max-md:p-6 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]', className)}>\n      <div className=\"flex flex-col items-start gap-6\">\n        {art && <img src={artSrc(art, artBase)} alt=\"\" className=\"block h-24 w-auto\" />}\n        <h2 className=\"type-section text-fg\">{title}</h2>\n        {text && <p className=\"max-w-88 type-body text-fg\">{text}</p>}\n      </div>\n      <form onSubmit={submit} className=\"flex flex-col gap-4\">\n        <div className=\"grid gap-3 sm:grid-cols-2\">\n          <label className=\"flex flex-col gap-2 type-ui-strong text-fg\">Name<input name=\"name\" autoComplete=\"name\" placeholder=\"Your name\" className={FIELD} /></label>\n          <label className=\"flex flex-col gap-2 type-ui-strong text-fg\">Email<input name=\"email\" type=\"email\" autoComplete=\"email\" placeholder=\"you@acme.com\" className={FIELD} /></label>\n        </div>\n        <label className=\"flex flex-col gap-2 type-ui-strong text-fg\">Message<textarea name=\"message\" rows={4} placeholder=\"How can we help you?\" className={cn(FIELD, 'h-auto resize-y py-3')} /></label>\n        <Button type=\"submit\" variant=\"accent\" size=\"form\" className=\"mt-2 w-full\">{submitLabel}</Button>\n      </form>\n    </section>\n  )\n}\n\nexport default AskCard\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "illustration"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "AskCard",
+            "file": "react/components/site/AskCard.tsx",
+            "props": [
+              {
+                "name": "title",
+                "type": "string",
+                "required": false,
+                "default": "'Still have a question?'"
+              },
+              {
+                "name": "text",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "art",
+                "type": "string",
+                "required": false,
+                "description": "A drawing above the title (brand/art name)."
+              },
+              {
+                "name": "submitLabel",
+                "type": "string",
+                "required": false,
+                "default": "'Send message'"
+              },
+              {
+                "name": "onSubmit",
+                "type": "(values: { name: string; email: string; message: string }) => void",
+                "required": false
+              },
+              {
+                "name": "artBase",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Ask",
+          "label": "The contact card",
+          "center": true,
+          "half": false,
+          "path": "react/examples/ask-card/Ask.tsx",
+          "content": "import { AskCard } from '@/react/components/site/AskCard'\n// The contact card at the foot of the home page.\n\nexport default function Ask() {\n  return <AskCard className=\"max-w-5xl\" text=\"Send us a note and a real person will get back to you within 24 hours.\" />\n}\n",
+          "registryDependencies": [
+            "button",
+            "illustration"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/site/ask-card.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport { artSrc } from '@/lib/art'\nimport '@/elements/components/ui/button'\nimport styles from 'virtual:tw'\n\n// AskCard.tsx as <tn-ask-card>: a lavender card with a title and a short form (name, email, message, the orange submit).\nconst FIELD = 'h-control-field w-full rounded-field border-0 bg-surface-raised px-4 type-input text-fg shadow-[inset_0_0_0_2px_var(--ds-color-ink)] outline-none transition-[box-shadow,background-color] duration-150 ease-out placeholder:text-fg-faint hover:not-focus:bg-surface-hover focus:shadow-[inset_0_0_0_2px_var(--ds-color-ink),var(--ds-shadow-field-focus)]'\n\n/**\n * @summary A contact card: a title beside a short form.\n * @fires submit - detail is { name, email, message }.\n */\nexport class AskCard extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"ask-card\"]'))\n\tstatic properties = { heading: {}, text: {}, art: {}, submitLabel: { attribute: 'submit-label' }, artBase: { attribute: 'art-base' } }\n\t/** The title (React's `title`). */\n\theading = 'Still have a question?'\n\ttext?: string\n\tart?: string\n\tsubmitLabel = 'Send message'\n\tartBase?: string\n\n\tprivate submit(e: Event) {\n\t\te.preventDefault()\n\t\tconst f = new FormData(e.currentTarget as HTMLFormElement)\n\t\tthis.emit('submit', { name: String(f.get('name') ?? ''), email: String(f.get('email') ?? ''), message: String(f.get('message') ?? '') })\n\t}\n\n\trender() {\n\t\treturn html`<section data-ds=\"ask-card\" class=\"grid w-full items-center gap-10 rounded-container border-2 border-edge-strong bg-surface-lavender p-14 shadow-ds-panel max-md:p-6 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]\">\n\t\t\t<div class=\"flex flex-col items-start gap-6\">${this.art ? html`<img src=${artSrc(this.art, this.artBase)} alt=\"\" class=\"block h-24 w-auto\">` : nothing}<h2 class=\"type-section text-fg\">${this.heading}</h2>${this.text ? html`<p class=\"max-w-88 type-body text-fg\">${this.text}</p>` : nothing}</div>\n\t\t\t<form @submit=${this.submit} class=\"flex flex-col gap-4\">\n\t\t\t\t<div class=\"grid gap-3 sm:grid-cols-2\"><label class=\"flex flex-col gap-2 type-ui-strong text-fg\">Name<input name=\"name\" autocomplete=\"name\" placeholder=\"Your name\" class=${FIELD}></label><label class=\"flex flex-col gap-2 type-ui-strong text-fg\">Email<input name=\"email\" type=\"email\" autocomplete=\"email\" placeholder=\"you@acme.com\" class=${FIELD}></label></div>\n\t\t\t\t<label class=\"flex flex-col gap-2 type-ui-strong text-fg\">Message<textarea name=\"message\" rows=\"4\" placeholder=\"How can we help you?\" class=${`${FIELD} h-auto resize-y py-3`}></textarea></label>\n\t\t\t\t<tn-button type=\"submit\" variant=\"accent\" size=\"form\" class=\"mt-2 w-full\">${this.submitLabel}</tn-button>\n\t\t\t</form>\n\t\t</section>`\n\t}\n}\n\ndefine('ask-card', AskCard)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/ask-card.js",
+        "elements/button.js"
+      ],
+      "tag": "tn-ask-card",
+      "tags": [
+        "tn-ask-card"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "tn-ask-card",
+            "name": "AskCard",
+            "module": "elements/ask-card.js",
+            "description": "A contact card: a title beside a short form.",
+            "attributes": [
+              {
+                "name": "heading",
+                "field": "heading",
+                "type": "string",
+                "default": "'Still have a question?'",
+                "description": "The title (React's `title`)."
+              },
+              {
+                "name": "text",
+                "field": "text",
+                "type": "string | undefined"
+              },
+              {
+                "name": "art",
+                "field": "art",
+                "type": "string | undefined"
+              },
+              {
+                "name": "submit-label",
+                "field": "submitLabel",
+                "type": "string",
+                "default": "'Send message'"
+              },
+              {
+                "name": "art-base",
+                "field": "artBase",
+                "type": "string | undefined"
+              }
+            ],
+            "properties": [
+              {
+                "name": "heading",
+                "type": "string",
+                "default": "'Still have a question?'",
+                "description": "The title (React's `title`).",
+                "attribute": "heading"
+              },
+              {
+                "name": "text",
+                "type": "string | undefined",
+                "attribute": "text"
+              },
+              {
+                "name": "art",
+                "type": "string | undefined",
+                "attribute": "art"
+              },
+              {
+                "name": "submitLabel",
+                "type": "string",
+                "default": "'Send message'",
+                "attribute": "submit-label"
+              },
+              {
+                "name": "artBase",
+                "type": "string | undefined",
+                "attribute": "art-base"
+              }
+            ],
+            "events": [
+              {
+                "name": "submit",
+                "description": "detail is { name, email, message }."
+              }
+            ],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Ask",
+          "label": "The contact card",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/ask-card/Ask.html",
+          "content": "<!-- The contact card at the foot of the home page. -->\n<tn-ask-card class=\"max-w-5xl\" text=\"Send us a note and a real person will get back to you within 24 hours.\"></tn-ask-card>\n"
+        }
+      ]
+    }
+  }
+}

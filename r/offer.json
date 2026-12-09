@@ -1,0 +1,317 @@
+{
+  "name": "offer",
+  "title": "Offer",
+  "type": "registry:ui",
+  "group": "site",
+  "description": "The offer to one audience: a big drawing beside a kicker, the title, the price with a soft note, numbered steps (each number in an orange circle with an ink ring) and the dark button.",
+  "use_for": "The section that tells owners (or creators) what they get and what happens next.",
+  "never": [
+    "More than one price, or a price without its terms",
+    "Steps without a number, or numbers in another color"
+  ],
+  "source": "The home page's .role (img.role-illo 400 wide, p.kicker, the title at 48, p.role-price Parkinsans 20 over 20px ink-soft, h3.role-sub, ol.guide-steps with 36px orange numbers in a 2px ink ring, the .btn-ink with its arrow).",
+  "body": "",
+  "requires": [
+    "button",
+    "illustration"
+  ],
+  "dependencies": [
+    "lucide-react@0.479.0"
+  ],
+  "files": [
+    {
+      "path": "react/components/site/Offer.tsx",
+      "content": "import { ArrowRight } from 'lucide-react'\nimport { artSrc } from '@/lib/art'\nimport { Button } from '@/react/components/ui/Button'\nimport { cn } from '@/react/lib/cn'\n\n// The offer to one audience (the home page's .role, \"For restaurant owners\"): a big drawing on one side; on the other a\n// kicker (an orange dot and a label), the title at 48px, the price in Parkinsans with a soft note under it, a small head\n// and numbered steps (each number in an orange circle with an ink ring, a Parkinsans title over a 14px line), then the\n// dark button. `flip` puts the drawing on the right.\nexport interface OfferStep { title: string; text?: string }\n\nexport interface OfferProps {\n  kicker?: string\n  title: string\n  /** The price line (\"$399/month per location\"). */\n  price?: string\n  /** Under the price (\"No contract, cancel anytime\"). */\n  note?: string\n  /** A small head over the steps (\"Your first month\"). */\n  stepsTitle?: string\n  steps?: OfferStep[]\n  action?: { label: string; href: string }\n  /** The drawing (brand/art name). */\n  art?: string\n  flip?: boolean\n  artBase?: string\n  className?: string\n}\n\nexport function Offer({ kicker, title, price, note, stepsTitle, steps = [], action, art, flip = false, artBase, className }: OfferProps) {\n  return (\n    <section data-ds=\"offer\" className={cn('mx-auto grid w-full max-w-(--ds-layout-page) items-center gap-12 px-(--ds-layout-gutter) md:grid-cols-2 md:gap-20', className)}>\n      {art && <img src={artSrc(art, artBase)} alt=\"\" className={cn('mx-auto block h-auto w-full max-w-100', flip && 'md:order-2')} />}\n      <div className=\"flex flex-col items-start gap-4\">\n        {kicker && <p className=\"flex items-center gap-2 type-label text-fg\"><span aria-hidden=\"true\" className=\"size-3 rounded-full border-[1.5px] border-edge-strong bg-surface-accent\" />{kicker}</p>}\n        <h2 className=\"type-display-s text-fg md:text-(length:--ds-text-heading-2)\">{title}</h2>\n        {(price || note) && (\n          <p className=\"flex flex-col\">\n            {price && <span className=\"type-heading-4 text-fg\">{price}</span>}\n            {note && <span className=\"type-body text-fg-soft\">{note}</span>}\n          </p>\n        )}\n        {steps.length > 0 && (\n          <div className=\"mt-4 flex flex-col gap-4\">\n            {stepsTitle && <h3 className=\"type-heading-4 text-fg\">{stepsTitle}</h3>}\n            <ol className=\"flex flex-col gap-4\">\n              {steps.map((s, i) => (\n                <li key={s.title} className=\"flex items-start gap-4\">\n                  <span aria-hidden=\"true\" className=\"flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-edge-strong bg-surface-accent type-label text-fg-on-accent\">{i + 1}</span>\n                  <span className=\"flex flex-col\">\n                    <span className=\"type-heading-4 text-fg\">{s.title}</span>\n                    {s.text && <span className=\"type-ui text-fg-soft\">{s.text}</span>}\n                  </span>\n                </li>\n              ))}\n            </ol>\n          </div>\n        )}\n        {action && (\n          <Button href={action.href} className=\"mt-6\">{action.label}<ArrowRight aria-hidden=\"true\" size={16} strokeWidth={2.5} /></Button>\n        )}\n      </div>\n    </section>\n  )\n}\n\nexport default Offer\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Owners",
+      "label": "For owners",
+      "center": true,
+      "half": false,
+      "path": "react/examples/offer/Owners.tsx",
+      "content": "import { Offer } from '@/react/components/site/Offer'\n// The offer to restaurant owners, beside the owner waving from his door.\n\nexport default function Owners() {\n  return (\n    <Offer\n      art=\"owner-waving\"\n      kicker=\"For restaurant owners\"\n      title=\"We bring your neighbors in.\"\n      price=\"$399/month per location\"\n      note=\"No contract, cancel anytime\"\n      stepsTitle=\"Your first month\"\n      steps={[\n        { title: 'Sign up', text: 'Tell us about your restaurant. It takes a few minutes.' },\n        { title: 'Creators get matched and booked', text: 'Within days, local creators are matched to you and booked.' },\n        { title: 'They post within 7 days', text: 'Each creator posts within 7 days of their visit.' },\n        { title: 'Updates all along the way', text: 'We text you as visits are booked and videos go live.' },\n      ]}\n      action={{ label: 'Start growing today', href: '#' }}\n    />\n  )\n}\n",
+      "requires": [
+        "button",
+        "illustration"
+      ],
+      "packages": [
+        "lucide-react"
+      ]
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/site/Offer.tsx",
+          "content": "import { ArrowRight } from 'lucide-react'\nimport { artSrc } from '@/lib/art'\nimport { Button } from '@/react/components/ui/Button'\nimport { cn } from '@/react/lib/cn'\n\n// The offer to one audience (the home page's .role, \"For restaurant owners\"): a big drawing on one side; on the other a\n// kicker (an orange dot and a label), the title at 48px, the price in Parkinsans with a soft note under it, a small head\n// and numbered steps (each number in an orange circle with an ink ring, a Parkinsans title over a 14px line), then the\n// dark button. `flip` puts the drawing on the right.\nexport interface OfferStep { title: string; text?: string }\n\nexport interface OfferProps {\n  kicker?: string\n  title: string\n  /** The price line (\"$399/month per location\"). */\n  price?: string\n  /** Under the price (\"No contract, cancel anytime\"). */\n  note?: string\n  /** A small head over the steps (\"Your first month\"). */\n  stepsTitle?: string\n  steps?: OfferStep[]\n  action?: { label: string; href: string }\n  /** The drawing (brand/art name). */\n  art?: string\n  flip?: boolean\n  artBase?: string\n  className?: string\n}\n\nexport function Offer({ kicker, title, price, note, stepsTitle, steps = [], action, art, flip = false, artBase, className }: OfferProps) {\n  return (\n    <section data-ds=\"offer\" className={cn('mx-auto grid w-full max-w-(--ds-layout-page) items-center gap-12 px-(--ds-layout-gutter) md:grid-cols-2 md:gap-20', className)}>\n      {art && <img src={artSrc(art, artBase)} alt=\"\" className={cn('mx-auto block h-auto w-full max-w-100', flip && 'md:order-2')} />}\n      <div className=\"flex flex-col items-start gap-4\">\n        {kicker && <p className=\"flex items-center gap-2 type-label text-fg\"><span aria-hidden=\"true\" className=\"size-3 rounded-full border-[1.5px] border-edge-strong bg-surface-accent\" />{kicker}</p>}\n        <h2 className=\"type-display-s text-fg md:text-(length:--ds-text-heading-2)\">{title}</h2>\n        {(price || note) && (\n          <p className=\"flex flex-col\">\n            {price && <span className=\"type-heading-4 text-fg\">{price}</span>}\n            {note && <span className=\"type-body text-fg-soft\">{note}</span>}\n          </p>\n        )}\n        {steps.length > 0 && (\n          <div className=\"mt-4 flex flex-col gap-4\">\n            {stepsTitle && <h3 className=\"type-heading-4 text-fg\">{stepsTitle}</h3>}\n            <ol className=\"flex flex-col gap-4\">\n              {steps.map((s, i) => (\n                <li key={s.title} className=\"flex items-start gap-4\">\n                  <span aria-hidden=\"true\" className=\"flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-edge-strong bg-surface-accent type-label text-fg-on-accent\">{i + 1}</span>\n                  <span className=\"flex flex-col\">\n                    <span className=\"type-heading-4 text-fg\">{s.title}</span>\n                    {s.text && <span className=\"type-ui text-fg-soft\">{s.text}</span>}\n                  </span>\n                </li>\n              ))}\n            </ol>\n          </div>\n        )}\n        {action && (\n          <Button href={action.href} className=\"mt-6\">{action.label}<ArrowRight aria-hidden=\"true\" size={16} strokeWidth={2.5} /></Button>\n        )}\n      </div>\n    </section>\n  )\n}\n\nexport default Offer\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "illustration"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "Offer",
+            "file": "react/components/site/Offer.tsx",
+            "props": [
+              {
+                "name": "kicker",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "title",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "price",
+                "type": "string",
+                "required": false,
+                "description": "The price line (\"$399/month per location\")."
+              },
+              {
+                "name": "note",
+                "type": "string",
+                "required": false,
+                "description": "Under the price (\"No contract, cancel anytime\")."
+              },
+              {
+                "name": "stepsTitle",
+                "type": "string",
+                "required": false,
+                "description": "A small head over the steps (\"Your first month\")."
+              },
+              {
+                "name": "steps",
+                "type": "OfferStep[]",
+                "required": false,
+                "default": "[]"
+              },
+              {
+                "name": "action",
+                "type": "{ label: string; href: string }",
+                "required": false
+              },
+              {
+                "name": "art",
+                "type": "string",
+                "required": false,
+                "description": "The drawing (brand/art name)."
+              },
+              {
+                "name": "flip",
+                "type": "boolean",
+                "required": false,
+                "default": "false"
+              },
+              {
+                "name": "artBase",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Owners",
+          "label": "For owners",
+          "center": true,
+          "half": false,
+          "path": "react/examples/offer/Owners.tsx",
+          "content": "import { Offer } from '@/react/components/site/Offer'\n// The offer to restaurant owners, beside the owner waving from his door.\n\nexport default function Owners() {\n  return (\n    <Offer\n      art=\"owner-waving\"\n      kicker=\"For restaurant owners\"\n      title=\"We bring your neighbors in.\"\n      price=\"$399/month per location\"\n      note=\"No contract, cancel anytime\"\n      stepsTitle=\"Your first month\"\n      steps={[\n        { title: 'Sign up', text: 'Tell us about your restaurant. It takes a few minutes.' },\n        { title: 'Creators get matched and booked', text: 'Within days, local creators are matched to you and booked.' },\n        { title: 'They post within 7 days', text: 'Each creator posts within 7 days of their visit.' },\n        { title: 'Updates all along the way', text: 'We text you as visits are booked and videos go live.' },\n      ]}\n      action={{ label: 'Start growing today', href: '#' }}\n    />\n  )\n}\n",
+          "registryDependencies": [
+            "button",
+            "illustration"
+          ],
+          "dependencies": [
+            "lucide-react@0.479.0"
+          ]
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/site/offer.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { ArrowRight } from 'lucide'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport { icon } from '@/elements/lib/icon'\nimport { artSrc } from '@/lib/art'\nimport '@/elements/components/ui/button'\nimport styles from 'virtual:tw'\n\n// Offer.tsx as <tn-offer>: a drawing beside a kicker, the title, the price, numbered steps and the dark button.\nexport interface OfferStep { title: string; text?: string }\n\n/**\n * @summary The offer to one audience: price, numbered steps and the call.\n */\nexport class Offer extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"offer\"]'))\n\tstatic properties = { kicker: {}, heading: {}, price: {}, note: {}, stepsTitle: { attribute: 'steps-title' }, steps: { type: Array }, action: { type: Object }, art: {}, flip: { type: Boolean }, artBase: { attribute: 'art-base' } }\n\tkicker?: string\n\t/** The title (React's `title`). */\n\theading = ''\n\tprice?: string\n\tnote?: string\n\tstepsTitle?: string\n\t/** [{ title, text }]. */\n\tsteps: OfferStep[] = []\n\t/** { label, href }. */\n\taction?: { label: string; href: string }\n\tart?: string\n\tflip = false\n\tartBase?: string\n\n\trender() {\n\t\tconst steps = this.steps ?? []\n\t\treturn html`<section data-ds=\"offer\" class=\"mx-auto grid w-full max-w-(--ds-layout-page) items-center gap-12 px-(--ds-layout-gutter) md:grid-cols-2 md:gap-20\">\n\t\t\t${this.art ? html`<img src=${artSrc(this.art, this.artBase)} alt=\"\" class=${['mx-auto block h-auto w-full max-w-100', this.flip ? 'md:order-2' : ''].join(' ').trim()}>` : nothing}\n\t\t\t<div class=\"flex flex-col items-start gap-4\">\n\t\t\t\t${this.kicker ? html`<p class=\"flex items-center gap-2 type-label text-fg\"><span aria-hidden=\"true\" class=\"size-3 rounded-full border-[1.5px] border-edge-strong bg-surface-accent\"></span>${this.kicker}</p>` : nothing}\n\t\t\t\t<h2 class=\"type-display-s text-fg md:text-(length:--ds-text-heading-2)\">${this.heading}</h2>\n\t\t\t\t${this.price || this.note ? html`<p class=\"flex flex-col\">${this.price ? html`<span class=\"type-heading-4 text-fg\">${this.price}</span>` : nothing}${this.note ? html`<span class=\"type-body text-fg-soft\">${this.note}</span>` : nothing}</p>` : nothing}\n\t\t\t\t${steps.length ? html`<div class=\"mt-4 flex flex-col gap-4\">${this.stepsTitle ? html`<h3 class=\"type-heading-4 text-fg\">${this.stepsTitle}</h3>` : nothing}<ol class=\"flex flex-col gap-4\">${steps.map((s, i) => html`<li class=\"flex items-start gap-4\"><span aria-hidden=\"true\" class=\"flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-edge-strong bg-surface-accent type-label text-fg-on-accent\">${i + 1}</span><span class=\"flex flex-col\"><span class=\"type-heading-4 text-fg\">${s.title}</span>${s.text ? html`<span class=\"type-ui text-fg-soft\">${s.text}</span>` : nothing}</span></li>`)}</ol></div>` : nothing}\n\t\t\t\t${this.action ? html`<tn-button href=${this.action.href} class=\"mt-6\">${this.action.label}${icon(ArrowRight, 'arrow-right', { size: 16, strokeWidth: 2.5, attrs: { 'aria-hidden': 'true' } })}</tn-button>` : nothing}\n\t\t\t</div>\n\t\t</section>`\n\t}\n}\n\ndefine('offer', Offer)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/offer.js",
+        "elements/button.js"
+      ],
+      "tag": "tn-offer",
+      "tags": [
+        "tn-offer"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "tn-offer",
+            "name": "Offer",
+            "module": "elements/offer.js",
+            "description": "The offer to one audience: price, numbered steps and the call.",
+            "attributes": [
+              {
+                "name": "kicker",
+                "field": "kicker",
+                "type": "string | undefined"
+              },
+              {
+                "name": "heading",
+                "field": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The title (React's `title`)."
+              },
+              {
+                "name": "price",
+                "field": "price",
+                "type": "string | undefined"
+              },
+              {
+                "name": "note",
+                "field": "note",
+                "type": "string | undefined"
+              },
+              {
+                "name": "steps-title",
+                "field": "stepsTitle",
+                "type": "string | undefined"
+              },
+              {
+                "name": "steps",
+                "field": "steps",
+                "type": "OfferStep[]",
+                "default": "[]",
+                "description": "[{ title, text }]."
+              },
+              {
+                "name": "action",
+                "field": "action",
+                "type": "{ label: string; href: string; } | undefined",
+                "description": "{ label, href }."
+              },
+              {
+                "name": "art",
+                "field": "art",
+                "type": "string | undefined"
+              },
+              {
+                "name": "flip",
+                "field": "flip",
+                "type": "boolean",
+                "default": "false"
+              },
+              {
+                "name": "art-base",
+                "field": "artBase",
+                "type": "string | undefined"
+              }
+            ],
+            "properties": [
+              {
+                "name": "kicker",
+                "type": "string | undefined",
+                "attribute": "kicker"
+              },
+              {
+                "name": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The title (React's `title`).",
+                "attribute": "heading"
+              },
+              {
+                "name": "price",
+                "type": "string | undefined",
+                "attribute": "price"
+              },
+              {
+                "name": "note",
+                "type": "string | undefined",
+                "attribute": "note"
+              },
+              {
+                "name": "stepsTitle",
+                "type": "string | undefined",
+                "attribute": "steps-title"
+              },
+              {
+                "name": "steps",
+                "type": "OfferStep[]",
+                "default": "[]",
+                "description": "[{ title, text }].",
+                "attribute": "steps"
+              },
+              {
+                "name": "action",
+                "type": "{ label: string; href: string; } | undefined",
+                "description": "{ label, href }.",
+                "attribute": "action"
+              },
+              {
+                "name": "art",
+                "type": "string | undefined",
+                "attribute": "art"
+              },
+              {
+                "name": "flip",
+                "type": "boolean",
+                "default": "false",
+                "attribute": "flip"
+              },
+              {
+                "name": "artBase",
+                "type": "string | undefined",
+                "attribute": "art-base"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Owners",
+          "label": "For owners",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/offer/Owners.html",
+          "content": "<!-- The offer to restaurant owners, beside the owner waving from his door. -->\n<tn-offer\n  art=\"owner-waving\"\n  kicker=\"For restaurant owners\"\n  heading=\"We bring your neighbors in.\"\n  price=\"$399/month per location\"\n  note=\"No contract, cancel anytime\"\n  steps-title=\"Your first month\"\n  steps='[{\"title\":\"Sign up\",\"text\":\"Tell us about your restaurant. It takes a few minutes.\"},{\"title\":\"Creators get matched and booked\",\"text\":\"Within days, local creators are matched to you and booked.\"},{\"title\":\"They post within 7 days\",\"text\":\"Each creator posts within 7 days of their visit.\"},{\"title\":\"Updates all along the way\",\"text\":\"We text you as visits are booked and videos go live.\"}]'\n  action='{\"label\":\"Start growing today\",\"href\":\"#\"}'\n></tn-offer>\n"
+        }
+      ]
+    }
+  }
+}

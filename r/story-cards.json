@@ -1,0 +1,145 @@
+{
+  "name": "story-cards",
+  "title": "Story cards",
+  "type": "registry:ui",
+  "group": "site",
+  "description": "Results from owners as drawn cards in peach, lavender and white: a face and a name, the result as a head, the owner's words, and two figures under a dashed rule.",
+  "use_for": "Hear it from owners: three results under a section head.",
+  "never": [
+    "Figures or words the owner did not give",
+    "Cards without the ink outline and shadow"
+  ],
+  "source": "The home page's .stories (li.story: 2px ink, the wide drawn corner, a 4px ink shadow, 20px in; the 56px face, p.story-result Parkinsans 32/36, 20 on phones; the quote at 20/32 ink-soft; dl.story-stats under a 2px dashed line-strong rule).",
+  "body": "",
+  "requires": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/site/StoryCards.tsx",
+      "content": "import { cn } from '@/react/lib/cn'\n\n// Results from owners (the home page's .stories): cards in a 2px ink outline with the wide drawn corner and a 4px ink\n// shadow, in peach, lavender or white in turn. Each: a round face in an ink ring with the name in Parkinsans and the\n// place in soft ink, the result as a Parkinsans head (32px, 20 on phones), the owner's words in soft ink, then a dashed\n// rule and two figures.\nexport interface Story {\n  name: string\n  /** Where (\"Acme Tacos · Pasadena\"). */\n  place?: string\n  /** The result, as a head. */\n  result: string\n  /** Their words, without marks. */\n  quote?: string\n  stats?: { value: string; label: string }[]\n  face?: string\n  tone?: 'peach' | 'lavender' | 'white'\n}\n\nexport interface StoryCardsProps {\n  stories: Story[]\n  className?: string\n}\n\nconst TONES = ['peach', 'lavender', 'white'] as const\nconst FILL = { peach: 'bg-surface-peach', lavender: 'bg-surface-lavender-soft', white: 'bg-surface-raised' }\n\nexport function StoryCards({ stories, className }: StoryCardsProps) {\n  return (\n    <ul data-ds=\"story-cards\" className={cn('grid w-full gap-5 md:grid-cols-3', className)}>\n      {stories.map((s, i) => (\n        <li key={s.name + i} className={cn('flex flex-col gap-5 rounded-container border-2 border-edge-strong p-5 shadow-ds-card', FILL[s.tone ?? TONES[i % 3]])}>\n          <div className=\"flex items-center gap-3\">\n            {s.face\n              ? <img src={s.face} alt=\"\" className=\"size-14 shrink-0 rounded-full border-2 border-edge-strong bg-surface-raised object-cover\" />\n              : <span aria-hidden=\"true\" className=\"flex size-14 shrink-0 items-center justify-center rounded-full border-2 border-edge-strong bg-surface-raised type-heading-4 text-fg\">{s.name.slice(0, 1)}</span>}\n            <span className=\"flex flex-col\">\n              <span className=\"type-label text-fg\">{s.name}</span>\n              {s.place && <span className=\"type-ui text-fg-soft\">{s.place}</span>}\n            </span>\n          </div>\n          <p className=\"type-heading-3 text-fg\">{s.result}</p>\n          {s.quote && <blockquote className=\"type-body text-fg-soft\">“{s.quote}”</blockquote>}\n          {s.stats && s.stats.length > 0 && (\n            <dl className=\"mt-auto flex gap-8 border-t-2 border-dashed border-edge-surface pt-4\">\n              {s.stats.map((t) => (\n                <div key={t.label} className=\"flex flex-col\">\n                  <dd className=\"order-1 type-heading-4 text-fg\">{t.value}</dd>\n                  <dt className=\"order-2 type-ui text-fg-soft\">{t.label}</dt>\n                </div>\n              ))}\n            </dl>\n          )}\n        </li>\n      ))}\n    </ul>\n  )\n}\n\nexport default StoryCards\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Owners",
+      "label": "Owners' results",
+      "center": true,
+      "half": false,
+      "path": "react/examples/story-cards/Owners.tsx",
+      "content": "import { StoryCards } from '@/react/components/site/StoryCards'\n// Three owners' results, in peach, lavender and white. Sample numbers.\n\nexport default function Owners() {\n  return <StoryCards className=\"max-w-5xl\" stories={[{\"name\":\"Alex Rivera\",\"place\":\"Acme Tacos · Pasadena\",\"result\":\"Lines out the door by week three\",\"quote\":\"People came in holding their phones, showing us the video.\",\"stats\":[{\"value\":\"120K\",\"label\":\"local views\"},{\"value\":\"14\",\"label\":\"creator visits\"}]},{\"name\":\"Sam Lee\",\"place\":\"Acme Noodles · Torrance\",\"result\":\"Our slow Tuesdays filled up\",\"quote\":\"Neighbors we had never seen are regulars now.\",\"stats\":[{\"value\":\"86K\",\"label\":\"local views\"},{\"value\":\"11\",\"label\":\"creator visits\"}]},{\"name\":\"Jordan Park\",\"place\":\"Acme Cafe · Long Beach\",\"result\":\"Reviews doubled in a month\",\"quote\":\"They post, their friends come, and then they post too.\",\"stats\":[{\"value\":\"64K\",\"label\":\"local views\"},{\"value\":\"9\",\"label\":\"creator visits\"}]}]} />\n}\n",
+      "requires": [],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/site/StoryCards.tsx",
+          "content": "import { cn } from '@/react/lib/cn'\n\n// Results from owners (the home page's .stories): cards in a 2px ink outline with the wide drawn corner and a 4px ink\n// shadow, in peach, lavender or white in turn. Each: a round face in an ink ring with the name in Parkinsans and the\n// place in soft ink, the result as a Parkinsans head (32px, 20 on phones), the owner's words in soft ink, then a dashed\n// rule and two figures.\nexport interface Story {\n  name: string\n  /** Where (\"Acme Tacos · Pasadena\"). */\n  place?: string\n  /** The result, as a head. */\n  result: string\n  /** Their words, without marks. */\n  quote?: string\n  stats?: { value: string; label: string }[]\n  face?: string\n  tone?: 'peach' | 'lavender' | 'white'\n}\n\nexport interface StoryCardsProps {\n  stories: Story[]\n  className?: string\n}\n\nconst TONES = ['peach', 'lavender', 'white'] as const\nconst FILL = { peach: 'bg-surface-peach', lavender: 'bg-surface-lavender-soft', white: 'bg-surface-raised' }\n\nexport function StoryCards({ stories, className }: StoryCardsProps) {\n  return (\n    <ul data-ds=\"story-cards\" className={cn('grid w-full gap-5 md:grid-cols-3', className)}>\n      {stories.map((s, i) => (\n        <li key={s.name + i} className={cn('flex flex-col gap-5 rounded-container border-2 border-edge-strong p-5 shadow-ds-card', FILL[s.tone ?? TONES[i % 3]])}>\n          <div className=\"flex items-center gap-3\">\n            {s.face\n              ? <img src={s.face} alt=\"\" className=\"size-14 shrink-0 rounded-full border-2 border-edge-strong bg-surface-raised object-cover\" />\n              : <span aria-hidden=\"true\" className=\"flex size-14 shrink-0 items-center justify-center rounded-full border-2 border-edge-strong bg-surface-raised type-heading-4 text-fg\">{s.name.slice(0, 1)}</span>}\n            <span className=\"flex flex-col\">\n              <span className=\"type-label text-fg\">{s.name}</span>\n              {s.place && <span className=\"type-ui text-fg-soft\">{s.place}</span>}\n            </span>\n          </div>\n          <p className=\"type-heading-3 text-fg\">{s.result}</p>\n          {s.quote && <blockquote className=\"type-body text-fg-soft\">“{s.quote}”</blockquote>}\n          {s.stats && s.stats.length > 0 && (\n            <dl className=\"mt-auto flex gap-8 border-t-2 border-dashed border-edge-surface pt-4\">\n              {s.stats.map((t) => (\n                <div key={t.label} className=\"flex flex-col\">\n                  <dd className=\"order-1 type-heading-4 text-fg\">{t.value}</dd>\n                  <dt className=\"order-2 type-ui text-fg-soft\">{t.label}</dt>\n                </div>\n              ))}\n            </dl>\n          )}\n        </li>\n      ))}\n    </ul>\n  )\n}\n\nexport default StoryCards\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "StoryCards",
+            "file": "react/components/site/StoryCards.tsx",
+            "props": [
+              {
+                "name": "stories",
+                "type": "Story[]",
+                "required": true
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Owners",
+          "label": "Owners' results",
+          "center": true,
+          "half": false,
+          "path": "react/examples/story-cards/Owners.tsx",
+          "content": "import { StoryCards } from '@/react/components/site/StoryCards'\n// Three owners' results, in peach, lavender and white. Sample numbers.\n\nexport default function Owners() {\n  return <StoryCards className=\"max-w-5xl\" stories={[{\"name\":\"Alex Rivera\",\"place\":\"Acme Tacos · Pasadena\",\"result\":\"Lines out the door by week three\",\"quote\":\"People came in holding their phones, showing us the video.\",\"stats\":[{\"value\":\"120K\",\"label\":\"local views\"},{\"value\":\"14\",\"label\":\"creator visits\"}]},{\"name\":\"Sam Lee\",\"place\":\"Acme Noodles · Torrance\",\"result\":\"Our slow Tuesdays filled up\",\"quote\":\"Neighbors we had never seen are regulars now.\",\"stats\":[{\"value\":\"86K\",\"label\":\"local views\"},{\"value\":\"11\",\"label\":\"creator visits\"}]},{\"name\":\"Jordan Park\",\"place\":\"Acme Cafe · Long Beach\",\"result\":\"Reviews doubled in a month\",\"quote\":\"They post, their friends come, and then they post too.\",\"stats\":[{\"value\":\"64K\",\"label\":\"local views\"},{\"value\":\"9\",\"label\":\"creator visits\"}]}]} />\n}\n",
+          "registryDependencies": [],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/site/story-cards.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\n// StoryCards.tsx as <tn-story-cards>: result cards in peach, lavender and white, each with a face, a result head,\n// the owner's words and two figures under a dashed rule.\nexport interface Story { name: string; place?: string; result: string; quote?: string; stats?: { value: string; label: string }[]; face?: string; tone?: 'peach' | 'lavender' | 'white' }\nconst TONES = ['peach', 'lavender', 'white'] as const\nconst FILL = { peach: 'bg-surface-peach', lavender: 'bg-surface-lavender-soft', white: 'bg-surface-raised' }\n\n/**\n * @summary Results from customers, as drawn cards.\n */\nexport class StoryCards extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"story-cards\"]'))\n\tstatic properties = { stories: { type: Array } }\n\t/** [{ name, place, result, quote, stats: [{ value, label }], face, tone }]. */\n\tstories: Story[] = []\n\n\trender() {\n\t\treturn html`<ul data-ds=\"story-cards\" class=\"grid w-full gap-5 md:grid-cols-3\">${(this.stories ?? []).map((s, i) => html`<li class=${`flex flex-col gap-5 rounded-container border-2 border-edge-strong p-5 shadow-ds-card ${FILL[s.tone ?? TONES[i % 3]]}`}>\n\t\t\t<div class=\"flex items-center gap-3\">${s.face ? html`<img src=${s.face} alt=\"\" class=\"size-14 shrink-0 rounded-full border-2 border-edge-strong bg-surface-raised object-cover\">` : html`<span aria-hidden=\"true\" class=\"flex size-14 shrink-0 items-center justify-center rounded-full border-2 border-edge-strong bg-surface-raised type-heading-4 text-fg\">${s.name.slice(0, 1)}</span>`}<span class=\"flex flex-col\"><span class=\"type-label text-fg\">${s.name}</span>${s.place ? html`<span class=\"type-ui text-fg-soft\">${s.place}</span>` : nothing}</span></div>\n\t\t\t<p class=\"type-heading-3 text-fg\">${s.result}</p>\n\t\t\t${s.quote ? html`<blockquote class=\"type-body text-fg-soft\">“${s.quote}”</blockquote>` : nothing}\n\t\t\t${s.stats?.length ? html`<dl class=\"mt-auto flex gap-8 border-t-2 border-dashed border-edge-surface pt-4\">${s.stats.map((t) => html`<div class=\"flex flex-col\"><dd class=\"order-1 type-heading-4 text-fg\">${t.value}</dd><dt class=\"order-2 type-ui text-fg-soft\">${t.label}</dt></div>`)}</dl>` : nothing}\n\t\t</li>`)}</ul>`\n\t}\n}\n\ndefine('story-cards', StoryCards)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/story-cards.js"
+      ],
+      "tag": "tn-story-cards",
+      "tags": [
+        "tn-story-cards"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "tn-story-cards",
+            "name": "StoryCards",
+            "module": "elements/story-cards.js",
+            "description": "Results from customers, as drawn cards.",
+            "attributes": [
+              {
+                "name": "stories",
+                "field": "stories",
+                "type": "Story[]",
+                "default": "[]",
+                "description": "[{ name, place, result, quote, stats: [{ value, label }], face, tone }]."
+              }
+            ],
+            "properties": [
+              {
+                "name": "stories",
+                "type": "Story[]",
+                "default": "[]",
+                "description": "[{ name, place, result, quote, stats: [{ value, label }], face, tone }].",
+                "attribute": "stories"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Owners",
+          "label": "Owners' results",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/story-cards/Owners.html",
+          "content": "<!-- Three owners' results, in peach, lavender and white. Sample numbers. -->\n<tn-story-cards class=\"max-w-5xl\" stories='[{\"name\":\"Alex Rivera\",\"place\":\"Acme Tacos · Pasadena\",\"result\":\"Lines out the door by week three\",\"quote\":\"People came in holding their phones, showing us the video.\",\"stats\":[{\"value\":\"120K\",\"label\":\"local views\"},{\"value\":\"14\",\"label\":\"creator visits\"}]},{\"name\":\"Sam Lee\",\"place\":\"Acme Noodles · Torrance\",\"result\":\"Our slow Tuesdays filled up\",\"quote\":\"Neighbors we had never seen are regulars now.\",\"stats\":[{\"value\":\"86K\",\"label\":\"local views\"},{\"value\":\"11\",\"label\":\"creator visits\"}]},{\"name\":\"Jordan Park\",\"place\":\"Acme Cafe · Long Beach\",\"result\":\"Reviews doubled in a month\",\"quote\":\"They post, their friends come, and then they post too.\",\"stats\":[{\"value\":\"64K\",\"label\":\"local views\"},{\"value\":\"9\",\"label\":\"creator visits\"}]}]'></tn-story-cards>\n"
+        }
+      ]
+    }
+  }
+}

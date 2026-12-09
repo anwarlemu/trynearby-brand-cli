@@ -1,0 +1,217 @@
+{
+  "name": "creators-page",
+  "title": "Creators page",
+  "type": "registry:ui",
+  "group": "pages",
+  "description": "The page for creators: a lead beside a creator at a table with a lavender call, how it works in four drawings, the join form, what you get beside the food truck, questions as hanging signs, and a lavender closing card with the open sign.",
+  "use_for": "A page for a second audience (creators, partners): change lib/pages/creators.ts and wire onJoin.",
+  "never": [
+    "The dark button as the main call: this audience's call is lavender",
+    "Promises of pay or follower growth the program does not make"
+  ],
+  "source": "The site's /creators: the lead (the title at the hero size, 20px copy, the creator-table drawing), How it works (tripod, phone, taco stand, burger), Join as a creator, What you get (the food truck and four lines after orange dashes), Questions and answers, and the closing lavender card.",
+  "body": "",
+  "requires": [
+    "button",
+    "illustration",
+    "qa-signs",
+    "section-head",
+    "site-footer",
+    "site-header",
+    "steps"
+  ],
+  "dependencies": [
+    "lucide-react@0.479.0"
+  ],
+  "files": [
+    {
+      "path": "react/components/pages/CreatorsPage.tsx",
+      "content": "'use client'\nimport type { FormEvent } from 'react'\nimport { ArrowRight } from 'lucide-react'\nimport { artSrc } from '@/lib/art'\nimport { FOOTER, HEADER } from '@/lib/pages/chrome'\nimport { CREATORS } from '@/lib/pages/creators'\nimport { Button } from '@/react/components/ui/Button'\nimport { QaSigns } from '@/react/components/site/QaSigns'\nimport { SectionHead } from '@/react/components/site/SectionHead'\nimport { SiteFooter } from '@/react/components/site/SiteFooter'\nimport { SiteHeader } from '@/react/components/site/SiteHeader'\nimport { Steps } from '@/react/components/site/Steps'\nimport { cn } from '@/react/lib/cn'\n\n// The creators page (the site's /creators): the bar with a lavender call; a lead beside a creator at a table; how it\n// works in four drawings; the join form; what you get beside the food truck; questions; a lavender closing card with\n// the open sign; the footer. Content from lib/pages/creators.ts. onJoin gets the form's values.\nexport interface CreatorsPageProps {\n  onJoin?: (values: { email: string; password: string }) => void\n  artBase?: string\n  className?: string\n}\n\nconst SECTION = 'py-(--ds-layout-section)'\nconst WRAP = 'mx-auto w-full max-w-(--ds-layout-page) px-(--ds-layout-gutter)'\nconst FIELD = 'h-control-field w-full rounded-field border-0 bg-surface-raised px-4 type-input text-fg shadow-[inset_0_0_0_2px_var(--ds-color-ink)] outline-none transition-[box-shadow,background-color] duration-150 ease-out placeholder:text-fg-faint hover:not-focus:bg-surface-hover focus:shadow-[inset_0_0_0_2px_var(--ds-color-ink),var(--ds-shadow-field-focus)]'\n\nexport function CreatorsPage({ onJoin, artBase, className }: CreatorsPageProps) {\n  const c = CREATORS\n  const join = (e: FormEvent<HTMLFormElement>) => {\n    e.preventDefault()\n    const f = new FormData(e.currentTarget)\n    onJoin?.({ email: String(f.get('email') ?? ''), password: String(f.get('password') ?? '') })\n  }\n  return (\n    <div data-ds=\"creators-page\" className={cn('min-h-screen bg-surface text-fg', className)}>\n      <SiteHeader menus={HEADER.menus} links={HEADER.links} primary={{ label: 'Join free', href: '#join' }} artBase={artBase} />\n      <main>\n        <section className={cn(WRAP, 'grid items-center gap-12 py-16 md:grid-cols-2')}>\n          <div className=\"flex flex-col items-start gap-6\">\n            <h1 className=\"type-display-fluid text-fg\">{c.hero.title}</h1>\n            <p className=\"max-w-115 type-body text-fg-soft\">{c.hero.lead}</p>\n            <Button href={c.hero.action.href} variant=\"lavender\">{c.hero.action.label}<ArrowRight aria-hidden=\"true\" size={16} strokeWidth={2.5} /></Button>\n          </div>\n          <img src={artSrc(c.hero.art, artBase)} alt=\"\" className=\"mx-auto block h-auto w-full max-w-90\" />\n        </section>\n        <section id=\"how\" className={cn(SECTION, WRAP, 'flex flex-col gap-14')}>\n          <SectionHead title={c.how.title} intro={c.how.intro} />\n          <Steps steps={c.how.steps} artBase={artBase} />\n        </section>\n        <section id=\"join\" className={cn(SECTION, WRAP, 'flex flex-col items-center gap-6')}>\n          <SectionHead title={c.join.title} intro={c.join.intro} />\n          <div className=\"flex w-full max-w-100 flex-col gap-4\">\n            <Button variant=\"secondary\" size=\"form\" className=\"w-full\">{c.join.provider}</Button>\n            <p className=\"flex items-center gap-4 type-ui text-fg-soft before:h-px before:flex-1 before:bg-edge after:h-px after:flex-1 after:bg-edge\">or</p>\n            <form onSubmit={join} className=\"flex flex-col gap-4\">\n              <label className=\"flex flex-col gap-2 type-ui-strong text-fg\">Email<input name=\"email\" type=\"email\" autoComplete=\"email\" required className={FIELD} /></label>\n              <label className=\"flex flex-col gap-2 type-ui-strong text-fg\">Password<input name=\"password\" type=\"password\" autoComplete=\"new-password\" minLength={8} required className={FIELD} /></label>\n              <Button type=\"submit\" size=\"form\" className=\"mt-2 w-full\">{c.join.submit}</Button>\n            </form>\n          </div>\n        </section>\n        <section id=\"rewards\" className={cn(SECTION, WRAP, 'grid items-center gap-12 md:grid-cols-[2fr_3fr]')}>\n          <img src={artSrc(c.perks.art, artBase)} alt=\"\" className=\"mx-auto block h-auto w-full max-w-90\" />\n          <div className=\"flex flex-col gap-8\">\n            <h2 className=\"type-section text-fg\">{c.perks.title}</h2>\n            <ul className=\"grid gap-x-10 gap-y-6 sm:grid-cols-2\">\n              {c.perks.items.map((p) => (\n                <li key={p.title} className=\"relative flex flex-col gap-1 pl-6 before:absolute before:top-[0.8em] before:left-0 before:h-0.5 before:w-3.5 before:bg-surface-accent\">\n                  <span className=\"type-heading-4 text-fg\">{p.title}</span>\n                  <span className=\"type-ui text-fg-soft\">{p.text}</span>\n                </li>\n              ))}\n            </ul>\n          </div>\n        </section>\n        <section id=\"questions\" className={cn(SECTION, WRAP, 'flex flex-col gap-14')}>\n          <SectionHead title={c.questions.title} />\n          <QaSigns items={c.questions.items} />\n        </section>\n        <div className={cn(WRAP, 'pb-(--ds-layout-section)')}>\n          <aside className=\"grid items-center gap-8 rounded-container border-2 border-edge-strong bg-surface-lavender p-10 shadow-ds-panel max-md:p-6 md:grid-cols-[auto_1fr_auto]\">\n            <img src={artSrc(c.closing.art, artBase)} alt=\"\" className=\"block h-auto w-40\" />\n            <div className=\"flex flex-col gap-3\">\n              <h2 className=\"type-heading-2 text-fg\">{c.closing.title}</h2>\n              <p className=\"type-body text-fg-soft\">{c.closing.text}</p>\n            </div>\n            <Button href={c.closing.action.href} variant=\"lavender\">{c.closing.action.label}<ArrowRight aria-hidden=\"true\" size={16} strokeWidth={2.5} /></Button>\n          </aside>\n        </div>\n      </main>\n      <SiteFooter {...FOOTER} artBase={artBase} />\n    </div>\n  )\n}\n\nexport default CreatorsPage\n"
+    },
+    {
+      "path": "lib/pages/creators.ts",
+      "content": "// The creators page's content (the site's /creators), shared by both flavors.\nexport const CREATORS = {\n\thero: { title: 'Try new spots near you.', lead: \"Join free and we'll text you invites to new restaurants nearby. Eat, post within 7 days, and earn points and prizes.\", art: 'creator-table', action: { label: 'Join free', href: '#join' } },\n\thow: {\n\t\ttitle: 'How it works',\n\t\tintro: 'From sign-up to your first post, it all happens over text.',\n\t\tsteps: [\n\t\t\t{ art: 'tripod', title: 'Sign up free', text: 'Anyone local with a short-video account. No follower minimum.' },\n\t\t\t{ art: 'phone', title: 'Text us', text: 'Send your name to the number on the form. We never spam.' },\n\t\t\t{ art: 'taco-stand', title: 'Get invites by text', text: 'New spots near you, matched to where you are and what you like.' },\n\t\t\t{ art: 'burger', title: 'Eat good food and post', text: 'Visit, film your usual content and post within 7 days.' },\n\t\t],\n\t},\n\tjoin: { title: 'Join as a creator', intro: 'Free to join. No follower minimum.', provider: 'Continue with Google', submit: 'Create account' },\n\tperks: {\n\t\ttitle: 'What you get',\n\t\tart: 'food-truck',\n\t\titems: [\n\t\t\t{ title: 'Spots picked for you', text: 'Matched to where you are and what you like to post.' },\n\t\t\t{ title: \"You're the guest\", text: 'The restaurant hosts your visit. You bring the appetite.' },\n\t\t\t{ title: 'Points and prizes', text: 'Every visit counts toward creator rewards.' },\n\t\t\t{ title: 'No back and forth', text: 'We handle the scheduling and follow-ups, all over text.' },\n\t\t],\n\t},\n\tquestions: {\n\t\ttitle: 'Questions and answers',\n\t\titems: [\n\t\t\t{ q: 'Do I need a lot of followers?', a: 'No. We care about local reach, not follower count.' },\n\t\t\t{ q: 'Does it cost anything?', a: 'No. Joining is free.' },\n\t\t\t{ q: 'What do I get?', a: 'New spots to try near you, points and prizes for every visit, and a community of locals doing the same.' },\n\t\t],\n\t},\n\tclosing: { title: 'Your next favorite spot is a text away.', text: \"A few short steps, right on this page. Text us your name at the end, and we'll start sending you invites.\", art: 'open-sign', action: { label: 'Join free', href: '#join' } },\n}\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Creators",
+      "label": "The creators page",
+      "center": false,
+      "half": false,
+      "bleed": true,
+      "path": "react/examples/creators-page/Creators.tsx",
+      "content": "import { CreatorsPage } from '@/react/components/pages/CreatorsPage'\n// The page for creators. Its content is lib/pages/creators.ts.\n\nexport default function Creators() {\n  return <CreatorsPage />\n}\n",
+      "requires": [
+        "button",
+        "illustration",
+        "qa-signs",
+        "section-head",
+        "site-footer",
+        "site-header",
+        "steps"
+      ],
+      "packages": [
+        "lucide-react"
+      ]
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/pages/CreatorsPage.tsx",
+          "content": "'use client'\nimport type { FormEvent } from 'react'\nimport { ArrowRight } from 'lucide-react'\nimport { artSrc } from '@/lib/art'\nimport { FOOTER, HEADER } from '@/lib/pages/chrome'\nimport { CREATORS } from '@/lib/pages/creators'\nimport { Button } from '@/react/components/ui/Button'\nimport { QaSigns } from '@/react/components/site/QaSigns'\nimport { SectionHead } from '@/react/components/site/SectionHead'\nimport { SiteFooter } from '@/react/components/site/SiteFooter'\nimport { SiteHeader } from '@/react/components/site/SiteHeader'\nimport { Steps } from '@/react/components/site/Steps'\nimport { cn } from '@/react/lib/cn'\n\n// The creators page (the site's /creators): the bar with a lavender call; a lead beside a creator at a table; how it\n// works in four drawings; the join form; what you get beside the food truck; questions; a lavender closing card with\n// the open sign; the footer. Content from lib/pages/creators.ts. onJoin gets the form's values.\nexport interface CreatorsPageProps {\n  onJoin?: (values: { email: string; password: string }) => void\n  artBase?: string\n  className?: string\n}\n\nconst SECTION = 'py-(--ds-layout-section)'\nconst WRAP = 'mx-auto w-full max-w-(--ds-layout-page) px-(--ds-layout-gutter)'\nconst FIELD = 'h-control-field w-full rounded-field border-0 bg-surface-raised px-4 type-input text-fg shadow-[inset_0_0_0_2px_var(--ds-color-ink)] outline-none transition-[box-shadow,background-color] duration-150 ease-out placeholder:text-fg-faint hover:not-focus:bg-surface-hover focus:shadow-[inset_0_0_0_2px_var(--ds-color-ink),var(--ds-shadow-field-focus)]'\n\nexport function CreatorsPage({ onJoin, artBase, className }: CreatorsPageProps) {\n  const c = CREATORS\n  const join = (e: FormEvent<HTMLFormElement>) => {\n    e.preventDefault()\n    const f = new FormData(e.currentTarget)\n    onJoin?.({ email: String(f.get('email') ?? ''), password: String(f.get('password') ?? '') })\n  }\n  return (\n    <div data-ds=\"creators-page\" className={cn('min-h-screen bg-surface text-fg', className)}>\n      <SiteHeader menus={HEADER.menus} links={HEADER.links} primary={{ label: 'Join free', href: '#join' }} artBase={artBase} />\n      <main>\n        <section className={cn(WRAP, 'grid items-center gap-12 py-16 md:grid-cols-2')}>\n          <div className=\"flex flex-col items-start gap-6\">\n            <h1 className=\"type-display-fluid text-fg\">{c.hero.title}</h1>\n            <p className=\"max-w-115 type-body text-fg-soft\">{c.hero.lead}</p>\n            <Button href={c.hero.action.href} variant=\"lavender\">{c.hero.action.label}<ArrowRight aria-hidden=\"true\" size={16} strokeWidth={2.5} /></Button>\n          </div>\n          <img src={artSrc(c.hero.art, artBase)} alt=\"\" className=\"mx-auto block h-auto w-full max-w-90\" />\n        </section>\n        <section id=\"how\" className={cn(SECTION, WRAP, 'flex flex-col gap-14')}>\n          <SectionHead title={c.how.title} intro={c.how.intro} />\n          <Steps steps={c.how.steps} artBase={artBase} />\n        </section>\n        <section id=\"join\" className={cn(SECTION, WRAP, 'flex flex-col items-center gap-6')}>\n          <SectionHead title={c.join.title} intro={c.join.intro} />\n          <div className=\"flex w-full max-w-100 flex-col gap-4\">\n            <Button variant=\"secondary\" size=\"form\" className=\"w-full\">{c.join.provider}</Button>\n            <p className=\"flex items-center gap-4 type-ui text-fg-soft before:h-px before:flex-1 before:bg-edge after:h-px after:flex-1 after:bg-edge\">or</p>\n            <form onSubmit={join} className=\"flex flex-col gap-4\">\n              <label className=\"flex flex-col gap-2 type-ui-strong text-fg\">Email<input name=\"email\" type=\"email\" autoComplete=\"email\" required className={FIELD} /></label>\n              <label className=\"flex flex-col gap-2 type-ui-strong text-fg\">Password<input name=\"password\" type=\"password\" autoComplete=\"new-password\" minLength={8} required className={FIELD} /></label>\n              <Button type=\"submit\" size=\"form\" className=\"mt-2 w-full\">{c.join.submit}</Button>\n            </form>\n          </div>\n        </section>\n        <section id=\"rewards\" className={cn(SECTION, WRAP, 'grid items-center gap-12 md:grid-cols-[2fr_3fr]')}>\n          <img src={artSrc(c.perks.art, artBase)} alt=\"\" className=\"mx-auto block h-auto w-full max-w-90\" />\n          <div className=\"flex flex-col gap-8\">\n            <h2 className=\"type-section text-fg\">{c.perks.title}</h2>\n            <ul className=\"grid gap-x-10 gap-y-6 sm:grid-cols-2\">\n              {c.perks.items.map((p) => (\n                <li key={p.title} className=\"relative flex flex-col gap-1 pl-6 before:absolute before:top-[0.8em] before:left-0 before:h-0.5 before:w-3.5 before:bg-surface-accent\">\n                  <span className=\"type-heading-4 text-fg\">{p.title}</span>\n                  <span className=\"type-ui text-fg-soft\">{p.text}</span>\n                </li>\n              ))}\n            </ul>\n          </div>\n        </section>\n        <section id=\"questions\" className={cn(SECTION, WRAP, 'flex flex-col gap-14')}>\n          <SectionHead title={c.questions.title} />\n          <QaSigns items={c.questions.items} />\n        </section>\n        <div className={cn(WRAP, 'pb-(--ds-layout-section)')}>\n          <aside className=\"grid items-center gap-8 rounded-container border-2 border-edge-strong bg-surface-lavender p-10 shadow-ds-panel max-md:p-6 md:grid-cols-[auto_1fr_auto]\">\n            <img src={artSrc(c.closing.art, artBase)} alt=\"\" className=\"block h-auto w-40\" />\n            <div className=\"flex flex-col gap-3\">\n              <h2 className=\"type-heading-2 text-fg\">{c.closing.title}</h2>\n              <p className=\"type-body text-fg-soft\">{c.closing.text}</p>\n            </div>\n            <Button href={c.closing.action.href} variant=\"lavender\">{c.closing.action.label}<ArrowRight aria-hidden=\"true\" size={16} strokeWidth={2.5} /></Button>\n          </aside>\n        </div>\n      </main>\n      <SiteFooter {...FOOTER} artBase={artBase} />\n    </div>\n  )\n}\n\nexport default CreatorsPage\n"
+        },
+        {
+          "path": "lib/pages/creators.ts",
+          "content": "// The creators page's content (the site's /creators), shared by both flavors.\nexport const CREATORS = {\n\thero: { title: 'Try new spots near you.', lead: \"Join free and we'll text you invites to new restaurants nearby. Eat, post within 7 days, and earn points and prizes.\", art: 'creator-table', action: { label: 'Join free', href: '#join' } },\n\thow: {\n\t\ttitle: 'How it works',\n\t\tintro: 'From sign-up to your first post, it all happens over text.',\n\t\tsteps: [\n\t\t\t{ art: 'tripod', title: 'Sign up free', text: 'Anyone local with a short-video account. No follower minimum.' },\n\t\t\t{ art: 'phone', title: 'Text us', text: 'Send your name to the number on the form. We never spam.' },\n\t\t\t{ art: 'taco-stand', title: 'Get invites by text', text: 'New spots near you, matched to where you are and what you like.' },\n\t\t\t{ art: 'burger', title: 'Eat good food and post', text: 'Visit, film your usual content and post within 7 days.' },\n\t\t],\n\t},\n\tjoin: { title: 'Join as a creator', intro: 'Free to join. No follower minimum.', provider: 'Continue with Google', submit: 'Create account' },\n\tperks: {\n\t\ttitle: 'What you get',\n\t\tart: 'food-truck',\n\t\titems: [\n\t\t\t{ title: 'Spots picked for you', text: 'Matched to where you are and what you like to post.' },\n\t\t\t{ title: \"You're the guest\", text: 'The restaurant hosts your visit. You bring the appetite.' },\n\t\t\t{ title: 'Points and prizes', text: 'Every visit counts toward creator rewards.' },\n\t\t\t{ title: 'No back and forth', text: 'We handle the scheduling and follow-ups, all over text.' },\n\t\t],\n\t},\n\tquestions: {\n\t\ttitle: 'Questions and answers',\n\t\titems: [\n\t\t\t{ q: 'Do I need a lot of followers?', a: 'No. We care about local reach, not follower count.' },\n\t\t\t{ q: 'Does it cost anything?', a: 'No. Joining is free.' },\n\t\t\t{ q: 'What do I get?', a: 'New spots to try near you, points and prizes for every visit, and a community of locals doing the same.' },\n\t\t],\n\t},\n\tclosing: { title: 'Your next favorite spot is a text away.', text: \"A few short steps, right on this page. Text us your name at the end, and we'll start sending you invites.\", art: 'open-sign', action: { label: 'Join free', href: '#join' } },\n}\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "illustration",
+        "qa-signs",
+        "section-head",
+        "site-footer",
+        "site-header",
+        "steps"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "CreatorsPage",
+            "file": "react/components/pages/CreatorsPage.tsx",
+            "props": [
+              {
+                "name": "onJoin",
+                "type": "(values: { email: string; password: string }) => void",
+                "required": false
+              },
+              {
+                "name": "artBase",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Creators",
+          "label": "The creators page",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "react/examples/creators-page/Creators.tsx",
+          "content": "import { CreatorsPage } from '@/react/components/pages/CreatorsPage'\n// The page for creators. Its content is lib/pages/creators.ts.\n\nexport default function Creators() {\n  return <CreatorsPage />\n}\n",
+          "registryDependencies": [
+            "button",
+            "illustration",
+            "qa-signs",
+            "section-head",
+            "site-footer",
+            "site-header",
+            "steps"
+          ],
+          "dependencies": [
+            "lucide-react@0.479.0"
+          ]
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/pages/creators-page.ts",
+          "content": "import { html } from 'lit'\nimport { ArrowRight } from 'lucide'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport { icon } from '@/elements/lib/icon'\nimport { artSrc } from '@/lib/art'\nimport { FOOTER, HEADER } from '@/lib/pages/chrome'\nimport { CREATORS } from '@/lib/pages/creators'\nimport '@/elements/components/ui/button'\nimport '@/elements/components/site/site-header'\nimport '@/elements/components/site/site-footer'\nimport '@/elements/components/site/section-head'\nimport '@/elements/components/site/steps'\nimport '@/elements/components/site/qa-signs'\nimport styles from 'virtual:tw'\n\n// CreatorsPage.tsx as <tn-creators-page>: the lead, how it works, the join form, what you get, questions and the\n// lavender closing card, from lib/pages/creators.ts.\nconst SECTION = 'py-(--ds-layout-section)'\nconst WRAP = 'mx-auto w-full max-w-(--ds-layout-page) px-(--ds-layout-gutter)'\nconst FIELD = 'h-control-field w-full rounded-field border-0 bg-surface-raised px-4 type-input text-fg shadow-[inset_0_0_0_2px_var(--ds-color-ink)] outline-none transition-[box-shadow,background-color] duration-150 ease-out placeholder:text-fg-faint hover:not-focus:bg-surface-hover focus:shadow-[inset_0_0_0_2px_var(--ds-color-ink),var(--ds-shadow-field-focus)]'\nconst ARROW = () => icon(ArrowRight, 'arrow-right', { size: 16, strokeWidth: 2.5, attrs: { 'aria-hidden': 'true' } })\n\n/**\n * @summary The creators page: lead, how it works, join, perks, questions and the closing card.\n * @fires join - detail is { email, password }.\n */\nexport class CreatorsPage extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"creators-page\"]'))\n\tstatic properties = { artBase: { attribute: 'art-base' } }\n\tartBase?: string\n\n\tprivate join(e: Event) {\n\t\te.preventDefault()\n\t\tconst f = new FormData(e.currentTarget as HTMLFormElement)\n\t\tthis.emit('join', { email: String(f.get('email') ?? ''), password: String(f.get('password') ?? '') })\n\t}\n\n\trender() {\n\t\tconst c = CREATORS\n\t\tconst a = this.artBase\n\t\treturn html`<div data-ds=\"creators-page\" class=\"min-h-screen bg-surface text-fg\">\n\t\t\t<tn-site-header .menus=${HEADER.menus} .links=${HEADER.links} .primary=${{ label: 'Join free', href: '#join' }} .artBase=${a ?? '/trynearby-ds/art'}></tn-site-header>\n\t\t\t<main>\n\t\t\t\t<section class=${`${WRAP} grid items-center gap-12 py-16 md:grid-cols-2`}>\n\t\t\t\t\t<div class=\"flex flex-col items-start gap-6\"><h1 class=\"type-display-fluid text-fg\">${c.hero.title}</h1><p class=\"max-w-115 type-body text-fg-soft\">${c.hero.lead}</p><tn-button href=${c.hero.action.href} variant=\"lavender\">${c.hero.action.label}${ARROW()}</tn-button></div>\n\t\t\t\t\t<img src=${artSrc(c.hero.art, a)} alt=\"\" class=\"mx-auto block h-auto w-full max-w-90\">\n\t\t\t\t</section>\n\t\t\t\t<section id=\"how\" class=${`${SECTION} ${WRAP} flex flex-col gap-14`}><tn-section-head heading=${c.how.title} intro=${c.how.intro}></tn-section-head><tn-steps .steps=${c.how.steps} .artBase=${a}></tn-steps></section>\n\t\t\t\t<section id=\"join\" class=${`${SECTION} ${WRAP} flex flex-col items-center gap-6`}>\n\t\t\t\t\t<tn-section-head heading=${c.join.title} intro=${c.join.intro}></tn-section-head>\n\t\t\t\t\t<div class=\"flex w-full max-w-100 flex-col gap-4\">\n\t\t\t\t\t\t<tn-button variant=\"secondary\" size=\"form\" class=\"w-full\">${c.join.provider}</tn-button>\n\t\t\t\t\t\t<p class=\"flex items-center gap-4 type-ui text-fg-soft before:h-px before:flex-1 before:bg-edge after:h-px after:flex-1 after:bg-edge\">or</p>\n\t\t\t\t\t\t<form @submit=${this.join} class=\"flex flex-col gap-4\"><label class=\"flex flex-col gap-2 type-ui-strong text-fg\">Email<input name=\"email\" type=\"email\" autocomplete=\"email\" required class=${FIELD}></label><label class=\"flex flex-col gap-2 type-ui-strong text-fg\">Password<input name=\"password\" type=\"password\" autocomplete=\"new-password\" minlength=\"8\" required class=${FIELD}></label><tn-button type=\"submit\" size=\"form\" class=\"mt-2 w-full\">${c.join.submit}</tn-button></form>\n\t\t\t\t\t</div>\n\t\t\t\t</section>\n\t\t\t\t<section id=\"rewards\" class=${`${SECTION} ${WRAP} grid items-center gap-12 md:grid-cols-[2fr_3fr]`}>\n\t\t\t\t\t<img src=${artSrc(c.perks.art, a)} alt=\"\" class=\"mx-auto block h-auto w-full max-w-90\">\n\t\t\t\t\t<div class=\"flex flex-col gap-8\"><h2 class=\"type-section text-fg\">${c.perks.title}</h2><ul class=\"grid gap-x-10 gap-y-6 sm:grid-cols-2\">${c.perks.items.map((p) => html`<li class=\"relative flex flex-col gap-1 pl-6 before:absolute before:top-[0.8em] before:left-0 before:h-0.5 before:w-3.5 before:bg-surface-accent\"><span class=\"type-heading-4 text-fg\">${p.title}</span><span class=\"type-ui text-fg-soft\">${p.text}</span></li>`)}</ul></div>\n\t\t\t\t</section>\n\t\t\t\t<section id=\"questions\" class=${`${SECTION} ${WRAP} flex flex-col gap-14`}><tn-section-head heading=${c.questions.title}></tn-section-head><tn-qa-signs .items=${c.questions.items}></tn-qa-signs></section>\n\t\t\t\t<div class=${`${WRAP} pb-(--ds-layout-section)`}>\n\t\t\t\t\t<aside class=\"grid items-center gap-8 rounded-container border-2 border-edge-strong bg-surface-lavender p-10 shadow-ds-panel max-md:p-6 md:grid-cols-[auto_1fr_auto]\"><img src=${artSrc(c.closing.art, a)} alt=\"\" class=\"block h-auto w-40\"><div class=\"flex flex-col gap-3\"><h2 class=\"type-heading-2 text-fg\">${c.closing.title}</h2><p class=\"type-body text-fg-soft\">${c.closing.text}</p></div><tn-button href=${c.closing.action.href} variant=\"lavender\">${c.closing.action.label}${ARROW()}</tn-button></aside>\n\t\t\t\t</div>\n\t\t\t</main>\n\t\t\t<tn-site-footer about=${FOOTER.about} .columns=${FOOTER.columns} .social=${FOOTER.social} .legal=${FOOTER.legal} .street=${FOOTER.street} .artBase=${a ?? '/trynearby-ds/art'}></tn-site-footer>\n\t\t</div>`\n\t}\n}\n\ndefine('creators-page', CreatorsPage)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/creators-page.js",
+        "elements/button.js",
+        "elements/site-header.js",
+        "elements/site-footer.js",
+        "elements/section-head.js",
+        "elements/steps.js",
+        "elements/qa-signs.js",
+        "elements/logo.js"
+      ],
+      "tag": "tn-creators-page",
+      "tags": [
+        "tn-creators-page"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "logo",
+        "qa-signs",
+        "section-head",
+        "site-footer",
+        "site-header",
+        "steps"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "tn-creators-page",
+            "name": "CreatorsPage",
+            "module": "elements/creators-page.js",
+            "description": "The creators page: lead, how it works, join, perks, questions and the closing card.",
+            "attributes": [
+              {
+                "name": "art-base",
+                "field": "artBase",
+                "type": "string | undefined"
+              }
+            ],
+            "properties": [
+              {
+                "name": "artBase",
+                "type": "string | undefined",
+                "attribute": "art-base"
+              }
+            ],
+            "events": [
+              {
+                "name": "join",
+                "description": "detail is { email, password }."
+              }
+            ],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Creators",
+          "label": "The creators page",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "elements/examples/creators-page/Creators.html",
+          "content": "<!-- The page for creators. Its content is lib/pages/creators.ts. -->\n<tn-creators-page></tn-creators-page>\n"
+        }
+      ]
+    }
+  }
+}

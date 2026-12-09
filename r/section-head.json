@@ -1,0 +1,221 @@
+{
+  "name": "section-head",
+  "title": "Section head",
+  "type": "registry:ui",
+  "group": "site",
+  "description": "A section's head: a Parkinsans title at the section size, tracked in, with an intro line in soft ink under it; centered, or left beside a picture, with an optional kicker (an orange dot and a label).",
+  "use_for": "The top of every home page section: how it works, what you get, stories, questions.",
+  "never": [
+    "A title in capitals or in bold DM Sans",
+    "More than one kicker dot, or a kicker in orange text"
+  ],
+  "source": "styles/home.css .flow-head, .wom-head (h2.h2: Parkinsans 600 at --text-lg, 64 at 1440 and 36 at 390, -0.025em; the intro at 20/32 in ink-soft, max 720) and .kicker (Parkinsans 600 16px after a 12px orange dot in a 1.5px ink ring).",
+  "body": "",
+  "requires": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/site/SectionHead.tsx",
+      "content": "import type { ReactNode } from 'react'\nimport { cn } from '@/react/lib/cn'\n\n// A section's head (the site's .flow-head, .wom-head and the others): a Parkinsans title at the section size (64px,\n// 36 on phones), tracked in, and an intro line in soft ink at 20px under it. Centered by default; `align=\"left\"` for a\n// head beside a picture. A kicker (a small orange dot and a Parkinsans label) can sit above the title.\nexport interface SectionHeadProps {\n  title: ReactNode\n  intro?: ReactNode\n  /** A small label above the title, after an orange dot. */\n  kicker?: string\n  align?: 'center' | 'left'\n  /** The heading level. */\n  as?: 'h1' | 'h2' | 'h3'\n  className?: string\n}\n\nexport function SectionHead({ title, intro, kicker, align = 'center', as: H = 'h2', className }: SectionHeadProps) {\n  return (\n    <header data-ds=\"section-head\" className={cn('flex flex-col gap-4', align === 'center' ? 'items-center text-center' : 'items-start text-left', className)}>\n      {kicker && <p className=\"flex items-center gap-2 type-label text-fg\"><span aria-hidden=\"true\" className=\"size-3 rounded-full border-[1.5px] border-edge-strong bg-surface-accent\" />{kicker}</p>}\n      <H className=\"max-w-4xl type-section text-fg\">{title}</H>\n      {intro && <p className=\"max-w-(--ds-layout-measure-wide) type-body text-fg-soft\">{intro}</p>}\n    </header>\n  )\n}\n\nexport default SectionHead\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Head",
+      "label": "Heads",
+      "center": true,
+      "half": false,
+      "path": "react/examples/section-head/Head.tsx",
+      "content": "import { SectionHead } from '@/react/components/site/SectionHead'\n// A centered head and a left head with a kicker.\n\nexport default function Head() {\n  return (\n    <div className=\"flex w-full max-w-5xl flex-col gap-24\">\n      <SectionHead title=\"How TryNearby works\" intro=\"For local food spots, and the locals who love them.\" />\n      <SectionHead align=\"left\" kicker=\"For restaurant owners\" title=\"We bring your neighbors in.\" />\n    </div>\n  )\n}\n",
+      "requires": [],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/site/SectionHead.tsx",
+          "content": "import type { ReactNode } from 'react'\nimport { cn } from '@/react/lib/cn'\n\n// A section's head (the site's .flow-head, .wom-head and the others): a Parkinsans title at the section size (64px,\n// 36 on phones), tracked in, and an intro line in soft ink at 20px under it. Centered by default; `align=\"left\"` for a\n// head beside a picture. A kicker (a small orange dot and a Parkinsans label) can sit above the title.\nexport interface SectionHeadProps {\n  title: ReactNode\n  intro?: ReactNode\n  /** A small label above the title, after an orange dot. */\n  kicker?: string\n  align?: 'center' | 'left'\n  /** The heading level. */\n  as?: 'h1' | 'h2' | 'h3'\n  className?: string\n}\n\nexport function SectionHead({ title, intro, kicker, align = 'center', as: H = 'h2', className }: SectionHeadProps) {\n  return (\n    <header data-ds=\"section-head\" className={cn('flex flex-col gap-4', align === 'center' ? 'items-center text-center' : 'items-start text-left', className)}>\n      {kicker && <p className=\"flex items-center gap-2 type-label text-fg\"><span aria-hidden=\"true\" className=\"size-3 rounded-full border-[1.5px] border-edge-strong bg-surface-accent\" />{kicker}</p>}\n      <H className=\"max-w-4xl type-section text-fg\">{title}</H>\n      {intro && <p className=\"max-w-(--ds-layout-measure-wide) type-body text-fg-soft\">{intro}</p>}\n    </header>\n  )\n}\n\nexport default SectionHead\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "SectionHead",
+            "file": "react/components/site/SectionHead.tsx",
+            "props": [
+              {
+                "name": "title",
+                "type": "ReactNode",
+                "required": true
+              },
+              {
+                "name": "intro",
+                "type": "ReactNode",
+                "required": false
+              },
+              {
+                "name": "kicker",
+                "type": "string",
+                "required": false,
+                "description": "A small label above the title, after an orange dot."
+              },
+              {
+                "name": "align",
+                "type": "'center' | 'left'",
+                "required": false,
+                "default": "'center'"
+              },
+              {
+                "name": "as",
+                "type": "'h1' | 'h2' | 'h3'",
+                "required": false,
+                "description": "The heading level."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Head",
+          "label": "Heads",
+          "center": true,
+          "half": false,
+          "path": "react/examples/section-head/Head.tsx",
+          "content": "import { SectionHead } from '@/react/components/site/SectionHead'\n// A centered head and a left head with a kicker.\n\nexport default function Head() {\n  return (\n    <div className=\"flex w-full max-w-5xl flex-col gap-24\">\n      <SectionHead title=\"How TryNearby works\" intro=\"For local food spots, and the locals who love them.\" />\n      <SectionHead align=\"left\" kicker=\"For restaurant owners\" title=\"We bring your neighbors in.\" />\n    </div>\n  )\n}\n",
+          "registryDependencies": [],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/site/section-head.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { unsafeStatic, html as staticHtml } from 'lit/static-html.js'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\n// SectionHead.tsx as <tn-section-head>: a section title at the section size with an intro line, centered or left.\n\n/**\n * @summary A section's title, intro and optional kicker.\n * @slot title - The title, in place of `heading` (for an accent word).\n */\nexport class SectionHead extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"section-head\"]'))\n\tstatic properties = { heading: {}, intro: {}, kicker: {}, align: {}, as: {} }\n\t/** The title (React's `title`). */\n\theading = ''\n\tintro?: string\n\t/** A small label above the title, after an orange dot. */\n\tkicker?: string\n\talign: 'center' | 'left' = 'center'\n\t/** The heading level. */\n\tas: 'h1' | 'h2' | 'h3' = 'h2'\n\n\trender() {\n\t\tconst tag = unsafeStatic(['h1', 'h2', 'h3'].includes(this.as) ? this.as : 'h2')\n\t\treturn html`<header data-ds=\"section-head\" class=${`flex flex-col gap-4 ${this.align === 'left' ? 'items-start text-left' : 'items-center text-center'}`}>${this.kicker ? html`<p class=\"flex items-center gap-2 type-label text-fg\"><span aria-hidden=\"true\" class=\"size-3 rounded-full border-[1.5px] border-edge-strong bg-surface-accent\"></span>${this.kicker}</p>` : nothing}${staticHtml`<${tag} class=\"max-w-4xl type-section text-fg\"><slot name=\"title\">${this.heading}</slot></${tag}>`}${this.intro ? html`<p class=\"max-w-(--ds-layout-measure-wide) type-body text-fg-soft\">${this.intro}</p>` : nothing}</header>`\n\t}\n}\n\ndefine('section-head', SectionHead)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/section-head.js"
+      ],
+      "tag": "tn-section-head",
+      "tags": [
+        "tn-section-head"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "tn-section-head",
+            "name": "SectionHead",
+            "module": "elements/section-head.js",
+            "description": "A section's title, intro and optional kicker.",
+            "attributes": [
+              {
+                "name": "heading",
+                "field": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The title (React's `title`)."
+              },
+              {
+                "name": "intro",
+                "field": "intro",
+                "type": "string | undefined"
+              },
+              {
+                "name": "kicker",
+                "field": "kicker",
+                "type": "string | undefined",
+                "description": "A small label above the title, after an orange dot."
+              },
+              {
+                "name": "align",
+                "field": "align",
+                "type": "\"left\" | \"center\"",
+                "default": "'center'"
+              },
+              {
+                "name": "as",
+                "field": "as",
+                "type": "\"h1\" | \"h2\" | \"h3\"",
+                "default": "'h2'",
+                "description": "The heading level."
+              }
+            ],
+            "properties": [
+              {
+                "name": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The title (React's `title`).",
+                "attribute": "heading"
+              },
+              {
+                "name": "intro",
+                "type": "string | undefined",
+                "attribute": "intro"
+              },
+              {
+                "name": "kicker",
+                "type": "string | undefined",
+                "description": "A small label above the title, after an orange dot.",
+                "attribute": "kicker"
+              },
+              {
+                "name": "align",
+                "type": "\"left\" | \"center\"",
+                "default": "'center'",
+                "attribute": "align"
+              },
+              {
+                "name": "as",
+                "type": "\"h1\" | \"h2\" | \"h3\"",
+                "default": "'h2'",
+                "description": "The heading level.",
+                "attribute": "as"
+              }
+            ],
+            "events": [],
+            "slots": [
+              {
+                "name": "title",
+                "description": "The title, in place of `heading` (for an accent word)."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Head",
+          "label": "Heads",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/section-head/Head.html",
+          "content": "<!-- A centered head and a left head with a kicker. -->\n<div class=\"flex w-full max-w-5xl flex-col gap-24\">\n  <tn-section-head heading=\"How TryNearby works\" intro=\"For local food spots, and the locals who love them.\"></tn-section-head>\n  <tn-section-head align=\"left\" kicker=\"For restaurant owners\" heading=\"We bring your neighbors in.\"></tn-section-head>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

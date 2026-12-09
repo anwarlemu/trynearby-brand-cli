@@ -1,0 +1,244 @@
+{
+  "name": "feature-split",
+  "title": "Feature split",
+  "type": "registry:ui",
+  "group": "site",
+  "description": "A head beside a picture: the title at the section size, a soft line, a list after short orange dashes and the dark button on one side; a phone or a drawing on the other.",
+  "use_for": "What you get every month; any section that explains one thing with a picture.",
+  "never": [
+    "A photo in the media slot without the phone frame around it",
+    "More than five points"
+  ],
+  "source": "The home page's .vids section (header.vids-head: the title, 20/32 ink-soft copy, ul.ticks, the .btn-ink; the phone feed beside it).",
+  "body": "",
+  "requires": [
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react@0.479.0"
+  ],
+  "files": [
+    {
+      "path": "react/components/site/FeatureSplit.tsx",
+      "content": "import type { ReactNode } from 'react'\nimport { ArrowRight } from 'lucide-react'\nimport { Button } from '@/react/components/ui/Button'\nimport { cn } from '@/react/lib/cn'\n\n// A head beside a picture (the home page's \"What you get every month\"): on one side the title at the section size, a\n// line of copy in soft ink, a list (each line after a short orange dash) and the dark button; on the other the media\n// slot (a phone, a drawing). `flip` puts the media first.\nexport interface FeatureSplitProps {\n  title: string\n  text?: string\n  points?: string[]\n  action?: { label: string; href: string }\n  /** The picture side. */\n  media?: ReactNode\n  flip?: boolean\n  className?: string\n}\n\nexport function FeatureSplit({ title, text, points = [], action, media, flip = false, className }: FeatureSplitProps) {\n  return (\n    <section data-ds=\"feature-split\" className={cn('mx-auto grid w-full max-w-(--ds-layout-page) items-center gap-12 px-(--ds-layout-gutter) md:grid-cols-2 md:gap-20', className)}>\n      <div className={cn('flex flex-col items-start gap-6', flip && 'md:order-2')}>\n        <h2 className=\"type-section text-fg\">{title}</h2>\n        {text && <p className=\"max-w-115 type-body text-fg-soft\">{text}</p>}\n        {points.length > 0 && (\n          <ul className=\"flex flex-col gap-2.5\">\n            {points.map((t) => <li key={t} className=\"relative max-w-80 pl-6 type-body text-fg before:absolute before:top-[0.8em] before:left-0 before:h-0.5 before:w-3.5 before:bg-surface-accent\">{t}</li>)}\n          </ul>\n        )}\n        {action && <Button href={action.href}>{action.label}<ArrowRight aria-hidden=\"true\" size={16} strokeWidth={2.5} /></Button>}\n      </div>\n      {media && <div className=\"flex justify-center\">{media}</div>}\n    </section>\n  )\n}\n\nexport default FeatureSplit\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Monthly",
+      "label": "What you get",
+      "center": true,
+      "half": false,
+      "path": "react/examples/feature-split/Monthly.tsx",
+      "content": "import { FeatureSplit } from '@/react/components/site/FeatureSplit'\nimport { PhoneFrame } from '@/react/components/site/PhoneFrame'\n// What owners get every month, beside a creator's post on the phone.\n\nexport default function Monthly() {\n  return (\n    <FeatureSplit\n      title=\"What you get every month\"\n      text=\"A new group of local creators comes in, eats, films and posts. These are a few from last month.\"\n      points={['Local creators visit and post within 7 days', 'Seen by people who live nearby, on short-video apps', 'Every view, like and save tracked in your dashboard', 'No contract, cancel any time']}\n      action={{ label: 'Start growing today', href: '#' }}\n      media={<PhoneFrame post={{\"handle\":\"@acme.eats\",\"caption\":\"ten minutes of total silence\",\"place\":\"Acme Pita · Westside\",\"likes\":\"1,890\",\"comments\":\"145\",\"saves\":\"312\",\"shares\":\"86\"}} note=\"From last month's visits\" />}\n    />\n  )\n}\n",
+      "requires": [
+        "button",
+        "phone-frame"
+      ],
+      "packages": [
+        "lucide-react"
+      ]
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/site/FeatureSplit.tsx",
+          "content": "import type { ReactNode } from 'react'\nimport { ArrowRight } from 'lucide-react'\nimport { Button } from '@/react/components/ui/Button'\nimport { cn } from '@/react/lib/cn'\n\n// A head beside a picture (the home page's \"What you get every month\"): on one side the title at the section size, a\n// line of copy in soft ink, a list (each line after a short orange dash) and the dark button; on the other the media\n// slot (a phone, a drawing). `flip` puts the media first.\nexport interface FeatureSplitProps {\n  title: string\n  text?: string\n  points?: string[]\n  action?: { label: string; href: string }\n  /** The picture side. */\n  media?: ReactNode\n  flip?: boolean\n  className?: string\n}\n\nexport function FeatureSplit({ title, text, points = [], action, media, flip = false, className }: FeatureSplitProps) {\n  return (\n    <section data-ds=\"feature-split\" className={cn('mx-auto grid w-full max-w-(--ds-layout-page) items-center gap-12 px-(--ds-layout-gutter) md:grid-cols-2 md:gap-20', className)}>\n      <div className={cn('flex flex-col items-start gap-6', flip && 'md:order-2')}>\n        <h2 className=\"type-section text-fg\">{title}</h2>\n        {text && <p className=\"max-w-115 type-body text-fg-soft\">{text}</p>}\n        {points.length > 0 && (\n          <ul className=\"flex flex-col gap-2.5\">\n            {points.map((t) => <li key={t} className=\"relative max-w-80 pl-6 type-body text-fg before:absolute before:top-[0.8em] before:left-0 before:h-0.5 before:w-3.5 before:bg-surface-accent\">{t}</li>)}\n          </ul>\n        )}\n        {action && <Button href={action.href}>{action.label}<ArrowRight aria-hidden=\"true\" size={16} strokeWidth={2.5} /></Button>}\n      </div>\n      {media && <div className=\"flex justify-center\">{media}</div>}\n    </section>\n  )\n}\n\nexport default FeatureSplit\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "FeatureSplit",
+            "file": "react/components/site/FeatureSplit.tsx",
+            "props": [
+              {
+                "name": "title",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "text",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "points",
+                "type": "string[]",
+                "required": false,
+                "default": "[]"
+              },
+              {
+                "name": "action",
+                "type": "{ label: string; href: string }",
+                "required": false
+              },
+              {
+                "name": "media",
+                "type": "ReactNode",
+                "required": false,
+                "description": "The picture side."
+              },
+              {
+                "name": "flip",
+                "type": "boolean",
+                "required": false,
+                "default": "false"
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Monthly",
+          "label": "What you get",
+          "center": true,
+          "half": false,
+          "path": "react/examples/feature-split/Monthly.tsx",
+          "content": "import { FeatureSplit } from '@/react/components/site/FeatureSplit'\nimport { PhoneFrame } from '@/react/components/site/PhoneFrame'\n// What owners get every month, beside a creator's post on the phone.\n\nexport default function Monthly() {\n  return (\n    <FeatureSplit\n      title=\"What you get every month\"\n      text=\"A new group of local creators comes in, eats, films and posts. These are a few from last month.\"\n      points={['Local creators visit and post within 7 days', 'Seen by people who live nearby, on short-video apps', 'Every view, like and save tracked in your dashboard', 'No contract, cancel any time']}\n      action={{ label: 'Start growing today', href: '#' }}\n      media={<PhoneFrame post={{\"handle\":\"@acme.eats\",\"caption\":\"ten minutes of total silence\",\"place\":\"Acme Pita · Westside\",\"likes\":\"1,890\",\"comments\":\"145\",\"saves\":\"312\",\"shares\":\"86\"}} note=\"From last month's visits\" />}\n    />\n  )\n}\n",
+          "registryDependencies": [
+            "button",
+            "phone-frame"
+          ],
+          "dependencies": [
+            "lucide-react@0.479.0"
+          ]
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/site/feature-split.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { ArrowRight } from 'lucide'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport { icon } from '@/elements/lib/icon'\nimport '@/elements/components/ui/button'\nimport styles from 'virtual:tw'\n\n// FeatureSplit.tsx as <tn-feature-split>: a title, copy, a dashed list and the dark button beside the media slot.\n\n/**\n * @summary A head and a list beside a picture.\n * @slot media - The picture side (a phone, a drawing).\n */\nexport class FeatureSplit extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"feature-split\"]'))\n\tstatic properties = { heading: {}, text: {}, points: { type: Array }, action: { type: Object }, flip: { type: Boolean } }\n\t/** The title (React's `title`). */\n\theading = ''\n\ttext?: string\n\tpoints: string[] = []\n\taction?: { label: string; href: string }\n\tflip = false\n\n\trender() {\n\t\tconst points = this.points ?? []\n\t\treturn html`<section data-ds=\"feature-split\" class=\"mx-auto grid w-full max-w-(--ds-layout-page) items-center gap-12 px-(--ds-layout-gutter) md:grid-cols-2 md:gap-20\">\n\t\t\t<div class=${['flex flex-col items-start gap-6', this.flip ? 'md:order-2' : ''].join(' ').trim()}>\n\t\t\t\t<h2 class=\"type-section text-fg\">${this.heading}</h2>\n\t\t\t\t${this.text ? html`<p class=\"max-w-115 type-body text-fg-soft\">${this.text}</p>` : nothing}\n\t\t\t\t${points.length ? html`<ul class=\"flex flex-col gap-2.5\">${points.map((t) => html`<li class=\"relative max-w-80 pl-6 type-body text-fg before:absolute before:top-[0.8em] before:left-0 before:h-0.5 before:w-3.5 before:bg-surface-accent\">${t}</li>`)}</ul>` : nothing}\n\t\t\t\t${this.action ? html`<tn-button href=${this.action.href}>${this.action.label}${icon(ArrowRight, 'arrow-right', { size: 16, strokeWidth: 2.5, attrs: { 'aria-hidden': 'true' } })}</tn-button>` : nothing}\n\t\t\t</div>\n\t\t\t${this.hasSlot('media') ? html`<div class=\"flex justify-center\"><slot name=\"media\"></slot></div>` : nothing}\n\t\t</section>`\n\t}\n}\n\ndefine('feature-split', FeatureSplit)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/feature-split.js",
+        "elements/button.js",
+        "elements/phone-frame.js"
+      ],
+      "tag": "tn-feature-split",
+      "tags": [
+        "tn-feature-split"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "tn-feature-split",
+            "name": "FeatureSplit",
+            "module": "elements/feature-split.js",
+            "description": "A head and a list beside a picture.",
+            "attributes": [
+              {
+                "name": "heading",
+                "field": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The title (React's `title`)."
+              },
+              {
+                "name": "text",
+                "field": "text",
+                "type": "string | undefined"
+              },
+              {
+                "name": "points",
+                "field": "points",
+                "type": "string[]",
+                "default": "[]"
+              },
+              {
+                "name": "action",
+                "field": "action",
+                "type": "{ label: string; href: string; } | undefined"
+              },
+              {
+                "name": "flip",
+                "field": "flip",
+                "type": "boolean",
+                "default": "false"
+              }
+            ],
+            "properties": [
+              {
+                "name": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The title (React's `title`).",
+                "attribute": "heading"
+              },
+              {
+                "name": "text",
+                "type": "string | undefined",
+                "attribute": "text"
+              },
+              {
+                "name": "points",
+                "type": "string[]",
+                "default": "[]",
+                "attribute": "points"
+              },
+              {
+                "name": "action",
+                "type": "{ label: string; href: string; } | undefined",
+                "attribute": "action"
+              },
+              {
+                "name": "flip",
+                "type": "boolean",
+                "default": "false",
+                "attribute": "flip"
+              }
+            ],
+            "events": [],
+            "slots": [
+              {
+                "name": "media",
+                "description": "The picture side (a phone, a drawing)."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Monthly",
+          "label": "What you get",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/feature-split/Monthly.html",
+          "content": "<!-- What owners get every month, beside a creator's post on the phone. -->\n<tn-feature-split\n  heading=\"What you get every month\"\n  text=\"A new group of local creators comes in, eats, films and posts. These are a few from last month.\"\n  points='[\"Local creators visit and post within 7 days\",\"Seen by people who live nearby, on short-video apps\",\"Every view, like and save tracked in your dashboard\",\"No contract, cancel any time\"]'\n  action='{\"label\":\"Start growing today\",\"href\":\"#\"}'\n>\n  <tn-phone-frame slot=\"media\" post='{\"handle\":\"@acme.eats\",\"caption\":\"ten minutes of total silence\",\"place\":\"Acme Pita · Westside\",\"likes\":\"1,890\",\"comments\":\"145\",\"saves\":\"312\",\"shares\":\"86\"}' note=\"From last month's visits\"></tn-phone-frame>\n</tn-feature-split>\n"
+        }
+      ]
+    }
+  }
+}

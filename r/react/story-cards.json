@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "story-cards",
+  "type": "registry:ui",
+  "title": "Story cards",
+  "description": "Results from owners as drawn cards in peach, lavender and white: a face and a name, the result as a head, the owner's words, and two figures under a dashed rule.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/site/StoryCards.tsx",
+      "type": "registry:ui",
+      "content": "import { cn } from '@/lib/cn'\n\n// Results from owners (the home page's .stories): cards in a 2px ink outline with the wide drawn corner and a 4px ink\n// shadow, in peach, lavender or white in turn. Each: a round face in an ink ring with the name in Parkinsans and the\n// place in soft ink, the result as a Parkinsans head (32px, 20 on phones), the owner's words in soft ink, then a dashed\n// rule and two figures.\nexport interface Story {\n  name: string\n  /** Where (\"Acme Tacos · Pasadena\"). */\n  place?: string\n  /** The result, as a head. */\n  result: string\n  /** Their words, without marks. */\n  quote?: string\n  stats?: { value: string; label: string }[]\n  face?: string\n  tone?: 'peach' | 'lavender' | 'white'\n}\n\nexport interface StoryCardsProps {\n  stories: Story[]\n  className?: string\n}\n\nconst TONES = ['peach', 'lavender', 'white'] as const\nconst FILL = { peach: 'bg-surface-peach', lavender: 'bg-surface-lavender-soft', white: 'bg-surface-raised' }\n\nexport function StoryCards({ stories, className }: StoryCardsProps) {\n  return (\n    <ul data-ds=\"story-cards\" className={cn('grid w-full gap-5 md:grid-cols-3', className)}>\n      {stories.map((s, i) => (\n        <li key={s.name + i} className={cn('flex flex-col gap-5 rounded-container border-2 border-edge-strong p-5 shadow-ds-card', FILL[s.tone ?? TONES[i % 3]])}>\n          <div className=\"flex items-center gap-3\">\n            {s.face\n              ? <img src={s.face} alt=\"\" className=\"size-14 shrink-0 rounded-full border-2 border-edge-strong bg-surface-raised object-cover\" />\n              : <span aria-hidden=\"true\" className=\"flex size-14 shrink-0 items-center justify-center rounded-full border-2 border-edge-strong bg-surface-raised type-heading-4 text-fg\">{s.name.slice(0, 1)}</span>}\n            <span className=\"flex flex-col\">\n              <span className=\"type-label text-fg\">{s.name}</span>\n              {s.place && <span className=\"type-ui text-fg-soft\">{s.place}</span>}\n            </span>\n          </div>\n          <p className=\"type-heading-3 text-fg\">{s.result}</p>\n          {s.quote && <blockquote className=\"type-body text-fg-soft\">“{s.quote}”</blockquote>}\n          {s.stats && s.stats.length > 0 && (\n            <dl className=\"mt-auto flex gap-8 border-t-2 border-dashed border-edge-surface pt-4\">\n              {s.stats.map((t) => (\n                <div key={t.label} className=\"flex flex-col\">\n                  <dd className=\"order-1 type-heading-4 text-fg\">{t.value}</dd>\n                  <dt className=\"order-2 type-ui text-fg-soft\">{t.label}</dt>\n                </div>\n              ))}\n            </dl>\n          )}\n        </li>\n      ))}\n    </ul>\n  )\n}\n\nexport default StoryCards\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

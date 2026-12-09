@@ -1,0 +1,145 @@
+{
+  "name": "qa-signs",
+  "title": "Q&A signs",
+  "type": "registry:ui",
+  "group": "site",
+  "description": "Questions and answers as hanging signs: each question a little cream board on a string from an orange nail, an orange inner border inside a drawn ink outline and shadow, tipped a degree; the answer sits under it in soft ink.",
+  "use_for": "Questions and answers near the end of a page, three across.",
+  "never": [
+    "Answers hidden behind a click: they are short and always shown (use Accordion for long ones)",
+    "Signs tipped more than a degree"
+  ],
+  "source": "The home page's .qa-list (.qa-sign with its nail and string, h3.qa-board: Parkinsans 600 16/24, cream, 2px ink, the drawn corner, an inset 4px orange ring and a 3px ink shadow, 12px 20px in).",
+  "body": "",
+  "requires": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/site/QaSigns.tsx",
+      "content": "import { cn } from '@/react/lib/cn'\n\n// Questions and answers as hanging signs (the home page's .qa-list): each question is a little board on a string from\n// an orange nail, cream inside an orange inner border and a 2px ink outline with a 3px ink shadow, tipped a degree one\n// way or the other; the answer sits under it in soft ink. Three across, stacked on phones.\nexport interface Qa { q: string; a: string }\n\nexport interface QaSignsProps {\n  items: Qa[]\n  className?: string\n}\n\nconst TILT = ['-rotate-1', 'rotate-1', '-rotate-[0.5deg]']\n\nexport function QaSigns({ items, className }: QaSignsProps) {\n  return (\n    <ul data-ds=\"qa-signs\" className={cn('grid w-full gap-x-12 gap-y-14 md:grid-cols-3', className)}>\n      {items.map((it, i) => (\n        <li key={it.q} className=\"flex flex-col items-start gap-4\">\n          <div className=\"relative pt-6\">\n            <svg aria-hidden=\"true\" viewBox=\"0 0 64 28\" fill=\"none\" className=\"absolute top-0 left-1/2 w-16 -translate-x-1/2 stroke-(--ds-color-ink)\">\n              <path d=\"M6 27 L32 7 L58 27\" strokeWidth=\"2\" strokeLinecap=\"round\" />\n              <circle cx=\"32\" cy=\"6\" r=\"4.5\" strokeWidth=\"1.5\" className=\"fill-surface-accent\" />\n            </svg>\n            <h3 className={cn('rounded-control border-2 border-edge-strong bg-surface px-5 py-3 type-label text-fg shadow-[inset_0_0_0_4px_var(--ds-color-orange),var(--ds-shadow-control)]', TILT[i % 3])}>{it.q}</h3>\n          </div>\n          <p className=\"max-w-80 type-ui text-fg-soft\">{it.a}</p>\n        </li>\n      ))}\n    </ul>\n  )\n}\n\nexport default QaSigns\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Questions",
+      "label": "Questions and answers",
+      "center": true,
+      "half": false,
+      "path": "react/examples/qa-signs/Questions.tsx",
+      "content": "import { QaSigns } from '@/react/components/site/QaSigns'\n// Questions and answers as the home page hangs them.\n\nexport default function Questions() {\n  return <QaSigns className=\"max-w-5xl\" items={[{\"q\":\"Do I need to do anything?\",\"a\":\"Nothing. You just serve the customer when they walk in. We handle all outreach, scheduling and follow-up, and text you whenever a creator books or posts.\"},{\"q\":\"What is the commitment?\",\"a\":\"No contracts. It is month to month and you can cancel any time.\"},{\"q\":\"How quickly will I see results?\",\"a\":\"Creators visit, film and post within 7 days of signing up.\"},{\"q\":\"What kind of businesses is this for?\",\"a\":\"Restaurants, cafes, bakeries and other food and drink spots that want more locals through the door.\"},{\"q\":\"Where is TryNearby live?\",\"a\":\"Southern California today, with more cities opening. Vote for yours on the cities page.\"}]} />\n}\n",
+      "requires": [],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/site/QaSigns.tsx",
+          "content": "import { cn } from '@/react/lib/cn'\n\n// Questions and answers as hanging signs (the home page's .qa-list): each question is a little board on a string from\n// an orange nail, cream inside an orange inner border and a 2px ink outline with a 3px ink shadow, tipped a degree one\n// way or the other; the answer sits under it in soft ink. Three across, stacked on phones.\nexport interface Qa { q: string; a: string }\n\nexport interface QaSignsProps {\n  items: Qa[]\n  className?: string\n}\n\nconst TILT = ['-rotate-1', 'rotate-1', '-rotate-[0.5deg]']\n\nexport function QaSigns({ items, className }: QaSignsProps) {\n  return (\n    <ul data-ds=\"qa-signs\" className={cn('grid w-full gap-x-12 gap-y-14 md:grid-cols-3', className)}>\n      {items.map((it, i) => (\n        <li key={it.q} className=\"flex flex-col items-start gap-4\">\n          <div className=\"relative pt-6\">\n            <svg aria-hidden=\"true\" viewBox=\"0 0 64 28\" fill=\"none\" className=\"absolute top-0 left-1/2 w-16 -translate-x-1/2 stroke-(--ds-color-ink)\">\n              <path d=\"M6 27 L32 7 L58 27\" strokeWidth=\"2\" strokeLinecap=\"round\" />\n              <circle cx=\"32\" cy=\"6\" r=\"4.5\" strokeWidth=\"1.5\" className=\"fill-surface-accent\" />\n            </svg>\n            <h3 className={cn('rounded-control border-2 border-edge-strong bg-surface px-5 py-3 type-label text-fg shadow-[inset_0_0_0_4px_var(--ds-color-orange),var(--ds-shadow-control)]', TILT[i % 3])}>{it.q}</h3>\n          </div>\n          <p className=\"max-w-80 type-ui text-fg-soft\">{it.a}</p>\n        </li>\n      ))}\n    </ul>\n  )\n}\n\nexport default QaSigns\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "QaSigns",
+            "file": "react/components/site/QaSigns.tsx",
+            "props": [
+              {
+                "name": "items",
+                "type": "Qa[]",
+                "required": true
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Questions",
+          "label": "Questions and answers",
+          "center": true,
+          "half": false,
+          "path": "react/examples/qa-signs/Questions.tsx",
+          "content": "import { QaSigns } from '@/react/components/site/QaSigns'\n// Questions and answers as the home page hangs them.\n\nexport default function Questions() {\n  return <QaSigns className=\"max-w-5xl\" items={[{\"q\":\"Do I need to do anything?\",\"a\":\"Nothing. You just serve the customer when they walk in. We handle all outreach, scheduling and follow-up, and text you whenever a creator books or posts.\"},{\"q\":\"What is the commitment?\",\"a\":\"No contracts. It is month to month and you can cancel any time.\"},{\"q\":\"How quickly will I see results?\",\"a\":\"Creators visit, film and post within 7 days of signing up.\"},{\"q\":\"What kind of businesses is this for?\",\"a\":\"Restaurants, cafes, bakeries and other food and drink spots that want more locals through the door.\"},{\"q\":\"Where is TryNearby live?\",\"a\":\"Southern California today, with more cities opening. Vote for yours on the cities page.\"}]} />\n}\n",
+          "registryDependencies": [],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/site/qa-signs.ts",
+          "content": "import { html, svg } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\n// QaSigns.tsx as <tn-qa-signs>: each question a hanging sign on an orange nail, the answer under it.\nexport interface Qa { q: string; a: string }\nconst TILT = ['-rotate-1', 'rotate-1', '-rotate-[0.5deg]']\n\n/**\n * @summary Questions and answers as hanging signs.\n */\nexport class QaSigns extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"qa-signs\"]'))\n\tstatic properties = { items: { type: Array } }\n\t/** [{ q, a }]. */\n\titems: Qa[] = []\n\n\trender() {\n\t\treturn html`<ul data-ds=\"qa-signs\" class=\"grid w-full gap-x-12 gap-y-14 md:grid-cols-3\">${(this.items ?? []).map((it, i) => html`<li class=\"flex flex-col items-start gap-4\"><div class=\"relative pt-6\"><svg aria-hidden=\"true\" viewBox=\"0 0 64 28\" fill=\"none\" class=\"absolute top-0 left-1/2 w-16 -translate-x-1/2 stroke-(--ds-color-ink)\">${svg`<path d=\"M6 27 L32 7 L58 27\" stroke-width=\"2\" stroke-linecap=\"round\"></path><circle cx=\"32\" cy=\"6\" r=\"4.5\" stroke-width=\"1.5\" class=\"fill-surface-accent\"></circle>`}</svg><h3 class=${`rounded-control border-2 border-edge-strong bg-surface px-5 py-3 type-label text-fg shadow-[inset_0_0_0_4px_var(--ds-color-orange),var(--ds-shadow-control)] ${TILT[i % 3]}`}>${it.q}</h3></div><p class=\"max-w-80 type-ui text-fg-soft\">${it.a}</p></li>`)}</ul>`\n\t}\n}\n\ndefine('qa-signs', QaSigns)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/qa-signs.js"
+      ],
+      "tag": "tn-qa-signs",
+      "tags": [
+        "tn-qa-signs"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "tn-qa-signs",
+            "name": "QaSigns",
+            "module": "elements/qa-signs.js",
+            "description": "Questions and answers as hanging signs.",
+            "attributes": [
+              {
+                "name": "items",
+                "field": "items",
+                "type": "Qa[]",
+                "default": "[]",
+                "description": "[{ q, a }]."
+              }
+            ],
+            "properties": [
+              {
+                "name": "items",
+                "type": "Qa[]",
+                "default": "[]",
+                "description": "[{ q, a }].",
+                "attribute": "items"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Questions",
+          "label": "Questions and answers",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/qa-signs/Questions.html",
+          "content": "<!-- Questions and answers as the home page hangs them. -->\n<tn-qa-signs class=\"max-w-5xl\" items='[{\"q\":\"Do I need to do anything?\",\"a\":\"Nothing. You just serve the customer when they walk in. We handle all outreach, scheduling and follow-up, and text you whenever a creator books or posts.\"},{\"q\":\"What is the commitment?\",\"a\":\"No contracts. It is month to month and you can cancel any time.\"},{\"q\":\"How quickly will I see results?\",\"a\":\"Creators visit, film and post within 7 days of signing up.\"},{\"q\":\"What kind of businesses is this for?\",\"a\":\"Restaurants, cafes, bakeries and other food and drink spots that want more locals through the door.\"},{\"q\":\"Where is TryNearby live?\",\"a\":\"Southern California today, with more cities opening. Vote for yours on the cities page.\"}]'></tn-qa-signs>\n"
+        }
+      ]
+    }
+  }
+}

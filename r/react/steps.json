@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "steps",
+  "type": "registry:ui",
+  "title": "Steps",
+  "description": "How it works, in drawings: each step a drawing over a Parkinsans title and a short soft line, centered, joined by dotted orange curves that dip and rise in turn; stacked on phones.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://trynearby-ds.agencidev.com/r/react/illustration.json"
+  ],
+  "files": [
+    {
+      "path": "components/site/Steps.tsx",
+      "type": "registry:ui",
+      "content": "import { artSrc } from '@/lib/art'\nimport { cn } from '@/lib/cn'\n\n// How it works, in drawings (the home page's .flow-steps): each step a drawing over a Parkinsans title and a short line\n// in soft ink, centered; dotted orange curves join the drawings, dipping and rising in turn. On phones the steps stack\n// and the curves go.\nexport interface Step {\n  /** The drawing (brand/art name). */\n  art?: string\n  title: string\n  text?: string\n}\n\nexport interface StepsProps {\n  steps: Step[]\n  artBase?: string\n  className?: string\n}\n\nexport function Steps({ steps, artBase, className }: StepsProps) {\n  return (\n    <ol data-ds=\"steps\" className={cn('flex w-full items-start justify-center max-md:flex-col max-md:items-center max-md:gap-12', className)}>\n      {steps.map((s, i) => (\n        <li key={s.title} className=\"contents\">\n          {i > 0 && (\n            <svg aria-hidden=\"true\" viewBox=\"0 0 120 40\" fill=\"none\" className=\"mt-12 w-24 shrink-0 stroke-surface-accent max-md:hidden\">\n              <path d={i % 2 ? 'M4 8 C 40 4, 80 36, 116 32' : 'M4 32 C 40 36, 80 4, 116 8'} strokeWidth=\"3\" strokeLinecap=\"round\" strokeDasharray=\"1 9\" />\n            </svg>\n          )}\n          <div className=\"flex max-w-64 min-w-0 flex-1 flex-col items-center gap-3 text-center\">\n            {s.art && <img src={artSrc(s.art, artBase)} alt=\"\" className=\"mb-3 block h-36 w-auto\" />}\n            <h3 className=\"type-heading-4 text-fg\">{s.title}</h3>\n            {s.text && <p className=\"type-ui text-fg-soft\">{s.text}</p>}\n          </div>\n        </li>\n      ))}\n    </ol>\n  )\n}\n\nexport default Steps\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

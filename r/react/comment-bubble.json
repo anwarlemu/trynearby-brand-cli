@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "comment-bubble",
+  "type": "registry:ui",
+  "title": "Comment bubble",
+  "description": "A neighbor's comment in a peach speech bubble with a drawn ink outline: the words, the handle and where it was said, and the likes; bubbles float over a drawn scene.",
+  "dependencies": [
+    "lucide-react@0.479.0"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/site/CommentBubble.tsx",
+      "type": "registry:ui",
+      "content": "import { Heart } from 'lucide-react'\nimport { cn } from '@/lib/cn'\n\n// A neighbor's comment (the home page's \"Then the neighborhood talks\"): a peach speech bubble with the bubble's drawn\n// corner in a 2px ink outline; the words at 14px, then the handle and where it was said in soft ink, and the likes on\n// the right. Bubbles float over a drawn scene. Words are sample data: use Acme handles, never a real person's.\nexport interface CommentBubbleProps {\n  text: string\n  handle: string\n  /** Where it was said (\"on a short-video app\"). */\n  where?: string\n  likes?: number\n  tone?: 'peach' | 'lavender' | 'white'\n  className?: string\n}\n\nconst FILL = { peach: 'bg-surface-peach', lavender: 'bg-surface-lavender', white: 'bg-surface-raised' }\n\nexport function CommentBubble({ text, handle, where, likes, tone = 'peach', className }: CommentBubbleProps) {\n  return (\n    <figure data-ds=\"comment-bubble\" className={cn('flex w-55 flex-col gap-2 rounded-ds-lg border-2 border-edge-strong px-4 py-3', FILL[tone], className)}>\n      <blockquote className=\"type-ui text-fg\">{text}</blockquote>\n      <figcaption className=\"flex items-center gap-1 type-small text-fg-soft\">\n        <cite className=\"font-(--ds-font-weight-medium) text-fg not-italic\">{handle}</cite>\n        {where && <span>· {where}</span>}\n        {typeof likes === 'number' && <span className=\"ml-auto flex items-center gap-1 font-(--ds-font-weight-medium) text-fg\"><Heart aria-hidden=\"true\" size={12} strokeWidth={2.5} />{likes}<span className=\"sr-only\">likes</span></span>}\n      </figcaption>\n    </figure>\n  )\n}\n\nexport default CommentBubble\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

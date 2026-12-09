@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero",
+  "type": "registry:ui",
+  "title": "Hero",
+  "description": "The home page's lead: a small line, the headline in Parkinsans 800 with its second line in orange, a soft lead line, the dark button beside a lavender one, and the blinking pin standing on chalk rings flattened into the ground; the figures go under it.",
+  "dependencies": [
+    "lucide-react@0.479.0"
+  ],
+  "registryDependencies": [
+    "https://trynearby-ds.agencidev.com/r/react/button.json",
+    "https://trynearby-ds.agencidev.com/r/react/chalk-rings.json",
+    "https://trynearby-ds.agencidev.com/r/react/logo.json"
+  ],
+  "files": [
+    {
+      "path": "components/site/Hero.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from 'react'\nimport { ArrowRight } from 'lucide-react'\nimport { Button, type ButtonVariant } from '@/components/ui/Button'\nimport { ChalkRings } from '@/components/visuals/ChalkRings'\nimport { Logo } from '@/components/visuals/Logo'\nimport { cn } from '@/lib/cn'\n\n// The home page's lead (components/sections/Hero.tsx, styles/hero.css .lead): centered on the cream page, a small line\n// above (a badge or a note), the headline in Parkinsans 800 at 72px (32 on phones), its second line in orange, the\n// lead line in soft ink at 20px, then the dark button and a second one side by side. Under them the blinking pin\n// stands on chalk rings flattened into the ground. Children go under it all (the stats).\nexport interface HeroAction {\n  label: string\n  href: string\n  variant?: ButtonVariant\n  /** An arrow after the label. */\n  arrow?: boolean\n}\n\nexport interface HeroProps {\n  /** The headline's first line. */\n  title: string\n  /** Its second line, in orange. */\n  accent?: string\n  /** The line under the headline. */\n  lead?: string\n  /** A small line above the headline. */\n  badge?: ReactNode\n  actions?: HeroAction[]\n  /** The pin on its rings under the actions. */\n  pin?: boolean\n  children?: ReactNode\n  className?: string\n}\n\nexport function Hero({ title, accent, lead, badge, actions = [], pin = true, children, className }: HeroProps) {\n  return (\n    <section data-ds=\"hero\" className={cn('relative w-full overflow-hidden pt-16 pb-6', className)}>\n      <div className=\"mx-auto flex w-full max-w-(--ds-layout-page) flex-col items-center px-(--ds-layout-gutter) text-center\">\n        {badge && <p className=\"mb-4 type-ui text-fg-soft\">{badge}</p>}\n        <h1 className=\"flex flex-col type-display-fluid text-fg\">\n          <span>{title}</span>\n          {accent && <span className=\"text-fg-accent\">{accent}</span>}\n        </h1>\n        {lead && <p className=\"mt-6 max-w-(--ds-layout-measure) type-body text-balance text-fg-soft\">{lead}</p>}\n        {actions.length > 0 && (\n          <div className=\"mt-8 flex flex-wrap justify-center gap-4\">\n            {actions.map((a, i) => (\n              <Button key={a.href + a.label} href={a.href} variant={a.variant ?? (i === 0 ? 'primary' : 'lavender')}>\n                {a.label}\n                {a.arrow && <ArrowRight aria-hidden=\"true\" size={16} strokeWidth={2.5} />}\n              </Button>\n            ))}\n          </div>\n        )}\n      </div>\n      {pin && (\n        <div aria-hidden=\"true\" className=\"relative mx-auto -mt-2 h-40 w-full max-w-5xl\">\n          <div className=\"absolute top-1/2 left-1/2 w-[1010px] -translate-x-1/2 -translate-y-1/2 scale-y-[0.32] opacity-25\">\n            <ChalkRings rings={5} start={130} gap={70} className=\"w-full\" />\n          </div>\n          <span className=\"absolute bottom-6 left-1/2 -translate-x-1/2\"><Logo variant=\"mark\" blink height={110} label=\"TryNearby\" /></span>\n        </div>\n      )}\n      {children && <div className=\"mx-auto mt-10 w-full max-w-(--ds-layout-page) px-(--ds-layout-gutter)\">{children}</div>}\n    </section>\n  )\n}\n\nexport default Hero\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

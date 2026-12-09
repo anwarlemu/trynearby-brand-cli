@@ -1,0 +1,205 @@
+{
+  "name": "card",
+  "title": "Card",
+  "type": "registry:ui",
+  "group": "ui",
+  "description": "The brand's card: white in a 2px ink outline with the wide drawn corner and a 4px ink shadow, a Parkinsans title, a soft line and the body, with actions at the foot.",
+  "use_for": "A plan, a stat or a group of settings set apart from the cream page.",
+  "never": [
+    "A soft or blurred shadow: shadows are hard ink offsets",
+    "A border instead of the fill",
+    "A card on a card"
+  ],
+  "source": "shadcn's card, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+  "body": "",
+  "requires": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/ui/Card.tsx",
+      "content": "import type { HTMLAttributes, ReactNode } from 'react'\nimport { cn } from '@/react/lib/cn'\n\n// The site's card: a white fill on cream with drawn corners, a 2px ink outline and a hard ink shadow, 24px in. `title` is a Parkinsans\n// Display card title (24/28 at 400, as the site's resource cards), `description` a dim line of DM Sans under it, the children the body, and `actions` a row at the foot (a full\n// width button in the plan card).\nexport interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {\n  title?: ReactNode\n  description?: ReactNode\n  /** Buttons or links at the foot. */\n  actions?: ReactNode\n}\n\nexport function Card({ title, description, actions, className, children, ...rest }: CardProps) {\n  return (\n    <div data-ds=\"card\" {...rest} className={cn('flex flex-col gap-6 rounded-container border-2 border-edge-strong bg-surface-raised p-6 text-fg shadow-ds-card', className)}>\n      {(title || description) && (\n        <div className=\"flex flex-col gap-2\">\n          {title && <h3 className=\"type-heading-3\">{title}</h3>}\n          {description && <p className=\"type-body text-fg-soft\">{description}</p>}\n        </div>\n      )}\n      {children}\n      {actions && <div className=\"mt-2 flex flex-wrap gap-3\">{actions}</div>}\n    </div>\n  )\n}\n\nexport default Card\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Partnership",
+      "label": "Plan",
+      "center": true,
+      "half": false,
+      "path": "react/examples/card/Partnership.tsx",
+      "content": "import { Button } from '@/react/components/ui/Button'\nimport { Card } from '@/react/components/ui/Card'\n// The plan card: what it is, what it includes and the one action.\n\nexport default function Plan() {\n  return (\n    <Card\n      className=\"w-150 max-w-full\"\n      title=\"Monthly plan\"\n      description=\"Ongoing, cancellable at any time\"\n      actions={<Button className=\"w-full\">Start growing today</Button>}\n    >\n      <ul className=\"flex flex-col gap-2 type-ui text-fg\">\n        <li>Tacos, branding and strategy</li>\n        <li>Full-stack development</li>\n        <li>A dashboard of every view, like and save</li>\n      </ul>\n    </Card>\n  )\n}\n",
+      "requires": [
+        "button"
+      ],
+      "packages": []
+    },
+    {
+      "name": "Stats",
+      "label": "Stats",
+      "center": false,
+      "half": false,
+      "path": "react/examples/card/Stats.tsx",
+      "content": "import { Card } from '@/react/components/ui/Card'\n// Cards for a dashboard: one number each, with what it counts under it.\n\nexport default function Stats() {\n  return (\n    <div className=\"grid gap-4 sm:grid-cols-3\">\n      <Card title=\"48\" description=\"Visits shipped for Acme this month\" />\n      <Card title=\"112\" description=\"Creator visits at Acme Tacos this year\" />\n      <Card title=\"6\" description=\"Posts in review this week\" />\n    </div>\n  )\n}\n",
+      "requires": [],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/ui/Card.tsx",
+          "content": "import type { HTMLAttributes, ReactNode } from 'react'\nimport { cn } from '@/react/lib/cn'\n\n// The site's card: a white fill on cream with drawn corners, a 2px ink outline and a hard ink shadow, 24px in. `title` is a Parkinsans\n// Display card title (24/28 at 400, as the site's resource cards), `description` a dim line of DM Sans under it, the children the body, and `actions` a row at the foot (a full\n// width button in the plan card).\nexport interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {\n  title?: ReactNode\n  description?: ReactNode\n  /** Buttons or links at the foot. */\n  actions?: ReactNode\n}\n\nexport function Card({ title, description, actions, className, children, ...rest }: CardProps) {\n  return (\n    <div data-ds=\"card\" {...rest} className={cn('flex flex-col gap-6 rounded-container border-2 border-edge-strong bg-surface-raised p-6 text-fg shadow-ds-card', className)}>\n      {(title || description) && (\n        <div className=\"flex flex-col gap-2\">\n          {title && <h3 className=\"type-heading-3\">{title}</h3>}\n          {description && <p className=\"type-body text-fg-soft\">{description}</p>}\n        </div>\n      )}\n      {children}\n      {actions && <div className=\"mt-2 flex flex-wrap gap-3\">{actions}</div>}\n    </div>\n  )\n}\n\nexport default Card\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "Card",
+            "file": "react/components/ui/Card.tsx",
+            "props": [
+              {
+                "name": "title",
+                "type": "ReactNode",
+                "required": false
+              },
+              {
+                "name": "description",
+                "type": "ReactNode",
+                "required": false
+              },
+              {
+                "name": "actions",
+                "type": "ReactNode",
+                "required": false,
+                "description": "Buttons or links at the foot."
+              }
+            ],
+            "extends": [
+              "Omit<HTMLAttributes<HTMLDivElement>, 'title'>"
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Partnership",
+          "label": "Plan",
+          "center": true,
+          "half": false,
+          "path": "react/examples/card/Partnership.tsx",
+          "content": "import { Button } from '@/react/components/ui/Button'\nimport { Card } from '@/react/components/ui/Card'\n// The plan card: what it is, what it includes and the one action.\n\nexport default function Plan() {\n  return (\n    <Card\n      className=\"w-150 max-w-full\"\n      title=\"Monthly plan\"\n      description=\"Ongoing, cancellable at any time\"\n      actions={<Button className=\"w-full\">Start growing today</Button>}\n    >\n      <ul className=\"flex flex-col gap-2 type-ui text-fg\">\n        <li>Tacos, branding and strategy</li>\n        <li>Full-stack development</li>\n        <li>A dashboard of every view, like and save</li>\n      </ul>\n    </Card>\n  )\n}\n",
+          "registryDependencies": [
+            "button"
+          ],
+          "dependencies": []
+        },
+        {
+          "name": "Stats",
+          "label": "Stats",
+          "center": false,
+          "half": false,
+          "path": "react/examples/card/Stats.tsx",
+          "content": "import { Card } from '@/react/components/ui/Card'\n// Cards for a dashboard: one number each, with what it counts under it.\n\nexport default function Stats() {\n  return (\n    <div className=\"grid gap-4 sm:grid-cols-3\">\n      <Card title=\"48\" description=\"Visits shipped for Acme this month\" />\n      <Card title=\"112\" description=\"Creator visits at Acme Tacos this year\" />\n      <Card title=\"6\" description=\"Posts in review this week\" />\n    </div>\n  )\n}\n",
+          "registryDependencies": [],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/ui/card.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\n// Card.tsx as <tn-card>: a white fill on cream with drawn corners, a 2px ink outline, no shadow, 24px in. `heading` is the\n// Parkinsans card title (React's `title`; `title` is HTML's tooltip), `description` a line under it, the default\n// slot the body and the `actions` slot a row at the foot.\n\n/**\n * @summary A card: the brand's white fill, a title, a line and actions.\n * @slot - The body.\n * @slot actions - Buttons or links at the foot.\n */\nexport class Card extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\t// Layout classes on the element (w-150, max-w-full) land on the card, as on the React root.\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"card\"]'))\n\tstatic properties = { heading: {}, description: {} }\n\t/** The card title (React's `title`). */\n\theading?: string\n\tdescription?: string\n\n\trender() {\n\t\tconst head = this.heading || this.description\n\t\treturn html`<div data-ds=\"card\" class=\"flex flex-col gap-6 rounded-container border-2 border-edge-strong bg-surface-raised p-6 text-fg shadow-ds-card\">${head ? html`<div class=\"flex flex-col gap-2\">${this.heading ? html`<h3 class=\"type-heading-3\">${this.heading}</h3>` : nothing}${this.description ? html`<p class=\"type-body text-fg-soft\">${this.description}</p>` : nothing}</div>` : nothing}<slot></slot>${this.hasSlot('actions') ? html`<div class=\"mt-2 flex flex-wrap gap-3\"><slot name=\"actions\"></slot></div>` : nothing}</div>`\n\t}\n}\n\ndefine('card', Card)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/card.js",
+        "elements/button.js"
+      ],
+      "tag": "tn-card",
+      "tags": [
+        "tn-card"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "tn-card",
+            "name": "Card",
+            "module": "elements/card.js",
+            "description": "A card: the brand's white fill, a title, a line and actions.",
+            "attributes": [
+              {
+                "name": "heading",
+                "field": "heading",
+                "type": "string | undefined",
+                "description": "The card title (React's `title`)."
+              },
+              {
+                "name": "description",
+                "field": "description",
+                "type": "string | undefined"
+              }
+            ],
+            "properties": [
+              {
+                "name": "heading",
+                "type": "string | undefined",
+                "description": "The card title (React's `title`).",
+                "attribute": "heading"
+              },
+              {
+                "name": "description",
+                "type": "string | undefined",
+                "attribute": "description"
+              }
+            ],
+            "events": [],
+            "slots": [
+              {
+                "name": "",
+                "description": "The body."
+              },
+              {
+                "name": "actions",
+                "description": "Buttons or links at the foot."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Partnership",
+          "label": "Plan",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/card/Partnership.html",
+          "content": "<!-- The plan card: what it is, what it includes and the one action. -->\n<tn-card class=\"w-150 max-w-full\" heading=\"Monthly plan\" description=\"Ongoing, cancellable at any time\">\n  <ul class=\"flex flex-col gap-2 type-ui text-fg\">\n    <li>Tacos, branding and strategy</li>\n    <li>Full-stack development</li>\n    <li>A dashboard of every view, like and save</li>\n  </ul>\n  <tn-button slot=\"actions\" class=\"w-full\">Start growing today</tn-button>\n</tn-card>\n"
+        },
+        {
+          "name": "Stats",
+          "label": "Stats",
+          "center": false,
+          "half": false,
+          "path": "elements/examples/card/Stats.html",
+          "content": "<!-- Cards for a dashboard: one number each, with what it counts under it. -->\n<div class=\"grid gap-4 sm:grid-cols-3\">\n  <tn-card heading=\"48\" description=\"Visits shipped for Acme this month\"></tn-card>\n  <tn-card heading=\"112\" description=\"Creator visits at Acme Tacos this year\"></tn-card>\n  <tn-card heading=\"6\" description=\"Posts in review this week\"></tn-card>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

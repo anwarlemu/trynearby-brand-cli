@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "Badge",
+  "description": "A short label as the site's pills: Parkinsans in a 2px ink outline with round ends and a small ink shadow, in peach, lavender, white or a red wash; a solid ink pill for a saving. A dot in an ink ring can lead it, orange when live.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/Badge.tsx",
+      "type": "registry:ui",
+      "content": "import type { HTMLAttributes } from 'react'\nimport { cn } from '@/lib/cn'\n\n// shadcn's badge as the site's pills (\"Live in Southern California\", the footer's \"Get $500\", the plan's \"Save 17%\"):\n// a short Parkinsans label in a 2px ink outline with round ends and a 2px ink shadow. default is peach, secondary\n// lavender, outline white, destructive a peach wash with the word in deep red; ink is the small solid pill with no\n// outline (the plan's saving). `dot` leads it with a small dot in an ink ring: orange (on, live) or white (off).\nexport type BadgeVariant = 'default' | 'secondary' | 'outline' | 'destructive' | 'ink'\nexport type BadgeDot = 'on' | 'off'\n\nconst VARIANTS: Record<BadgeVariant, string> = {\n\tdefault: 'border-edge-strong bg-surface-peach text-fg shadow-ds-tile',\n\tsecondary: 'border-edge-strong bg-surface-lavender text-fg shadow-ds-tile',\n\toutline: 'border-edge-strong bg-surface-raised text-fg shadow-ds-tile',\n\tdestructive: 'border-edge-strong bg-surface-danger text-fg-danger shadow-ds-tile',\n\tink: 'border-transparent bg-surface-inverse text-fg-inverse',\n}\nconst DOTS: Record<BadgeDot, string> = {\n\ton: 'bg-surface-accent ring-[1.5px] ring-(--ds-color-ink)',\n\toff: 'bg-surface-raised ring-[1.5px] ring-(--ds-color-ink)',\n}\n\nexport interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {\n  /** default (peach), secondary (lavender), outline (white), destructive or ink. */\n  variant?: BadgeVariant\n  /** A small dot before the word: on (orange) or off (white). */\n  dot?: BadgeDot\n}\n\nexport function Badge({ variant = 'default', dot, className, children, ...rest }: BadgeProps) {\n  return (\n    <span data-ds=\"badge\" className={cn('inline-flex h-7 shrink-0 items-center gap-2 rounded-full border-2 px-3 type-label whitespace-nowrap', VARIANTS[variant] ?? VARIANTS.default, className)} {...rest}>\n      {dot && <span className={cn('size-2.5 shrink-0 rounded-full', DOTS[dot])} aria-hidden=\"true\" />}\n      {children}\n    </span>\n  )\n}\n\nexport default Badge\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

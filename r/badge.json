@@ -1,0 +1,169 @@
+{
+  "name": "badge",
+  "title": "Badge",
+  "type": "registry:ui",
+  "group": "ui",
+  "description": "A short label as the site's pills: Parkinsans in a 2px ink outline with round ends and a small ink shadow, in peach, lavender, white or a red wash; a solid ink pill for a saving. A dot in an ink ring can lead it, orange when live.",
+  "use_for": "A filter's chosen option, a role's department, a state beside a title.",
+  "never": [
+    "A fill outside the palette: peach, lavender, white, the red wash or ink",
+    "Color alone for the meaning: the word says it",
+    "Sentences in a badge"
+  ],
+  "source": "shadcn's badge, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+  "body": "",
+  "requires": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/ui/Badge.tsx",
+      "content": "import type { HTMLAttributes } from 'react'\nimport { cn } from '@/react/lib/cn'\n\n// shadcn's badge as the site's pills (\"Live in Southern California\", the footer's \"Get $500\", the plan's \"Save 17%\"):\n// a short Parkinsans label in a 2px ink outline with round ends and a 2px ink shadow. default is peach, secondary\n// lavender, outline white, destructive a peach wash with the word in deep red; ink is the small solid pill with no\n// outline (the plan's saving). `dot` leads it with a small dot in an ink ring: orange (on, live) or white (off).\nexport type BadgeVariant = 'default' | 'secondary' | 'outline' | 'destructive' | 'ink'\nexport type BadgeDot = 'on' | 'off'\n\nconst VARIANTS: Record<BadgeVariant, string> = {\n\tdefault: 'border-edge-strong bg-surface-peach text-fg shadow-ds-tile',\n\tsecondary: 'border-edge-strong bg-surface-lavender text-fg shadow-ds-tile',\n\toutline: 'border-edge-strong bg-surface-raised text-fg shadow-ds-tile',\n\tdestructive: 'border-edge-strong bg-surface-danger text-fg-danger shadow-ds-tile',\n\tink: 'border-transparent bg-surface-inverse text-fg-inverse',\n}\nconst DOTS: Record<BadgeDot, string> = {\n\ton: 'bg-surface-accent ring-[1.5px] ring-(--ds-color-ink)',\n\toff: 'bg-surface-raised ring-[1.5px] ring-(--ds-color-ink)',\n}\n\nexport interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {\n  /** default (peach), secondary (lavender), outline (white), destructive or ink. */\n  variant?: BadgeVariant\n  /** A small dot before the word: on (orange) or off (white). */\n  dot?: BadgeDot\n}\n\nexport function Badge({ variant = 'default', dot, className, children, ...rest }: BadgeProps) {\n  return (\n    <span data-ds=\"badge\" className={cn('inline-flex h-7 shrink-0 items-center gap-2 rounded-full border-2 px-3 type-label whitespace-nowrap', VARIANTS[variant] ?? VARIANTS.default, className)} {...rest}>\n      {dot && <span className={cn('size-2.5 shrink-0 rounded-full', DOTS[dot])} aria-hidden=\"true\" />}\n      {children}\n    </span>\n  )\n}\n\nexport default Badge\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Variants",
+      "label": "Variants and dots",
+      "center": true,
+      "half": false,
+      "path": "react/examples/badge/Variants.tsx",
+      "content": "import { Badge } from '@/react/components/ui/Badge'\n// The four variants, and the dots a state takes.\n\nexport default function Variants() {\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <div className=\"flex flex-wrap items-center justify-center gap-2\">\n        <Badge>All</Badge>\n        <Badge variant=\"secondary\">Design</Badge>\n        <Badge variant=\"outline\">Engineering</Badge>\n        <Badge variant=\"destructive\">Closed</Badge>\n      </div>\n      <div className=\"flex flex-wrap items-center justify-center gap-2\">\n        <Badge variant=\"outline\" dot=\"on\">Live</Badge>\n        <Badge variant=\"outline\" dot=\"off\">Draft</Badge>\n      </div>\n    </div>\n  )\n}\n",
+      "requires": [],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/ui/Badge.tsx",
+          "content": "import type { HTMLAttributes } from 'react'\nimport { cn } from '@/react/lib/cn'\n\n// shadcn's badge as the site's pills (\"Live in Southern California\", the footer's \"Get $500\", the plan's \"Save 17%\"):\n// a short Parkinsans label in a 2px ink outline with round ends and a 2px ink shadow. default is peach, secondary\n// lavender, outline white, destructive a peach wash with the word in deep red; ink is the small solid pill with no\n// outline (the plan's saving). `dot` leads it with a small dot in an ink ring: orange (on, live) or white (off).\nexport type BadgeVariant = 'default' | 'secondary' | 'outline' | 'destructive' | 'ink'\nexport type BadgeDot = 'on' | 'off'\n\nconst VARIANTS: Record<BadgeVariant, string> = {\n\tdefault: 'border-edge-strong bg-surface-peach text-fg shadow-ds-tile',\n\tsecondary: 'border-edge-strong bg-surface-lavender text-fg shadow-ds-tile',\n\toutline: 'border-edge-strong bg-surface-raised text-fg shadow-ds-tile',\n\tdestructive: 'border-edge-strong bg-surface-danger text-fg-danger shadow-ds-tile',\n\tink: 'border-transparent bg-surface-inverse text-fg-inverse',\n}\nconst DOTS: Record<BadgeDot, string> = {\n\ton: 'bg-surface-accent ring-[1.5px] ring-(--ds-color-ink)',\n\toff: 'bg-surface-raised ring-[1.5px] ring-(--ds-color-ink)',\n}\n\nexport interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {\n  /** default (peach), secondary (lavender), outline (white), destructive or ink. */\n  variant?: BadgeVariant\n  /** A small dot before the word: on (orange) or off (white). */\n  dot?: BadgeDot\n}\n\nexport function Badge({ variant = 'default', dot, className, children, ...rest }: BadgeProps) {\n  return (\n    <span data-ds=\"badge\" className={cn('inline-flex h-7 shrink-0 items-center gap-2 rounded-full border-2 px-3 type-label whitespace-nowrap', VARIANTS[variant] ?? VARIANTS.default, className)} {...rest}>\n      {dot && <span className={cn('size-2.5 shrink-0 rounded-full', DOTS[dot])} aria-hidden=\"true\" />}\n      {children}\n    </span>\n  )\n}\n\nexport default Badge\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "Badge",
+            "file": "react/components/ui/Badge.tsx",
+            "props": [
+              {
+                "name": "variant",
+                "type": "BadgeVariant",
+                "required": false,
+                "default": "'default'",
+                "description": "default (peach), secondary (lavender), outline (white), destructive or ink."
+              },
+              {
+                "name": "dot",
+                "type": "BadgeDot",
+                "required": false,
+                "description": "A small dot before the word: on (orange) or off (white)."
+              }
+            ],
+            "extends": [
+              "HTMLAttributes<HTMLSpanElement>"
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Variants",
+          "label": "Variants and dots",
+          "center": true,
+          "half": false,
+          "path": "react/examples/badge/Variants.tsx",
+          "content": "import { Badge } from '@/react/components/ui/Badge'\n// The four variants, and the dots a state takes.\n\nexport default function Variants() {\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <div className=\"flex flex-wrap items-center justify-center gap-2\">\n        <Badge>All</Badge>\n        <Badge variant=\"secondary\">Design</Badge>\n        <Badge variant=\"outline\">Engineering</Badge>\n        <Badge variant=\"destructive\">Closed</Badge>\n      </div>\n      <div className=\"flex flex-wrap items-center justify-center gap-2\">\n        <Badge variant=\"outline\" dot=\"on\">Live</Badge>\n        <Badge variant=\"outline\" dot=\"off\">Draft</Badge>\n      </div>\n    </div>\n  )\n}\n",
+          "registryDependencies": [],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/ui/badge.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\n// Badge.tsx as <tn-badge>: a short label in 12px capitals, square. default is the quiet fill with a white label,\n// secondary the plate, outline an ink line with a dim label, destructive a red wash. `dot` leads it with a small round\n// dot, white (on) or mid (off).\nexport type BadgeVariant = 'default' | 'secondary' | 'outline' | 'destructive' | 'ink'\nexport type BadgeDot = 'on' | 'off'\nconst VARIANTS: Record<BadgeVariant, string> = {\n\tdefault: 'border-edge-strong bg-surface-peach text-fg shadow-ds-tile',\n\tsecondary: 'border-edge-strong bg-surface-lavender text-fg shadow-ds-tile',\n\toutline: 'border-edge-strong bg-surface-raised text-fg shadow-ds-tile',\n\tdestructive: 'border-edge-strong bg-surface-danger text-fg-danger shadow-ds-tile',\n\tink: 'border-transparent bg-surface-inverse text-fg-inverse',\n}\nconst DOTS: Record<BadgeDot, string> = {\n\ton: 'bg-surface-accent ring-[1.5px] ring-(--ds-color-ink)',\n\toff: 'bg-surface-raised ring-[1.5px] ring-(--ds-color-ink)',\n}\n\n/**\n * @summary A short label for a state or a kind, in capitals.\n * @slot - The word.\n */\nexport class Badge extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tstatic properties = { variant: { reflect: true }, dot: {} }\n\n\t/** default (peach), secondary (lavender), outline (white), destructive or ink. */\n\tvariant: BadgeVariant = 'default'\n\t/** A small dot before the word: on (orange) or off (white). */\n\tdot?: BadgeDot\n\n\trender() {\n\t\tconst dot = this.dot && DOTS[this.dot]\n\t\treturn html`<span data-ds=\"badge\" class=${['inline-flex h-7 shrink-0 items-center gap-2 rounded-full border-2 px-3 type-label whitespace-nowrap', VARIANTS[this.variant] ?? VARIANTS.default].join(' ')}>${dot ? html`<span class=${['size-2.5 shrink-0 rounded-full', dot].join(' ')} aria-hidden=\"true\"></span>` : nothing}<slot></slot></span>`\n\t}\n}\n\ndefine('badge', Badge)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/badge.js"
+      ],
+      "tag": "tn-badge",
+      "tags": [
+        "tn-badge"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "tn-badge",
+            "name": "Badge",
+            "module": "elements/badge.js",
+            "description": "A short label for a state or a kind, in capitals.",
+            "attributes": [
+              {
+                "name": "variant",
+                "field": "variant",
+                "type": "BadgeVariant",
+                "default": "'default'",
+                "description": "default (peach), secondary (lavender), outline (white), destructive or ink."
+              },
+              {
+                "name": "dot",
+                "field": "dot",
+                "type": "BadgeDot | undefined",
+                "description": "A small dot before the word: on (orange) or off (white)."
+              }
+            ],
+            "properties": [
+              {
+                "name": "variant",
+                "type": "BadgeVariant",
+                "default": "'default'",
+                "description": "default (peach), secondary (lavender), outline (white), destructive or ink.",
+                "attribute": "variant"
+              },
+              {
+                "name": "dot",
+                "type": "BadgeDot | undefined",
+                "description": "A small dot before the word: on (orange) or off (white).",
+                "attribute": "dot"
+              }
+            ],
+            "events": [],
+            "slots": [
+              {
+                "name": "",
+                "description": "The word."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Variants",
+          "label": "Variants and dots",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/badge/Variants.html",
+          "content": "<!-- The four variants, and the dots a state takes. -->\n<div class=\"flex flex-col items-center gap-4\">\n  <div class=\"flex flex-wrap items-center justify-center gap-2\">\n    <tn-badge>All</tn-badge>\n    <tn-badge variant=\"secondary\">Design</tn-badge>\n    <tn-badge variant=\"outline\">Engineering</tn-badge>\n    <tn-badge variant=\"destructive\">Closed</tn-badge>\n  </div>\n  <div class=\"flex flex-wrap items-center justify-center gap-2\">\n    <tn-badge variant=\"outline\" dot=\"on\">Live</tn-badge>\n    <tn-badge variant=\"outline\" dot=\"off\">Draft</tn-badge>\n  </div>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

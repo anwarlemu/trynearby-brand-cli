@@ -1,0 +1,177 @@
+{
+  "name": "neighborhood",
+  "title": "Neighborhood",
+  "type": "registry:ui",
+  "group": "visuals",
+  "description": "A row of drawn houses standing on one line whose windows light up one after another, as word gets around; with reduced motion every other house stays lit.",
+  "use_for": "A hero or a section about the neighbors who find a place; a loading or empty state that should feel warm.",
+  "never": [
+    "More than one on a page",
+    "Speeding it up: it is ambient, a light every 1.2s"
+  ],
+  "source": "components/Neighborhood.tsx and styles/home.css (.hood-lit: the lit twin of each house fades on from 5% to 32% of a 7.2s cycle, 1.2s apart; public/illustrations/lit).",
+  "body": "",
+  "requires": [
+    "illustration"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/visuals/Neighborhood.tsx",
+      "content": "import type { CSSProperties } from 'react'\nimport { artSrc } from '@/lib/art'\nimport { cn } from '@/react/lib/cn'\n\n// The site's neighborhood (components/Neighborhood.tsx): a row of drawn houses standing on one line, their windows\n// lighting up one house after another, as word gets around. Each house holds its lit twin over it; the lit one fades on\n// for about two seconds of a 7.2s cycle, 1.2s after the house before it. With reduced motion every other house stays lit.\nexport type NeighborhoodHouse = 'house-left' | 'houses' | 'house-tall' | 'house-right'\n\nexport interface NeighborhoodProps {\n  /** The houses, left to right. */\n  houses?: NeighborhoodHouse[]\n  /** Where the drawings are served. */\n  artBase?: string\n  className?: string\n}\n\nexport function Neighborhood({ houses = ['house-left', 'houses', 'house-tall', 'house-right'], artBase, className }: NeighborhoodProps) {\n  return (\n    <div data-ds=\"neighborhood\" aria-hidden=\"true\" className={cn('flex w-full items-end justify-center gap-4', className)}>\n      <style href=\"ds-neighborhood\" precedence=\"ds\">{css}</style>\n      {houses.map((h, i) => (\n        <div key={`${h}-${i}`} className=\"ds-home grid min-w-0 flex-[1_1_0]\" style={{ '--n': i } as CSSProperties}>\n          <img src={artSrc(h, artBase)} alt=\"\" className=\"col-start-1 row-start-1 block h-auto w-full\" />\n          <img src={artSrc(`${h}-lit`, artBase)} alt=\"\" className=\"ds-home-lit col-start-1 row-start-1 block h-auto w-full opacity-0\" />\n        </div>\n      ))}\n    </div>\n  )\n}\n\nexport default Neighborhood\n\nconst css = `\n@media (prefers-reduced-motion: no-preference) {\n  .ds-home-lit { animation: ds-home-lit 7.2s var(--ds-easing-out) infinite; animation-delay: calc(var(--n) * 1.2s); }\n}\n@media (prefers-reduced-motion: reduce) { .ds-home:nth-child(odd of .ds-home) .ds-home-lit { opacity: 1; } }\n@keyframes ds-home-lit { 0% { opacity: 0; } 5%, 32% { opacity: 1; } 46%, 100% { opacity: 0; } }\n`\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Street",
+      "label": "Street",
+      "center": true,
+      "half": false,
+      "path": "react/examples/neighborhood/Street.tsx",
+      "content": "import { Neighborhood } from '@/react/components/visuals/Neighborhood'\n// A street of houses: watch the windows light up one after another.\n\nexport default function Street() {\n  return <Neighborhood className=\"max-w-3xl\" />\n}\n",
+      "requires": [
+        "illustration"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/visuals/Neighborhood.tsx",
+          "content": "import type { CSSProperties } from 'react'\nimport { artSrc } from '@/lib/art'\nimport { cn } from '@/react/lib/cn'\n\n// The site's neighborhood (components/Neighborhood.tsx): a row of drawn houses standing on one line, their windows\n// lighting up one house after another, as word gets around. Each house holds its lit twin over it; the lit one fades on\n// for about two seconds of a 7.2s cycle, 1.2s after the house before it. With reduced motion every other house stays lit.\nexport type NeighborhoodHouse = 'house-left' | 'houses' | 'house-tall' | 'house-right'\n\nexport interface NeighborhoodProps {\n  /** The houses, left to right. */\n  houses?: NeighborhoodHouse[]\n  /** Where the drawings are served. */\n  artBase?: string\n  className?: string\n}\n\nexport function Neighborhood({ houses = ['house-left', 'houses', 'house-tall', 'house-right'], artBase, className }: NeighborhoodProps) {\n  return (\n    <div data-ds=\"neighborhood\" aria-hidden=\"true\" className={cn('flex w-full items-end justify-center gap-4', className)}>\n      <style href=\"ds-neighborhood\" precedence=\"ds\">{css}</style>\n      {houses.map((h, i) => (\n        <div key={`${h}-${i}`} className=\"ds-home grid min-w-0 flex-[1_1_0]\" style={{ '--n': i } as CSSProperties}>\n          <img src={artSrc(h, artBase)} alt=\"\" className=\"col-start-1 row-start-1 block h-auto w-full\" />\n          <img src={artSrc(`${h}-lit`, artBase)} alt=\"\" className=\"ds-home-lit col-start-1 row-start-1 block h-auto w-full opacity-0\" />\n        </div>\n      ))}\n    </div>\n  )\n}\n\nexport default Neighborhood\n\nconst css = `\n@media (prefers-reduced-motion: no-preference) {\n  .ds-home-lit { animation: ds-home-lit 7.2s var(--ds-easing-out) infinite; animation-delay: calc(var(--n) * 1.2s); }\n}\n@media (prefers-reduced-motion: reduce) { .ds-home:nth-child(odd of .ds-home) .ds-home-lit { opacity: 1; } }\n@keyframes ds-home-lit { 0% { opacity: 0; } 5%, 32% { opacity: 1; } 46%, 100% { opacity: 0; } }\n`\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "illustration"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "Neighborhood",
+            "file": "react/components/visuals/Neighborhood.tsx",
+            "props": [
+              {
+                "name": "houses",
+                "type": "NeighborhoodHouse[]",
+                "required": false,
+                "default": "['house-left', 'houses', 'house-tall', 'house-right']",
+                "description": "The houses, left to right."
+              },
+              {
+                "name": "artBase",
+                "type": "string",
+                "required": false,
+                "description": "Where the drawings are served."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Street",
+          "label": "Street",
+          "center": true,
+          "half": false,
+          "path": "react/examples/neighborhood/Street.tsx",
+          "content": "import { Neighborhood } from '@/react/components/visuals/Neighborhood'\n// A street of houses: watch the windows light up one after another.\n\nexport default function Street() {\n  return <Neighborhood className=\"max-w-3xl\" />\n}\n",
+          "registryDependencies": [
+            "illustration"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/visuals/neighborhood.ts",
+          "content": "import { html } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport { artSrc } from '@/lib/art'\nimport styles from 'virtual:tw'\n\n// Neighborhood.tsx as <tn-neighborhood>: drawn houses whose windows light up one after another.\nexport type NeighborhoodHouse = 'house-left' | 'houses' | 'house-tall' | 'house-right'\n\n/**\n * @summary A row of houses whose windows light up in turn.\n */\nexport class Neighborhood extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"neighborhood\"]'))\n\tstatic properties = { houses: { type: Array }, artBase: { attribute: 'art-base' } }\n\t/** The houses, left to right. */\n\thouses: NeighborhoodHouse[] = ['house-left', 'houses', 'house-tall', 'house-right']\n\t/** Where the drawings are served. */\n\tartBase?: string\n\n\trender() {\n\t\treturn html`<div data-ds=\"neighborhood\" aria-hidden=\"true\" class=\"flex w-full items-end justify-center gap-4\">${(this.houses ?? []).map((h, i) => html`<div class=\"ds-home grid min-w-0 flex-[1_1_0]\" style=\"--n: ${i}\"><img src=${artSrc(h, this.artBase)} alt=\"\" class=\"col-start-1 row-start-1 block h-auto w-full\"><img src=${artSrc(`${h}-lit`, this.artBase)} alt=\"\" class=\"ds-home-lit col-start-1 row-start-1 block h-auto w-full opacity-0\"></div>`)}</div>`\n\t}\n}\n\ndefine('neighborhood', Neighborhood)\n"
+        },
+        {
+          "path": "elements/components/visuals/neighborhood.css",
+          "content": "/* Neighborhood.tsx's windows, as they are. */\n@media (prefers-reduced-motion: no-preference) {\n  .ds-home-lit { animation: ds-home-lit 7.2s var(--ds-easing-out) infinite; animation-delay: calc(var(--n) * 1.2s); }\n}\n@media (prefers-reduced-motion: reduce) { .ds-home:nth-child(odd of .ds-home) .ds-home-lit { opacity: 1; } }\n@keyframes ds-home-lit { 0% { opacity: 0; } 5%, 32% { opacity: 1; } 46%, 100% { opacity: 0; } }\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/neighborhood.js"
+      ],
+      "tag": "tn-neighborhood",
+      "tags": [
+        "tn-neighborhood"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "tn-neighborhood",
+            "name": "Neighborhood",
+            "module": "elements/neighborhood.js",
+            "description": "A row of houses whose windows light up in turn.",
+            "attributes": [
+              {
+                "name": "houses",
+                "field": "houses",
+                "type": "NeighborhoodHouse[]",
+                "default": "['house-left', 'houses', 'house-tall', 'house-right']",
+                "description": "The houses, left to right."
+              },
+              {
+                "name": "art-base",
+                "field": "artBase",
+                "type": "string | undefined",
+                "description": "Where the drawings are served."
+              }
+            ],
+            "properties": [
+              {
+                "name": "houses",
+                "type": "NeighborhoodHouse[]",
+                "default": "['house-left', 'houses', 'house-tall', 'house-right']",
+                "description": "The houses, left to right.",
+                "attribute": "houses"
+              },
+              {
+                "name": "artBase",
+                "type": "string | undefined",
+                "description": "Where the drawings are served.",
+                "attribute": "art-base"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Street",
+          "label": "Street",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/neighborhood/Street.html",
+          "content": "<!-- A street of houses: watch the windows light up one after another. -->\n<tn-neighborhood class=\"max-w-3xl\"></tn-neighborhood>\n"
+        }
+      ]
+    }
+  }
+}

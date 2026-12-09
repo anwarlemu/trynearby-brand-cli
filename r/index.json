@@ -1,0 +1,2636 @@
+{
+  "name": "TryNearby",
+  "registryUrl": "https://trynearby-ds.agencidev.com",
+  "registryHost": "https://trynearby-ds.agencidev.com",
+  "elementPrefix": "tn",
+  "coverage": {
+    "total": 85,
+    "react": 85,
+    "elements": 85
+  },
+  "items": [
+    {
+      "name": "accordion",
+      "title": "Accordion",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A stack of disclosures: hairlines between the rows, a Parkinsans question, a soft answer that opens in place and a chevron that turns. One open at a time, or several.",
+      "use_for": "Questions on a contact or help page, filters a person opens one by one, settings that would crowd a view.",
+      "never": [
+        "Hiding the one thing a person came for: put it on the page",
+        "A card per row: rows are hairlines",
+        "A chevron that moves on hover"
+      ],
+      "source": "shadcn's accordion, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/ui/Accordion.tsx",
+        "react/components/ui/AccordionItem.tsx",
+        "react/hooks/useAccordion.ts",
+        "react/hooks/useControllable.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Faq",
+        "Multiple"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "title": "Alert dialog",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A question that needs an answer before anything else: a white panel in a 2px ink outline with the drawn corner and a 6px ink shadow over a dimmed page, a Parkinsans title, one line saying what happens, Cancel and the action (red for what removes something).",
+      "use_for": "Confirming what can't be undone: archiving a restaurant, removing a teammate, ending a plan. Say exactly what goes away.",
+      "never": [
+        "Confirming what can be undone: do it and offer undo",
+        "A scrim that closes it: only a choice does",
+        "A vague action label (\"OK\", \"Yes\"): name the action (\"Archive restaurant\")",
+        "A soft or blurred shadow: shadows are hard ink offsets"
+      ],
+      "source": "shadcn's alert dialog, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [
+        "button"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/AlertDialog.tsx",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Delete"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "alert",
+      "title": "Alert",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A note or a problem in a white box with a 2px ink outline, the drawn corner and a 4px ink shadow: a Lucide icon, the subject in Parkinsans, a soft line under it and the button that goes with it. Red words for what broke.",
+      "use_for": "A review reminder, a failed payment, a build that needs a change: one box per message, with the action that settles it.",
+      "never": [
+        "A soft or blurred shadow: shadows are hard ink offsets",
+        "A soft or blurred shadow: shadows are hard ink offsets",
+        "Red for anything that did not break",
+        "Several messages in one box"
+      ],
+      "source": "shadcn's alert, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Alert.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Variants"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "ask-card",
+      "title": "Ask card",
+      "type": "registry:ui",
+      "group": "site",
+      "description": "A contact card: lavender in a drawn ink outline and shadow, a title and a line of copy beside a short form (name and email side by side, a message, the orange submit across). Fields are white in an ink ring; focused, an orange slab drops under them.",
+      "use_for": "Still have a question? at the foot of a page; any short form that should feel friendly.",
+      "never": [
+        "More than four fields: a long form is a page (Form)",
+        "A dark submit here: the form's submit is orange"
+      ],
+      "source": "The home page's .ask (lavender, 2px ink, the wide drawn corner, a 6px shadow, 56px in) and styles/forms.css (inputs 48px, an inset 2px ink ring, an 8px corner, cream on hover, a 4px orange slab on focus, placeholders in ink-soft at 60%; the .btn-accent submit).",
+      "body": "",
+      "requires": [
+        "button",
+        "illustration"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/site/AskCard.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Ask"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "title": "Aspect ratio",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A box that keeps its shape as it grows: a 1:1 post, a 4:5 story, a 16:9 slide. It draws nothing itself; the drawn outline and a fill are classes on it.",
+      "use_for": "Work in a grid, previews of posts and stories, a video or a slide that must not reflow while it loads.",
+      "never": [
+        "Stretching or cropping a logo to fit the box",
+        "Grading or filtering the work inside: show it as posted"
+      ],
+      "source": "shadcn's aspect ratio, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/AspectRatio.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Formats"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "avatar",
+      "title": "Avatar",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "Who something belongs to, in a circle with a 2px ink ring: a picture cropped round, or the name's initial in Parkinsans on peach. Three sizes.",
+      "use_for": "A restaurant's team, the account in a header, who left a comment.",
+      "never": [
+        "A real person's photo or name in examples: use Acme",
+        "A color behind the initials",
+        "The logomark as an avatar for anything but the brand itself"
+      ],
+      "source": "shadcn's avatar, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Avatar.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Sizes"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "badge",
+      "title": "Badge",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A short label as the site's pills: Parkinsans in a 2px ink outline with round ends and a small ink shadow, in peach, lavender, white or a red wash; a solid ink pill for a saving. A dot in an ink ring can lead it, orange when live.",
+      "use_for": "A filter's chosen option, a role's department, a state beside a title.",
+      "never": [
+        "A fill outside the palette: peach, lavender, white, the red wash or ink",
+        "Color alone for the meaning: the word says it",
+        "Sentences in a badge"
+      ],
+      "source": "shadcn's badge, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Badge.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Variants"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "banner",
+      "title": "Banner",
+      "type": "registry:ui",
+      "group": "site",
+      "description": "A one-line ask in a peach or lavender card with a drawn ink outline and shadow: a drawing, a Parkinsans title over a soft line, and two small buttons (the dark one with an arrow, then a white one).",
+      "use_for": "Refer an owner, join as a creator: short asks at the foot of a page, one or two in a stack.",
+      "never": [
+        "More than two buttons",
+        "A paragraph of copy: one line"
+      ],
+      "source": "The home page's .share (peach or lavender, 2px ink, the wide drawn corner, a 4px shadow, 20px 28px in; h2.share-title Parkinsans 20; the small .btn-ink and .btn-ghost).",
+      "body": "",
+      "requires": [
+        "button",
+        "illustration"
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/site/Banner.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Asks"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "title": "Breadcrumb",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "Where you are: each step back a soft link that turns ink under the pointer, a small chevron between, the page itself in ink.",
+      "use_for": "A visit inside a restaurant, a setting inside a section: two or more levels deep.",
+      "never": [
+        "A breadcrumb on a page one level deep",
+        "Colors for the links",
+        "Icons that move on hover"
+      ],
+      "source": "shadcn's breadcrumb, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/ui/Breadcrumb.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Project"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "button-group",
+      "title": "Button group",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "Buttons that belong together, joined into one drawn block: the outline and shadow around the whole, the drawn corner on the outer corners only and the ink outline as the seam between them.",
+      "use_for": "Paging, a pair of views, share with its options, an email field with its Invite button.",
+      "never": [
+        "Unrelated actions in one group",
+        "Two primary buttons in one group",
+        "A border around the whole group"
+      ],
+      "source": "shadcn's button group, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/ButtonGroup.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Toolbar",
+        "Field"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "button",
+      "title": "Button",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "The site's button: Parkinsans in a 2.5px ink outline with the drawn corner and a hard ink shadow. Ink with cream type on an orange slab for the one main action, orange for a form's submit, lavender for the second audience, white for the rest, and a bare ghost for links in rows. It lifts a pixel under the pointer and drops when pressed.",
+      "use_for": "Any action: start growing, join free, refer a restaurant, send a message. One dark button per view or asset; the rest white, lavender or ghost. 48px tall, as the site sets it (40px in the bar).",
+      "never": [
+        "Two primary buttons in one view",
+        "A color as a button fill",
+        "An orange button for the main action: the main action is the dark one",
+        "A press that scales the button: the site's buttons hold still",
+        "An icon that moves on hover, or a size change on hover"
+      ],
+      "source": "shadcn's button, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Button.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Variants",
+        "Sizes",
+        "States"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "calendar",
+      "title": "Calendar",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A month to pick a day from: 40px day cells, the picked day in ink with a cream figure, today ringed in ink, the months either side faint. Arrows, Home, End and Page Up and Down move; Enter picks.",
+      "use_for": "Picking a kickoff, a launch day or a review on a page with room for the month. In a field, use the date picker.",
+      "never": [
+        "A color for the picked day or today",
+        "Animating the change of month: it is pressed many times in a row",
+        "A calendar where a typed date would do (a birthday)"
+      ],
+      "source": "shadcn's calendar, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [
+        "button"
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/ui/Calendar.tsx",
+        "react/lib/cn.ts",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Single",
+        "Window"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "card",
+      "title": "Card",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "The brand's card: white in a 2px ink outline with the wide drawn corner and a 4px ink shadow, a Parkinsans title, a soft line and the body, with actions at the foot.",
+      "use_for": "A plan, a stat or a group of settings set apart from the cream page.",
+      "never": [
+        "A soft or blurred shadow: shadows are hard ink offsets",
+        "A border instead of the fill",
+        "A card on a card"
+      ],
+      "source": "shadcn's card, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Card.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Partnership",
+        "Stats"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "carousel",
+      "title": "Carousel",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "Slides in a row 16px apart, one to three in view, with white drawn arrow buttons and the place in tabular figures. Native scroll snap: a swipe, a trackpad, the arrows and the arrow keys all move it. It never plays on its own. The track's edges fade while there are slides past them.",
+      "use_for": "A row of recent work or quotes that would crowd the page side by side. One slide in view on phones.",
+      "never": [
+        "Autoplay",
+        "Icons that move when the arrows are hovered",
+        "Dots in colors: the place reads in figures",
+        "Hiding the only copy of something important on a later slide"
+      ],
+      "source": "shadcn's carousel, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [
+        "button"
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/ui/Carousel.tsx"
+      ],
+      "examples": [
+        "Work",
+        "Quotes"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "chalk-rings",
+      "title": "Chalk rings",
+      "type": "registry:ui",
+      "group": "visuals",
+      "description": "The brand's signature: concentric rings in broken chalk dashes, each fainter than the last, in orange on cream or cream on a color, turning slowly around the blinking pin. With ripples on, a click on bare page sends two chalk rings out from the pointer.",
+      "use_for": "The hero, behind the pin; a colored block that needs a ground; posts, banners and the share image (the CLI draws the same rings).",
+      "never": [
+        "Solid or evenly dashed circles: the dashes are broken, the edge chalky",
+        "Rings in a color other than orange or cream",
+        "Fast turning, or turning with reduced motion",
+        "Ripples from a click on a link, button or field"
+      ],
+      "source": "components/Rings.tsx and lib/chalk.ts (the dash pattern, the strength per ring on cream and on color, the chalk filter: a 0.035 warp at 10 and a 0.85 grain mask), styles/hero.css .rings-layer (160s and 120s a turn, opposite ways), components/ClickRipples.tsx (two waves 320ms apart over 1700ms, out to 76px, a grain-textured 3px stroke) and the hero's pin (components/BlinkLogo.tsx).",
+      "body": "",
+      "requires": [
+        "logo"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/visuals/ChalkRings.tsx",
+        "lib/rings.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Pin",
+        "OnColor"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "chart",
+      "title": "Chart",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "How a number is drawn: orange bars per day under a total, and lines over time in the brand's series order (orange, deep lavender, ink, peach, lavender; every other one dashed). Five series at most. Axes from 0 on hairlines; pointing reads a value in a drawn tip.",
+      "use_for": "Views per day, visits booked per week, votes over a quarter. Every chart has a caption; every series is named in the legend.",
+      "never": [
+        "Series out of order, or colors outside the series",
+        "Color alone to tell series apart: every other series is dashed and every series is in the legend",
+        "An axis that starts above 0",
+        "Bars that regrow on every hover: they rise once"
+      ],
+      "source": "shadcn's chart, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "`lib/chart.ts` holds the series colors (`CHART_COLORS`, five in order) and the axis helpers both flavors use; draw your\nown charts with them so the order stays the brand's.",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/BarChart.tsx",
+        "react/components/ui/LineChart.tsx",
+        "lib/chart.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Visits",
+        "Categories"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A yes or no that is part of a form: a 20px box in a 2px ink outline with the small drawn corner that fills ink with a cream check, a bar for a group partly on, and a label beside it. Form-associated.",
+      "use_for": "Filters a person combines, consent in a form, picking rows. A setting that takes effect at once is a switch.",
+      "never": [
+        "A color for the checked box",
+        "A checkbox that acts at once without a form or an apply step",
+        "Faded labels for disabled: they go to the faint neutral"
+      ],
+      "source": "shadcn's checkbox, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Checkbox.tsx",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "States",
+        "Group"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "code-block",
+      "title": "Code block",
+      "type": "registry:ui",
+      "group": "site",
+      "description": "Tabs of code: a white panel in a drawn ink outline with a head of tabs (an orange line under the chosen one) and a copy button whose label turns to Copied, over code in white with its punctuation and comments muted, scrolling across. Code and the copy button also stand alone.",
+      "use_for": "Requests and setup steps on product, docs and resource pages (`tabs` of { id, label, code, language }); `Code` alone inside a response panel or a card; `CopyButton` beside a URL or a key.",
+      "never": [
+        "Colored syntax highlighting: only the muted gray and White",
+        "Code that wraps: it scrolls across and fades at its edges",
+        "A filled copy button: it is quiet"
+      ],
+      "source": "The site sets no code blocks of its own; drawn in the TryNearby tokens (the slat, square corners, the system mono) for docs and articles.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/site/CodeBlock.tsx",
+        "react/components/site/Code.tsx",
+        "react/components/site/CopyButton.tsx",
+        "lib/code.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Tabs",
+        "Single",
+        "Copy"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "collapsible",
+      "title": "Collapsible",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A part that opens in place and pushes what follows: a quiet trigger with a chevron that turns, and content that grows to its height and settles in.",
+      "use_for": "More filters under a search, the rest of a list, details a person asks for. Several questions in a stack are an accordion.",
+      "never": [
+        "Hiding what most people need",
+        "A chevron that moves on hover",
+        "Animating it when it is toggled from the keyboard"
+      ],
+      "source": "shadcn's collapsible, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/ui/Collapsible.tsx",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Filters",
+        "Projects"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "combobox",
+      "title": "Combobox",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A trigger drawn as the field that opens a list to pick one option from, with a filter over it, in a white panel with the ink outline and shadow: the menus' rows, the skeleton fill on the row the arrows or the pointer are on, the pick checked at the end. The list scrolls with fading edges.",
+      "use_for": "One choice from a list long enough to filter: a cuisine, a creator, a restaurant. With the filter off it is a plain listbox for a handful of options.",
+      "never": [
+        "Many picks at once: it holds one value",
+        "Writing your own arrow, Escape or outside-press handling",
+        "A soft or blurred shadow: shadows are hard ink offsets"
+      ],
+      "source": "shadcn's combobox, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "The value is `value` with `onValueChange` (React) or the `value` property with `change` (web component). `pinned`\noptions stay above a hairline and are never filtered (\"All formats\").",
+      "requires": [
+        "popover"
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/ui/Combobox.tsx",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Category",
+        "Format"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "command",
+      "title": "Command",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A box to type in over a list of actions and places, in a white panel with the ink outline and shadow: the field on top over a hairline, groups under a small Parkinsans label, rows with an icon and a shortcut. On the page, or in a window opened with Cmd+K. The list scrolls with fading edges, so no row is cut off.",
+      "use_for": "Jumping anywhere and running anything from the keyboard: restaurants, creators, settings. CommandDialog for the app-wide Cmd+K menu.",
+      "never": [
+        "Motion on opening or closing: it opens many times a day",
+        "Tab between rows: the field keeps focus and the arrows move",
+        "A color on the highlighted row",
+        "The only way to an action: keep it in the interface too"
+      ],
+      "source": "shadcn's command, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "Rows are data: `groups` of `{ heading, items: [{ id, label, keywords, shortcut, icon, disabled }] }`. In the web\ncomponent, a row's icon is page content with `slot=\"icon-<id>\"`.",
+      "requires": [],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/ui/Command.tsx",
+        "react/components/ui/CommandDialog.tsx",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Menu",
+        "Palette"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "comment-bubble",
+      "title": "Comment bubble",
+      "type": "registry:ui",
+      "group": "site",
+      "description": "A neighbor's comment in a peach speech bubble with a drawn ink outline: the words, the handle and where it was said, and the likes; bubbles float over a drawn scene.",
+      "use_for": "Then the neighborhood talks: showing what locals say under the videos, over a street of drawings.",
+      "never": [
+        "A real person's handle or words without their consent: examples use Acme",
+        "More than three bubbles over one scene"
+      ],
+      "source": "The home page's .wom-say (figure: peach, 2px ink, the bubble corner 20/24/20/16, 12px 16px in; cite 12px 600; the likes counter).",
+      "body": "",
+      "requires": [],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/site/CommentBubble.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Talk"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "context-menu",
+      "title": "Context menu",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "The dropdown menu's rows in a white panel with the ink outline and shadow, opened where the pointer right-clicks, or under the focused row with Shift+F10 or the menu key. Arrows, Home, End and Escape are handled; focus returns to what was clicked.",
+      "use_for": "Shortcuts for a row in a dense list (open, copy a link, move, remove), alongside a visible way to do the same.",
+      "never": [
+        "The only way to an action: right-clicks are hidden; keep a dropdown menu or a button in the row",
+        "Destructive actions that don't confirm: confirm with an alert dialog",
+        "A soft or blurred shadow: shadows are hard ink offsets"
+      ],
+      "source": "shadcn's context menu, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "Put `data-context=\"<id>\"` on each row; `onOpen` (React) or the `open` event (web component) gets the id of the row\nthat was clicked, so one menu serves the list. `PopoverPanel` is the floating panel every overlay here draws (the\ncontext menu, the combobox, the date picker): portalled, placed beside its anchor or the pointer, flipped to the side\nwith room.",
+      "requires": [
+        "dropdown-menu",
+        "popover"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/ContextMenu.tsx"
+      ],
+      "examples": [
+        "Project"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "creators-page",
+      "title": "Creators page",
+      "type": "registry:ui",
+      "group": "pages",
+      "description": "The page for creators: a lead beside a creator at a table with a lavender call, how it works in four drawings, the join form, what you get beside the food truck, questions as hanging signs, and a lavender closing card with the open sign.",
+      "use_for": "A page for a second audience (creators, partners): change lib/pages/creators.ts and wire onJoin.",
+      "never": [
+        "The dark button as the main call: this audience's call is lavender",
+        "Promises of pay or follower growth the program does not make"
+      ],
+      "source": "The site's /creators: the lead (the title at the hero size, 20px copy, the creator-table drawing), How it works (tripod, phone, taco stand, burger), Join as a creator, What you get (the food truck and four lines after orange dashes), Questions and answers, and the closing lavender card.",
+      "body": "",
+      "requires": [
+        "button",
+        "illustration",
+        "qa-signs",
+        "section-head",
+        "site-footer",
+        "site-header",
+        "steps"
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/pages/CreatorsPage.tsx",
+        "lib/pages/creators.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Creators"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "data-table",
+      "title": "Data table",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A table people filter, sort and page through: a dropdown per filter, heads that sort, 40px rows on hairlines that take the skeleton fill under the pointer, numbers in tabular figures, Previous and Next under it. It scrolls sideways with fading edges inside its drawn frame.",
+      "use_for": "A city's restaurants, a creator's visits, a month's posts: rows of one kind of thing that people narrow and order.",
+      "never": [
+        "A soft or blurred shadow: shadows are hard ink offsets",
+        "Heads in capitals",
+        "A color for a sorted column or a picked filter",
+        "A table wider than the page without its own scroll"
+      ],
+      "source": "shadcn's data table, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [
+        "button",
+        "dropdown-menu"
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/ui/DataTable.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Projects"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "date-picker",
+      "title": "Date picker",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A date in a field: a button drawn as the text field that opens the calendar in a white panel with the ink outline and shadow. Opening puts focus on the picked day, picking closes it and returns focus, Escape closes it unchanged.",
+      "use_for": "A single date in a form: when a restaurant starts, when a review is due. The field reads the day in words.",
+      "never": [
+        "A soft or blurred shadow: shadows are hard ink offsets",
+        "Typing a date into the button: it is picked from the calendar",
+        "A red edge for anything but an error"
+      ],
+      "source": "shadcn's date picker, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "The web component is form-associated: give it a `name` and the form sends the day as an ISO date (2026-11-03).",
+      "requires": [
+        "calendar",
+        "popover"
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/ui/DatePicker.tsx",
+        "react/lib/cn.ts",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Field",
+        "Picked"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "dialog",
+      "title": "Dialog",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A modal window: a white panel in a 2px ink outline with the wide drawn corner and a 6px ink shadow over a dimmed page, a Parkinsans title, a line under it, a close button, a short form, and buttons at the foot.",
+      "use_for": "A short task that needs the whole attention for a moment: naming a new restaurant, a plan, a setting with a few fields. Escape, the close button and the scrim close it.",
+      "never": [
+        "A long flow or a whole page in a window",
+        "Two primary buttons in the foot",
+        "A soft or blurred shadow: shadows are hard ink offsets",
+        "Opening one with the page"
+      ],
+      "source": "shadcn's dialog, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [
+        "button"
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/ui/Dialog.tsx",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "NewProject",
+        "Partnership"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "direction",
+      "title": "Direction",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "Sets the reading direction for what is inside it, so logical spacing and the components follow right-to-left text. Code stays left to right.",
+      "use_for": "An interface in Arabic or Hebrew, or one block of right-to-left text inside a left-to-right page.",
+      "never": [
+        "Mirroring the logo",
+        "Flipping code, IDs or numbers"
+      ],
+      "source": "shadcn's direction, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Direction.tsx",
+        "react/hooks/useDirection.ts"
+      ],
+      "examples": [
+        "Rtl"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "drawer",
+      "title": "Drawer",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A panel that slides in from an edge over a dimmed page: white, its inner edge in a 2px ink line, from the bottom with the drawn corner on its top edge and a grab handle, or from the left or right at full height. The body's edges fade while there is more to scroll.",
+      "use_for": "A choice or a short list on a phone (a cuisine, a sort, the pages), where a dropdown would be cramped. The scrim, Escape and the close button close it.",
+      "never": [
+        "A long form: use a page",
+        "A soft or blurred shadow: shadows are hard ink offsets",
+        "Corners on the edge it slides from"
+      ],
+      "source": "shadcn's drawer, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [
+        "button",
+        "popover"
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/ui/Drawer.tsx",
+        "react/hooks/useControllable.ts",
+        "react/hooks/useSheet.ts"
+      ],
+      "examples": [
+        "Format",
+        "Navigation"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "title": "Dropdown menu",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A button that opens a short list of actions or choices: a white panel in a 2px ink outline with the drawn corner and an ink shadow, rows with an 8px corner that take the skeleton fill under the pointer. Arrows, Home, End, Escape and Tab are handled.",
+      "use_for": "A restaurant's actions, a sort order, account actions: a handful of choices that don't need to stay on visit. Radio rows for one choice from a few.",
+      "never": [
+        "Writing your own outside-click or arrow handling",
+        "A soft or blurred shadow: shadows are hard ink offsets",
+        "A color for a row or its marker",
+        "Two or three views of one thing (use tabs)"
+      ],
+      "source": "shadcn's dropdown menu, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "`MenuItem`, `MenuLabel` and `MenuSeparator` are the rows of every menu here (the context menu uses them too); they are\nalso exported under shadcn's names (`DropdownMenuItem`, `DropdownMenuLabel`, `DropdownMenuSeparator`).",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/DropdownMenu.tsx",
+        "react/components/ui/MenuItem.tsx",
+        "react/components/ui/MenuLabel.tsx",
+        "react/components/ui/MenuSeparator.tsx",
+        "react/hooks/useMenu.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Actions",
+        "Sort"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "empty",
+      "title": "Empty",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "What shows where a list has nothing in it yet: a dashed outline with the drawn corner, a Lucide icon on a peach tile, a Parkinsans title, one soft line and the actions that fill it.",
+      "use_for": "A new restaurant, a search with no results, a list before the first item.",
+      "never": [
+        "Big drawings inside it: a small one in the panel's art space at most",
+        "An empty state with no way forward",
+        "A color for the icon"
+      ],
+      "source": "shadcn's empty, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Empty.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Project",
+        "Search"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "feature-split",
+      "title": "Feature split",
+      "type": "registry:ui",
+      "group": "site",
+      "description": "A head beside a picture: the title at the section size, a soft line, a list after short orange dashes and the dark button on one side; a phone or a drawing on the other.",
+      "use_for": "What you get every month; any section that explains one thing with a picture.",
+      "never": [
+        "A photo in the media slot without the phone frame around it",
+        "More than five points"
+      ],
+      "source": "The home page's .vids section (header.vids-head: the title, 20/32 ink-soft copy, ul.ticks, the .btn-ink; the phone feed beside it).",
+      "body": "",
+      "requires": [
+        "button"
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/site/FeatureSplit.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Monthly"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "field",
+      "title": "Field",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A label over one control, with a description or an error under it. The label is DM Sans 600; the help is soft; an error takes the help's place in red.",
+      "use_for": "Every labeled control in a form: an email, a restaurant name, a note, a pick from a list. One Field per control.",
+      "never": [
+        "A placeholder in place of the label",
+        "A red field before anything is wrong: errors show once a field is left or the form is sent",
+        "Fields under 16px on phones (the input switches to 16px there)"
+      ],
+      "source": "shadcn's field, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Field.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Fields"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "flip-counter",
+      "title": "Flip counter",
+      "type": "registry:ui",
+      "group": "visuals",
+      "description": "A number on split-flap tiles: each digit on a peach tile in a drawn ink outline with a hairline across its middle. When the number changes, the digits that changed flip over; a suffix follows in orange.",
+      "use_for": "A live count that grows (creator visits, votes so far), once per page, beside its label.",
+      "never": [
+        "Every stat on tiles: the others are plain figures",
+        "Flipping without a change, or on a loop",
+        "Decimals or currency on the tiles"
+      ],
+      "source": "The hero's live counter (components/Counter.tsx; styles: .tile 36 by 48, peach, 2px ink, the small drawn corner, a 2px shadow, a line-strong hairline at the middle; .flap-fall 220ms and .flap-land 380ms with an overshoot to -8deg).",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/visuals/FlipCounter.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Live"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "form",
+      "title": "Form",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "Fields stacked 24px apart, a failure from the server in a peach-washed box with the words in red, and the actions at the end, the main one last. Errors wait until a field is left or the form is sent.",
+      "use_for": "Any form with more than one field: a message, inviting a teammate, account settings. useForm holds the values, the rules and the send.",
+      "never": [
+        "Errors while the first value is still being typed",
+        "The browser's own error bubbles",
+        "A red outline at rest",
+        "Two dark buttons: one, the rest white or ghost"
+      ],
+      "source": "shadcn's form, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Form.tsx",
+        "react/hooks/useForm.ts"
+      ],
+      "examples": [
+        "Enquiry"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "hero",
+      "title": "Hero",
+      "type": "registry:ui",
+      "group": "site",
+      "description": "The home page's lead: a small line, the headline in Parkinsans 800 with its second line in orange, a soft lead line, the dark button beside a lavender one, and the blinking pin standing on chalk rings flattened into the ground; the figures go under it.",
+      "use_for": "The top of the home page and of a landing page with one audience.",
+      "never": [
+        "A photo behind the headline",
+        "More than two buttons, or two dark ones",
+        "An orange first line: the accent is the second line"
+      ],
+      "source": "components/sections/Hero.tsx and styles/hero.css .lead (h1.lead-title: Parkinsans 800 72/76, 32/36 on phones, -0.03em; .lead-sub 20/32 ink-soft, max 600; .lead-cta gap 16; the pin scene: the blinking pin over ground ripples).",
+      "body": "",
+      "requires": [
+        "button",
+        "chalk-rings",
+        "logo"
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/site/Hero.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Lead"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "home-page",
+      "title": "Home page",
+      "type": "registry:ui",
+      "group": "pages",
+      "description": "The home page as the site lays it out: the bar; the lead with the blinking pin on its rings and the figures; an owner's word; how it works; what you get every month beside a phone; the offer to owners; owners' results; the plan; questions and answers; the contact card; two asks; the footer with its street.",
+      "use_for": "A complete home page to start from: replace lib/pages/home.ts with your words and figures, keep the order.",
+      "never": [
+        "Figures, quotes or results the business cannot stand behind",
+        "Sections in another order without a reason: the page argues owner first, then proof, then price"
+      ],
+      "source": "The site's home page (app/page.tsx and components/sections): every section as it is set at 1440 and 390, the real names and media replaced with Acme.",
+      "body": "",
+      "requires": [
+        "ask-card",
+        "banner",
+        "feature-split",
+        "hero",
+        "offer",
+        "phone-frame",
+        "plan-card",
+        "qa-signs",
+        "quote",
+        "section-head",
+        "site-footer",
+        "site-header",
+        "stats",
+        "steps",
+        "story-cards"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/pages/HomePage.tsx",
+        "lib/pages/home.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Home"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "hover-card",
+      "title": "Hover Card",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "More about a link while the pointer rests on it: a white card with the ink outline, the drawn corner and an ink shadow. The pointer can cross into it; on touch the link just works.",
+      "use_for": "A preview of a creator, a person or a restaurant named in text, with a few numbers. The link must lead to the same thing on its own.",
+      "never": [
+        "The only way to reach what it shows: the link must work on its own",
+        "Actions someone has to take: use Popover or Dropdown Menu",
+        "A soft or blurred shadow: shadows are hard ink offsets"
+      ],
+      "source": "shadcn's hover card, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [
+        "popover"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/HoverCard.tsx"
+      ],
+      "examples": [
+        "Client"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "illustration",
+      "title": "Illustration",
+      "type": "registry:ui",
+      "group": "visuals",
+      "description": "The brand's drawings: shops, stands, trucks and houses, the neighbors who walk, film and eat, and the things they carry, in a thick ink line over the palette. Served as files; each keeps its own proportions.",
+      "use_for": "Beside a heading or a step, in a card or a banner, along the footer, in a menu panel, on posts and decks. One drawing per idea; a scene is several standing on one line.",
+      "never": [
+        "Recoloring, outlining or cropping a drawing",
+        "Photos or stock pictures in their place",
+        "Drawings in another style beside them"
+      ],
+      "source": "The site's public/illustrations (live, footer, patio, the owner quote's scene, creators, refer): the curated set in brand/art with neutral names (lib/art.ts).",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/visuals/Illustration.tsx",
+        "lib/art.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Places",
+        "People"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "input-group",
+      "title": "Input Group",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A field with an icon, a prefix, a unit or a small button inside its 2px ink outline, drawn and sized as the input is. Focused, the whole group takes the orange slab.",
+      "use_for": "Fields that read better with their context attached: a search icon, a link's fixed start, a currency and its period, an invite button beside an email.",
+      "never": [
+        "A field that needs no context: use Input",
+        "Icons that do nothing at the end of a field",
+        "More than one button inside a field"
+      ],
+      "source": "shadcn's input group, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/InputGroup.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Addons",
+        "Sizes"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "input-otp",
+      "title": "Input OTP",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A one-time code, one cell per character, each cell drawn as the input. It is one real field, so paste and the phone's code suggestion work.",
+      "use_for": "Sign-in and verification codes sent by email or text. Say under it where the code went.",
+      "never": [
+        "Passwords or keys",
+        "Cells that move focus on their own: it is one field",
+        "A glowing cell for the one being typed: it takes the orange slab"
+      ],
+      "source": "shadcn's input otp, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/InputOtp.tsx",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Verify",
+        "States"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A text field as the site's forms draw it: white in a 2px ink outline with an 8px corner, DM Sans, a soft placeholder; cream under the pointer, and an orange slab drops under it while it has focus. Sizes match the button's.",
+      "use_for": "Free text in forms and filters: an email, a company, a restaurant name. Label every field (a visible label, or aria-label).",
+      "never": [
+        "A placeholder as the only label",
+        "A glowing focus ring: focus drops the orange slab",
+        "A gray field: fields are white in the ink outline"
+      ],
+      "source": "shadcn's input, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Input.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Field",
+        "Sizes",
+        "Invalid"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "item",
+      "title": "Item",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A row: media, a Parkinsans title with a soft line under it, and actions at the end. Bare, or in a drawn white card. ItemGroup puts a hairline between rows.",
+      "use_for": "A restaurant, a creator, a setting or a notification as one row; a list of them in a card. With href the whole row is a link.",
+      "never": [
+        "Buttons inside a row that is a link",
+        "A chevron or arrow that moves on hover",
+        "A row of rows for many columns: use Table",
+        "A soft or blurred shadow: shadows are hard ink offsets"
+      ],
+      "source": "shadcn's item, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/ui/Item.tsx",
+        "react/components/ui/ItemGroup.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Variants",
+        "Projects"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "kbd",
+      "title": "Kbd",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A key: a small box in a 2px ink outline with the small drawn corner, the key in DM Sans. KbdGroup holds the keys of one shortcut.",
+      "use_for": "Keyboard shortcuts beside the action they run (in a menu, a tooltip, a help list) and a key named in a sentence.",
+      "never": [
+        "The only way to learn an action: the action must be visible on its own",
+        "Key names in mono",
+        "Shortcuts shown on touch visits with no keyboard"
+      ],
+      "source": "shadcn's kbd, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Kbd.tsx",
+        "react/components/ui/KbdGroup.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Shortcuts"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "label",
+      "title": "Label",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A field's label: DM Sans 600 in ink over the control it names. A soft hint can follow it.",
+      "use_for": "Naming a field or a control when Field's layout does not fit: a label beside a switch, over a slider, over a group of radios.",
+      "never": [
+        "A placeholder in place of a label",
+        "Bold, color or a color accent on a label",
+        "Sentence case or long text in a label: say it in two or three words, and put the rest in a hint under the field"
+      ],
+      "source": "shadcn's label, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Label.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Fields"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "logo",
+      "title": "Logo",
+      "type": "registry:ui",
+      "group": "visuals",
+      "description": "The pin with its ripples, alone or with the lettering, from the site's own paths: an orange pin and lettering with a peach ripple, or one color in ink or cream. The pin can blink.",
+      "use_for": "The bar (a 28px lockup), the footer, sign-offs, share cards, the favicon, and the hero's blinking pin.",
+      "never": [
+        "Recoloring, outlining, stretching or rotating it",
+        "The lettering without the pin",
+        "Animating anything but the blink",
+        "Text, images or other marks inside its clear space"
+      ],
+      "source": "The site's wordmark (components/Wordmark.tsx, 475 by 88: the outer ripple in peach, the inner ripple, the pin and the letters in orange), its logomark (public/trynearby-logomark.svg) and the blinking pin (components/BlinkLogo.tsx: the eyes squash to 12% for a moment every 4.2s).",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/visuals/Logo.tsx",
+        "lib/logos.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Lockups",
+        "Tones",
+        "Blink"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "menubar",
+      "title": "Menubar",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "Menu triggers in a row in a white strip with the ink outline, each opening a white panel of rows with the ink outline and shadow. Arrow keys move along the bar and through the rows.",
+      "use_for": "A tool's commands grouped under a few words, as in an editor: a restaurant's actions, its view, its sharing. Three to five menus.",
+      "never": [
+        "Site or app navigation: use the Sidebar or Navigation Menu",
+        "One menu alone: use Dropdown Menu",
+        "A color for the open trigger: it takes the skeleton fill"
+      ],
+      "source": "shadcn's menubar, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [
+        "popover"
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/ui/Menubar.tsx",
+        "react/components/ui/MenubarMenu.tsx",
+        "react/components/ui/MenubarItem.tsx",
+        "react/components/ui/MenubarLabel.tsx",
+        "react/components/ui/MenubarSeparator.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Project"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "native-select",
+      "title": "Native Select",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "The browser's own select, drawn as the input: white in a 2px ink outline with an 8px corner and a chevron, cream under the pointer, an orange slab when focused. Phones open the system picker.",
+      "use_for": "A pick of one from a short, plain list in a form or a filter row: a platform, a date range, a sort order.",
+      "never": [
+        "A list that needs search or custom rows: use Select",
+        "Options that do something at once: use Dropdown Menu",
+        "A gray field: fields are white in the ink outline"
+      ],
+      "source": "shadcn's native select, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/ui/NativeSelect.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Filters",
+        "Sizes"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "title": "Navigation Menu",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A site's top navigation: soft links and triggers that take the skeleton fill, each trigger opening a white panel of links in the ink outline with a soft lift. It opens under a resting pointer, switches at once between triggers, and opens at once from the keyboard.",
+      "use_for": "The website's header: for restaurants, for creators, cities and refer. A few entries, each panel a handful of links with a line each.",
+      "never": [
+        "App navigation: use the Sidebar",
+        "Actions: use Dropdown Menu or Menubar",
+        "A chevron that turns or moves on hover"
+      ],
+      "source": "shadcn's navigation menu, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [
+        "popover"
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/ui/NavigationMenu.tsx",
+        "react/components/ui/NavigationMenuItem.tsx",
+        "react/components/ui/NavigationMenuLink.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Site"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "neighborhood",
+      "title": "Neighborhood",
+      "type": "registry:ui",
+      "group": "visuals",
+      "description": "A row of drawn houses standing on one line whose windows light up one after another, as word gets around; with reduced motion every other house stays lit.",
+      "use_for": "A hero or a section about the neighbors who find a place; a loading or empty state that should feel warm.",
+      "never": [
+        "More than one on a page",
+        "Speeding it up: it is ambient, a light every 1.2s"
+      ],
+      "source": "components/Neighborhood.tsx and styles/home.css (.hood-lit: the lit twin of each house fades on from 5% to 32% of a 7.2s cycle, 1.2s apart; public/illustrations/lit).",
+      "body": "",
+      "requires": [
+        "illustration"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/visuals/Neighborhood.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Street"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "offer",
+      "title": "Offer",
+      "type": "registry:ui",
+      "group": "site",
+      "description": "The offer to one audience: a big drawing beside a kicker, the title, the price with a soft note, numbered steps (each number in an orange circle with an ink ring) and the dark button.",
+      "use_for": "The section that tells owners (or creators) what they get and what happens next.",
+      "never": [
+        "More than one price, or a price without its terms",
+        "Steps without a number, or numbers in another color"
+      ],
+      "source": "The home page's .role (img.role-illo 400 wide, p.kicker, the title at 48, p.role-price Parkinsans 20 over 20px ink-soft, h3.role-sub, ol.guide-steps with 36px orange numbers in a 2px ink ring, the .btn-ink with its arrow).",
+      "body": "",
+      "requires": [
+        "button",
+        "illustration"
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/site/Offer.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Owners"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "pagination",
+      "title": "Pagination",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "Previous and Next around the page numbers: bare buttons that take the skeleton fill under the pointer, the current page in a drawn white box. First and last always show, an ellipsis stands for the rest.",
+      "use_for": "Pages of a long list people come back to by place: a restaurant's visits, an archive of articles.",
+      "never": [
+        "A filled current page: one primary per view, and this is not it",
+        "Infinite scroll for a list people need to come back to",
+        "Pages for a short list that fits on one visit"
+      ],
+      "source": "shadcn's pagination, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/ui/Pagination.tsx",
+        "react/hooks/useControllable.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Results"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "phone-frame",
+      "title": "Phone frame",
+      "type": "registry:ui",
+      "group": "site",
+      "description": "A phone playing a short video: an orange body with a drawn ink edge and stacked ink depth, an ink visit with the island; over the picture the feed tabs, the poster's handle, caption and a place pill, and likes, comments, saves and shares down the right.",
+      "use_for": "Showing a creator's post where the page talks about what owners get; beside a section head or in a hero.",
+      "never": [
+        "A real creator's handle or video without their consent: examples use Acme",
+        "A device in another color or a photo of a phone"
+      ],
+      "source": "The home page's .phone (320 by 640, .phone-body orange, 44px corners, an inset 3px ink ring and ink shadows stepping out to 6px; .phone-screen ink with 32px corners; .feed-info, .feed-pin, .feed-rail, the feed tabs and the island).",
+      "body": "",
+      "requires": [
+        "skeleton"
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/site/PhoneFrame.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Post"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "plan-card",
+      "title": "Plan card",
+      "type": "registry:ui",
+      "group": "site",
+      "description": "The pricing card: a billing switch with a sliding orange thumb and an ink badge on its corner, the price large with its unit and a note, a dashed rule, what is included after short orange dashes, and the dark button; a drawing can stand beside it.",
+      "use_for": "The one plan, near the end of the home page, under a closing head.",
+      "never": [
+        "More than one card side by side: the brand sells one plan",
+        "Hidden fees in the note"
+      ],
+      "source": "The home page's .plan-card (2px ink, the wide drawn corner, a 6px shadow, 40px in), .toggle (2px ink, a 3px shadow, the orange thumb with an inset ink ring sliding in 220ms, the ink 'Save 17%' pill), p.plan-amount Parkinsans 64 (36 on phones), the dashed divider and ul.ticks (a 14 by 2 orange dash).",
+      "body": "",
+      "requires": [
+        "button",
+        "illustration"
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/site/PlanCard.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Plan"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "popover",
+      "title": "Popover",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A panel for any content, opened from a button: white in a 2px ink outline with the drawn corner and an ink shadow. It grows from its trigger and flips to the side with room.",
+      "use_for": "A short form or a few settings beside the button that opens them: share a restaurant, a filter with two fields. Focus moves into it; Escape closes it and returns focus.",
+      "never": [
+        "A list of actions: use Dropdown Menu",
+        "Content someone must read to go on: put it on the page",
+        "A soft or blurred shadow: shadows are hard ink offsets"
+      ],
+      "source": "shadcn's popover, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [
+        "button"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Popover.tsx",
+        "react/components/ui/PopoverPanel.tsx",
+        "react/hooks/usePopover.ts",
+        "react/lib/transition.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Project"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "progress",
+      "title": "Progress",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "How far a task has got: an orange bar on a peach track in a 2px ink outline with round ends, sliding to each new value. Without a value, a short bar sweeps across at a steady pace.",
+      "use_for": "An import, an upload or a scan that can be counted, with the number in text beside it; a long build with no known end.",
+      "never": [
+        "Percentages with no label or number beside the bar",
+        "A striped, glowing or colored bar",
+        "Work that ends in under a second: show nothing"
+      ],
+      "source": "shadcn's progress, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Progress.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Import"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "qa-signs",
+      "title": "Q&A signs",
+      "type": "registry:ui",
+      "group": "site",
+      "description": "Questions and answers as hanging signs: each question a little cream board on a string from an orange nail, an orange inner border inside a drawn ink outline and shadow, tipped a degree; the answer sits under it in soft ink.",
+      "use_for": "Questions and answers near the end of a page, three across.",
+      "never": [
+        "Answers hidden behind a click: they are short and always shown (use Accordion for long ones)",
+        "Signs tipped more than a degree"
+      ],
+      "source": "The home page's .qa-list (.qa-sign with its nail and string, h3.qa-board: Parkinsans 600 16/24, cream, 2px ink, the drawn corner, an inset 4px orange ring and a 3px ink shadow, 12px 20px in).",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/site/QaSigns.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Questions"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "quote",
+      "title": "Quote",
+      "type": "registry:ui",
+      "group": "site",
+      "description": "A customer's word, big: a drawn scene above, the quote in Parkinsans with its turn on a line of its own in orange, and the person under it, a round face in an ink ring with their name and role.",
+      "use_for": "Right after the hero, where one owner says why it works.",
+      "never": [
+        "A quote the person did not say, or a name without their consent",
+        "More than one big quote on a page"
+      ],
+      "source": "The home page's owner quote (.oq-scene drawings, blockquote.oq-quote Parkinsans 600 40/48 -0.025em, 24/28 on phones, .oq-turn in orange, .oq-face 48px in a 2px ink ring, the name in Parkinsans 20).",
+      "body": "",
+      "requires": [
+        "illustration"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/site/Quote.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Owner"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "radio-group",
+      "title": "Radio Group",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "One of a few, all in view: round marks in a 2px ink ring, the picked one with an ink dot. Arrows move the pick.",
+      "use_for": "A pick of one from two to five choices that each need a word of explanation: who can see a restaurant, how often to send a digest.",
+      "never": [
+        "More than five options: use Native Select or Select",
+        "Views of one thing: use Tabs",
+        "A color for the picked mark"
+      ],
+      "source": "shadcn's radio group, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/RadioGroup.tsx",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Visibility",
+        "Inline"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "resizable",
+      "title": "Resizable",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "Two panes and the line between them. The line is the handle: it turns ink under the pointer, while dragged and when focused, and can carry a small grip. Arrow keys move it too. A pane that overflows scrolls with fading edges.",
+      "use_for": "A list beside the thing that is open (restaurants and a visit), or results over notes, where people want to choose how much room each gets.",
+      "never": [
+        "A thick or colored divider: the line is the handle",
+        "Panes that can close to nothing: set a minimum",
+        "Easing on the drag: the split follows the hand"
+      ],
+      "source": "shadcn's resizable, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Resizable.tsx",
+        "react/hooks/useControllable.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Panes",
+        "Vertical"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "title": "Scroll Area",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A region that scrolls on its own with thin scrollbars: an ink thumb at low strength on a clear track. Native scrolling, so wheel, touch and keyboard all work; overscroll stays inside. An edge with more past it fades (fade-y, fade-x, fade-xy) instead of cutting rows off.",
+      "use_for": "A long list in a short box (restaurants in a side panel) or a row of work that scrolls across. Give it a label so a keyboard can reach it.",
+      "never": [
+        "Custom drawn scrollbars that break native scrolling",
+        "A scroll box a keyboard can't reach: give it a label",
+        "Hiding the scrollbar on content people need to find",
+        "A scroll box inside a scroll box going the same way"
+      ],
+      "source": "shadcn's scroll area, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/ScrollArea.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Lists"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "section-head",
+      "title": "Section head",
+      "type": "registry:ui",
+      "group": "site",
+      "description": "A section's head: a Parkinsans title at the section size, tracked in, with an intro line in soft ink under it; centered, or left beside a picture, with an optional kicker (an orange dot and a label).",
+      "use_for": "The top of every home page section: how it works, what you get, stories, questions.",
+      "never": [
+        "A title in capitals or in bold DM Sans",
+        "More than one kicker dot, or a kicker in orange text"
+      ],
+      "source": "styles/home.css .flow-head, .wom-head (h2.h2: Parkinsans 600 at --text-lg, 64 at 1440 and 36 at 390, -0.025em; the intro at 20/32 in ink-soft, max 720) and .kicker (Parkinsans 600 16px after a 12px orange dot in a 1.5px ink ring).",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/site/SectionHead.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Head"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "One choice from a short list, drawn as the field is: white in a 2px ink outline, a chevron, the orange slab while open. The list opens in a white panel with the ink outline and shadow, the chosen row checked. A long list scrolls with fading edges.",
+      "use_for": "Picking one of a few known values in a form or a filter: a cuisine, an order, a stage. Label it as any field.",
+      "never": [
+        "A list that needs a filter: use Combobox",
+        "Options that do something at once: use Dropdown Menu",
+        "A glowing focus ring: focus drops the orange slab"
+      ],
+      "source": "shadcn's select, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [
+        "popover"
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/ui/Select.tsx",
+        "react/hooks/useControllable.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Filters"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "separator",
+      "title": "Separator",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "The hairline: 1px in ink at 12%, across or down; dashed where the site divides a card.",
+      "use_for": "Splitting a card's head from its body, or links in a row. Decorative by default; mark it semantic when it splits content a visit reader should hear as split.",
+      "never": [
+        "A soft or blurred shadow: shadows are hard ink offsets",
+        "A rule where spacing already separates",
+        "A colored or glowing line: lines are ink"
+      ],
+      "source": "shadcn's separator, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Separator.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Profile"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "sheet",
+      "title": "Sheet",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A modal panel at an edge of the visit: white with a 2px ink line on its inner edge, a Parkinsans title, the body scrolling on its own and buttons at the foot. It slides in on the drawer curve; Escape closes it at once. The body's edges fade while there is more to scroll.",
+      "use_for": "Details, filters or settings beside what someone is doing: a list's filters, a creator's details. Right is the default; left, top and bottom when the layout asks for it.",
+      "never": [
+        "A short question or a confirmation: use Dialog or Alert Dialog",
+        "A soft or blurred shadow: shadows are hard ink offsets",
+        "Two sheets open at once"
+      ],
+      "source": "shadcn's sheet, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [
+        "popover"
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/ui/Sheet.tsx",
+        "react/hooks/useControllable.ts",
+        "react/hooks/useSheet.ts"
+      ],
+      "examples": [
+        "Filters",
+        "Sides"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "sidebar",
+      "title": "Sidebar",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "The app's rail: cream with a hairline at its edge, the logo at the top, groups under small Parkinsans labels, the page you are on in ink with cream type, the account at the foot. It folds to icons with one button. Its body scrolls with fading edges.",
+      "use_for": "The main navigation of the product: search, work, creators, restaurants and settings. One per app, at the left.",
+      "never": [
+        "A second level of rows: a page's own sections go in Tabs",
+        "A color for the page you are on: it takes ink with cream type, as the dark button does",
+        "Animating the fold: it is pressed many times a day"
+      ],
+      "source": "shadcn's sidebar, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/ui/Sidebar.tsx",
+        "react/components/ui/SidebarLabel.tsx",
+        "react/components/ui/SidebarLink.tsx",
+        "react/hooks/useControllable.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "App"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "signup-page",
+      "title": "Sign-up page",
+      "type": "registry:ui",
+      "group": "pages",
+      "description": "The sign-up page in two halves: the lockup, the title with its second line in orange, a white provider button, an or rule, email and a password with an eye, the dark submit, the log-in and terms lines; beside it a peach half with a short head, three lines after orange dashes and the owner waving from his door.",
+      "use_for": "Sign-up and log-in for owners or creators: change lib/pages/signup.ts and wire onSubmit.",
+      "never": [
+        "A third-party logo on the provider button: its name is the label",
+        "More than two fields before the account exists"
+      ],
+      "source": "The site's /signup: the 28px lockup, the title at 40 with an orange second line, the 48px fields and buttons, the 13px terms line, the peach half behind a hairline with ul.ticks and the owner-waving drawing.",
+      "body": "",
+      "requires": [
+        "button",
+        "illustration",
+        "logo"
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/pages/SignupPage.tsx",
+        "lib/pages/signup.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Signup"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "site-footer",
+      "title": "Site footer",
+      "type": "registry:ui",
+      "group": "site",
+      "description": "The site's footer: the lockup, a line about the company, social and legal links on the left; columns of links under small Parkinsans heads on the right (a link can carry a peach badge); a street of drawings standing on the bottom edge.",
+      "use_for": "The foot of every marketing page.",
+      "never": [
+        "Third-party logos for the social links: their names are the links",
+        "Cropping the street's drawings at the top: they stand on the edge, whole"
+      ],
+      "source": "components/sections/Footer.tsx: a 1px line, the 32px lockup, 16px soft-ink copy at 24px leading, 13px Parkinsans column heads, 16px links (32px rows) and the peach badge (12px, 600), the legal line at 13px, and the street (noodle bar, taco truck and table, creator, cafe).",
+      "body": "",
+      "requires": [
+        "logo"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/site/SiteFooter.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Footer"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "site-header",
+      "title": "Site header",
+      "type": "registry:ui",
+      "group": "site",
+      "description": "The site's bar: the lockup, a divider and menus that drop a white panel in a drawn ink outline (links over a peach drawing), quiet links and the small dark button; a hairline under it once the page scrolls, and one list behind a toggle on phones.",
+      "use_for": "The top of every marketing page.",
+      "never": [
+        "A second dark button: one loud call, the rest quiet",
+        "Moving the bar or its links on hover: color and a skeleton fill only",
+        "A panel without its outline"
+      ],
+      "source": "components/sections/Nav.tsx and styles/nav.css: a 68px bar, the 28px lockup, a 1 by 24 divider in line-strong, 16px triggers and links in ink-soft (40px, 8px radius, the skeleton fill under the pointer and while open), the panel (2px ink, the wide drawn corner, the soft lift), items with a Parkinsans title over a 13px line, the peach art panel, and the small .btn-ink.",
+      "body": "",
+      "requires": [
+        "button",
+        "logo"
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/site/SiteHeader.tsx",
+        "lib/pages/chrome.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Bar"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "title": "Skeleton",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A placeholder in the shape of what is loading: a block in the skeleton fill with the drawn corner, or a circle, that breathes between full and half opacity. Never a shimmer; still with reduced motion.",
+      "use_for": "Holding the place of a restaurant card, a row or a chart while it loads, sized to the part it stands for so nothing moves when it lands.",
+      "never": [
+        "A shimmer, a gradient sweep or a colors",
+        "A layout that jumps when the content lands: size each block to its part",
+        "A skeleton for something that loads in under 300ms"
+      ],
+      "source": "shadcn's skeleton, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "When the picture it holds the place of arrives, pass it as `src` (with `alt`, `fit` and `position`): the block shows it, still,\nin the same shape and corner. Without `src` the block carries `data-ds-placeholder`, so a page can be checked for\npictures still to fill.",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Skeleton.tsx",
+        "lib/image.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Work"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A value on a range: a track in the edge, orange up to the value, and a thumb in an ink ring. It follows the hand without easing.",
+      "use_for": "A rough value where the range matters more than the digit: how long a restaurant ran, a share, hours per week. Show the value beside it.",
+      "never": [
+        "Exact values a person would rather type: use Input",
+        "A round, glowing or growing thumb",
+        "Animating the thumb: it follows the hand"
+      ],
+      "source": "shadcn's slider, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Slider.tsx",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Filter",
+        "States"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "sonner",
+      "title": "Sonner",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "The corner where notes from toast() show: the newest in front, two more peeking out above, each a drawn white card. Pointing at the stack spreads it out and holds their time. A note rises in from below and leaves faster.",
+      "use_for": "Saying something just happened, for a moment: a restaurant shared, a message sent, a link copied. Mount one Toaster per app and call toast(title, { description, action }) from anywhere.",
+      "never": [
+        "Errors that need an answer: keep them where they happened",
+        "What the page already shows",
+        "Notes that leave while someone is reading them: the time holds while the stack is pointed at"
+      ],
+      "source": "shadcn's sonner, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [
+        "toast"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Sonner.tsx",
+        "lib/sonner.ts"
+      ],
+      "examples": [
+        "Project"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "spinner",
+      "title": "Spinner",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "Work with no known end: a quarter arc in ink turning on a faint ring at a constant speed. With reduced motion it breathes instead of turning.",
+      "use_for": "A search, a save or a load that takes more than a moment, beside the words that say what is happening or inside the busy button.",
+      "never": [
+        "A spinner where the shape of the content is known: use Skeleton",
+        "Progress that can be counted: use Progress",
+        "A colored or glowing spinner",
+        "A blank visit with only a spinner"
+      ],
+      "source": "shadcn's spinner, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Spinner.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "States"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "stats",
+      "title": "Stats",
+      "type": "registry:ui",
+      "group": "site",
+      "description": "A row of figures in Parkinsans over soft labels, in equal centered columns; one can be live on the flip counter's tiles.",
+      "use_for": "Under the hero, or wherever three numbers make the case.",
+      "never": [
+        "More than one live figure",
+        "Figures the business cannot stand behind"
+      ],
+      "source": "The hero's dl.stats (dd.stat-number: Parkinsans 600 32/48, 24/32 on phones; dt 16px ink-soft) and its live tile counter.",
+      "body": "",
+      "requires": [
+        "flip-counter"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/site/Stats.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Row"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "steps",
+      "title": "Steps",
+      "type": "registry:ui",
+      "group": "site",
+      "description": "How it works, in drawings: each step a drawing over a Parkinsans title and a short soft line, centered, joined by dotted orange curves that dip and rise in turn; stacked on phones.",
+      "use_for": "Three or four steps of a flow: how a restaurant gets visits, how a creator gets invites, how a referral pays.",
+      "never": [
+        "Numbers in place of the drawings (Offer has the numbered list)",
+        "More than four steps in a row"
+      ],
+      "source": "The home page's .flow-steps (img.flow-illo about 150px tall, h3 Parkinsans 600 20px -0.025em, 16px ink-soft lines, dotted orange connectors) and the creators and refer pages' How it works rows.",
+      "body": "",
+      "requires": [
+        "illustration"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/site/Steps.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Flow"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "story-cards",
+      "title": "Story cards",
+      "type": "registry:ui",
+      "group": "site",
+      "description": "Results from owners as drawn cards in peach, lavender and white: a face and a name, the result as a head, the owner's words, and two figures under a dashed rule.",
+      "use_for": "Hear it from owners: three results under a section head.",
+      "never": [
+        "Figures or words the owner did not give",
+        "Cards without the ink outline and shadow"
+      ],
+      "source": "The home page's .stories (li.story: 2px ink, the wide drawn corner, a 4px ink shadow, 20px in; the 56px face, p.story-result Parkinsans 32/36, 20 on phones; the quote at 20/32 ink-soft; dl.story-stats under a 2px dashed line-strong rule).",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/site/StoryCards.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Owners"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "On or off, with no words: a track in a 2px ink outline, white with an ink thumb when off, ink with a cream thumb when on. The thumb slides on the strong ease-out.",
+      "use_for": "A setting that takes effect at once: a digest, an alert, a sharing option. The row beside it says what it turns.",
+      "never": [
+        "On and Off written beside it",
+        "A switch with no line saying what it does",
+        "A color for the on state",
+        "A choice that waits for a Save button: use a checkbox"
+      ],
+      "source": "shadcn's switch, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Switch.tsx",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Settings"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "table",
+      "title": "Table",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "Rows of one kind of thing: heads in Parkinsans, cells in DM Sans, hairlines between rows and the skeleton fill under the pointer. Framed, it sits in a drawn white box. It scrolls sideways with fading edges inside the frame.",
+      "use_for": "Restaurants, creators, hours with a few columns to compare. Numbers right-aligned in tabular figures; a total in the footer; a caption under it.",
+      "never": [
+        "A table for one record: use Item or a card",
+        "Zebra stripes, colored rows or shadows: the hairline separates",
+        "A scroll box a keyboard can't reach: give a framed table a label",
+        "Heads in capitals: heads are Parkinsans in sentence case"
+      ],
+      "source": "shadcn's table, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Table.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Projects",
+        "Clients"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "Views of one thing, one at a time. The default is the site's switch: a white track in a 2px ink outline with the drawn corner and an ink shadow, the current view in ink with cream type. Line tabs sit over a hairline with a 2px orange line under the current one.",
+      "use_for": "Two to six views of the same thing: kinds of work, a restaurant's sections. Arrow keys move between tabs; the panel follows.",
+      "never": [
+        "Actions: use Button",
+        "More than six views: use a Select or a menu",
+        "Bold or a color on the current tab: the ink fill or the orange line marks it",
+        "A sliding or bouncing indicator"
+      ],
+      "source": "shadcn's tabs, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Tabs.tsx",
+        "react/hooks/useControllable.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Segmented",
+        "Line"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "Several lines of text, drawn as the input is: white in a 2px ink outline with an 8px corner, cream under the pointer, an orange slab while focused. It grows by hand downward.",
+      "use_for": "Text longer than a line: a restaurant brief, a note on a visit, feedback. Label it, and say under it what the text is for.",
+      "never": [
+        "A one-line answer: use Input",
+        "A red hairline before anything is wrong",
+        "Under 16px on phones (it switches to 16px there)"
+      ],
+      "source": "shadcn's textarea, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Textarea.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Brief",
+        "Invalid"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "toast",
+      "title": "Toast",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "One note, what just happened: a white card in a 2px ink outline with the drawn corner and an ink shadow, a Parkinsans title, a soft line, one small dark button when there is something to do, and a close button.",
+      "use_for": "The surface of a note: Sonner stacks and times these in a corner. On its own, a note that stays where it is.",
+      "never": [
+        "Errors that need an answer: keep them where they happened",
+        "More than one button in a note",
+        "A colored fill or an icon in a color for success"
+      ],
+      "source": "shadcn's toast, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [
+        "button"
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "files": [
+        "react/components/ui/Toast.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Notes"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "title": "Toggle Group",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "Buttons that stay pressed, side by side on one drawn track. Each pressed one takes the peach fill. On a narrow visit the track scrolls with fading edges.",
+      "use_for": "Options that are on or off together in a filter row: which cuisines to show, a grid size. `multiple` for several at once.",
+      "never": [
+        "Views of one thing: use Tabs",
+        "Actions: use Button",
+        "A soft or blurred shadow: shadows are hard ink offsets"
+      ],
+      "source": "shadcn's toggle group, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/ToggleGroup.tsx",
+        "react/lib/cn.ts",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Disciplines"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "toggle",
+      "title": "Toggle",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A button that stays pressed: bare or drawn in a white outline at rest, peach while it is on. Sizes match the button's.",
+      "use_for": "One option that is on or off in a row of filters or tools: product only, saved only, show comments.",
+      "never": [
+        "A setting saved at once: use Switch",
+        "A pick of one from several: use Toggle Group or Tabs",
+        "A color for the pressed state"
+      ],
+      "source": "shadcn's toggle, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Toggle.tsx",
+        "react/lib/cn.ts",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Toolbar",
+        "Sizes"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "A control's name, for icon buttons: an ink fill with cream caption text and the small corner. It waits 300ms under the pointer, shows at once on keyboard focus, and the next one in a row shows at once.",
+      "use_for": "Naming icon buttons in a row of tools: share, copy link, download. The button still carries its aria-label.",
+      "never": [
+        "Anything someone needs to read or act on: put it on the page",
+        "A tooltip on a button that already shows its label",
+        "Showing on touch: a tap presses the button"
+      ],
+      "source": "shadcn's tooltip, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [
+        "popover"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Tooltip.tsx"
+      ],
+      "examples": [
+        "Tools"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "typography",
+      "title": "Typography",
+      "type": "registry:ui",
+      "group": "ui",
+      "description": "The brand's type scale as one part: Parkinsans 800 for the home headline, Parkinsans 600 for heads, labels and figures, DM Sans for copy, the system mono for code. Every variant is a type utility from the tokens.",
+      "use_for": "Any text: page and card titles, a lead under a hero, body copy, captions, the capital label over a field or a list, inline code. Pick the step by role, not by look.",
+      "never": [
+        "A size, weight or line height outside the scale: every step comes from tokens.css",
+        "Bold DM Sans for heads: heads are Parkinsans",
+        "Capitals anywhere: the site is sentence case",
+        "Parkinsans for running copy, or DM Sans for heads",
+        "Colors on text beyond ink, soft ink and the orange accent line"
+      ],
+      "source": "shadcn's typography, drawn in the TryNearby tokens (brand/tokens.css, from the site's styles/tokens.css, controls.css and forms.css): the cream page and ink type, the 2px ink outline with the drawn corner and a hard ink shadow, Parkinsans for heads and labels, DM Sans for copy.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Text.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Scale",
+        "Article"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    }
+  ]
+}

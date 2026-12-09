@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feature-split",
+  "type": "registry:ui",
+  "title": "Feature split",
+  "description": "A head beside a picture: the title at the section size, a soft line, a list after short orange dashes and the dark button on one side; a phone or a drawing on the other.",
+  "dependencies": [
+    "lucide-react@0.479.0"
+  ],
+  "registryDependencies": [
+    "https://trynearby-ds.agencidev.com/r/react/button.json"
+  ],
+  "files": [
+    {
+      "path": "components/site/FeatureSplit.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from 'react'\nimport { ArrowRight } from 'lucide-react'\nimport { Button } from '@/components/ui/Button'\nimport { cn } from '@/lib/cn'\n\n// A head beside a picture (the home page's \"What you get every month\"): on one side the title at the section size, a\n// line of copy in soft ink, a list (each line after a short orange dash) and the dark button; on the other the media\n// slot (a phone, a drawing). `flip` puts the media first.\nexport interface FeatureSplitProps {\n  title: string\n  text?: string\n  points?: string[]\n  action?: { label: string; href: string }\n  /** The picture side. */\n  media?: ReactNode\n  flip?: boolean\n  className?: string\n}\n\nexport function FeatureSplit({ title, text, points = [], action, media, flip = false, className }: FeatureSplitProps) {\n  return (\n    <section data-ds=\"feature-split\" className={cn('mx-auto grid w-full max-w-(--ds-layout-page) items-center gap-12 px-(--ds-layout-gutter) md:grid-cols-2 md:gap-20', className)}>\n      <div className={cn('flex flex-col items-start gap-6', flip && 'md:order-2')}>\n        <h2 className=\"type-section text-fg\">{title}</h2>\n        {text && <p className=\"max-w-115 type-body text-fg-soft\">{text}</p>}\n        {points.length > 0 && (\n          <ul className=\"flex flex-col gap-2.5\">\n            {points.map((t) => <li key={t} className=\"relative max-w-80 pl-6 type-body text-fg before:absolute before:top-[0.8em] before:left-0 before:h-0.5 before:w-3.5 before:bg-surface-accent\">{t}</li>)}\n          </ul>\n        )}\n        {action && <Button href={action.href}>{action.label}<ArrowRight aria-hidden=\"true\" size={16} strokeWidth={2.5} /></Button>}\n      </div>\n      {media && <div className=\"flex justify-center\">{media}</div>}\n    </section>\n  )\n}\n\nexport default FeatureSplit\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

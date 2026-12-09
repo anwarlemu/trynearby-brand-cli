@@ -1,0 +1,224 @@
+{
+  "name": "phone-frame",
+  "title": "Phone frame",
+  "type": "registry:ui",
+  "group": "site",
+  "description": "A phone playing a short video: an orange body with a drawn ink edge and stacked ink depth, an ink visit with the island; over the picture the feed tabs, the poster's handle, caption and a place pill, and likes, comments, saves and shares down the right.",
+  "use_for": "Showing a creator's post where the page talks about what owners get; beside a section head or in a hero.",
+  "never": [
+    "A real creator's handle or video without their consent: examples use Acme",
+    "A device in another color or a photo of a phone"
+  ],
+  "source": "The home page's .phone (320 by 640, .phone-body orange, 44px corners, an inset 3px ink ring and ink shadows stepping out to 6px; .phone-screen ink with 32px corners; .feed-info, .feed-pin, .feed-rail, the feed tabs and the island).",
+  "body": "",
+  "requires": [
+    "skeleton"
+  ],
+  "dependencies": [
+    "lucide-react@0.479.0"
+  ],
+  "files": [
+    {
+      "path": "react/components/site/PhoneFrame.tsx",
+      "content": "import { Bookmark, Heart, MapPin, MessageCircle, Share2 } from 'lucide-react'\nimport { PLACEHOLDER_ATTR } from '@/lib/image'\nimport { cn } from '@/react/lib/cn'\n\n// A phone playing a short video (the home page's .phone): an orange body with a drawn ink edge and a stacked ink\n// shadow that gives it depth, an ink screen with the island at its top. Over the picture: two feed tabs at the top, and\n// at the foot the poster's handle, the caption and a pill naming the place; down the right, likes, comments, saves and\n// shares with their counts. Pass `poster` (an image) or `video` (it plays muted and loops); without them the screen\n// keeps a placeholder. The post is sample data: use Acme names, never a real creator's.\nexport interface PhonePost {\n  handle: string\n  caption?: string\n  /** \"Acme Tacos · Pasadena\". */\n  place?: string\n  likes?: string\n  comments?: string\n  saves?: string\n  shares?: string\n}\n\nexport interface PhoneFrameProps {\n  post?: PhonePost\n  poster?: string\n  video?: string\n  /** What the video shows. */\n  alt?: string\n  /** A line under the phone. */\n  note?: string\n  className?: string\n}\n\nconst DEPTH = 'shadow-[inset_0_0_0_3px_var(--ds-color-ink),1px_1px_0_var(--ds-color-ink),2px_2px_0_var(--ds-color-ink),3px_3px_0_var(--ds-color-ink),4px_4px_0_var(--ds-color-ink),5px_5px_0_var(--ds-color-ink),6px_6px_0_var(--ds-color-ink)]'\n\nexport function PhoneFrame({ post, poster, video, alt = '', note, className }: PhoneFrameProps) {\n  const rail = post ? [[Heart, post.likes], [MessageCircle, post.comments], [Bookmark, post.saves], [Share2, post.shares]] as const : []\n  return (\n    <figure data-ds=\"phone-frame\" className={cn('flex flex-col items-center gap-4', className)}>\n      <div className={cn('relative aspect-[1/2] w-80 max-w-full rounded-phone bg-surface-accent p-2.75', DEPTH)}>\n        <div className=\"relative size-full overflow-hidden rounded-phone-screen bg-(--ds-color-ink) text-(--ds-color-cream)\">\n          {video\n            ? <video src={video} poster={poster} muted autoPlay loop playsInline aria-label={alt} className=\"absolute inset-0 size-full object-cover\" />\n            : poster\n              ? <img src={poster} alt={alt} className=\"absolute inset-0 size-full object-cover\" />\n              : <span {...{ [PLACEHOLDER_ATTR]: '' }} className=\"absolute inset-0 bg-(--ds-color-ink-raised)\" />}\n          <span aria-hidden=\"true\" className=\"absolute inset-0 bg-linear-to-b from-transparent via-transparent to-(--ds-color-ink)/70\" />\n          <span aria-hidden=\"true\" className=\"absolute top-2.5 left-1/2 h-6 w-18 -translate-x-1/2 rounded-full bg-(--ds-color-ink)\" />\n          {post && (\n            <>\n              <p aria-hidden=\"true\" className=\"absolute inset-x-0 top-10 flex justify-center gap-4 type-ui-strong font-(--ds-font-heading)\"><span className=\"opacity-70\">Following</span><span>Nearby</span></p>\n              <div className=\"absolute inset-x-3 bottom-5 flex items-end justify-between gap-3\">\n                <div className=\"flex min-w-0 flex-col items-start gap-1.5\">\n                  <p className=\"flex items-center gap-2 type-ui-strong font-(--ds-font-heading)\"><span aria-hidden=\"true\" className=\"size-6 rounded-full border-2 border-(--ds-color-cream) bg-surface-peach\" />{post.handle}</p>\n                  {post.caption && <p className=\"type-ui\">{post.caption}</p>}\n                  {post.place && <p className=\"flex items-center gap-1 rounded-full bg-(--ds-color-scrim-ink) py-1 pr-2 pl-1 type-small\"><MapPin aria-hidden=\"true\" size={14} strokeWidth={2} className=\"text-(--ds-color-orange)\" />{post.place}</p>}\n                </div>\n                <ul className=\"flex shrink-0 flex-col items-center gap-3\">\n                  {rail.map(([Icon, n], i) => (\n                    <li key={i} className=\"flex flex-col items-center gap-0.5 type-small font-(--ds-font-heading) font-(--ds-font-weight-heading)\"><Icon aria-hidden=\"true\" size={26} strokeWidth={2} />{n}</li>\n                  ))}\n                </ul>\n              </div>\n            </>\n          )}\n        </div>\n      </div>\n      {note && <figcaption className=\"type-ui text-fg-soft\">{note}</figcaption>}\n    </figure>\n  )\n}\n\nexport default PhoneFrame\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Post",
+      "label": "A post",
+      "center": true,
+      "half": false,
+      "path": "react/examples/phone-frame/Post.tsx",
+      "content": "import { PhoneFrame } from '@/react/components/site/PhoneFrame'\n// A creator's post on the phone, as the home page shows last month's visits. Sample post; pass your own poster or video.\n\nexport default function Post() {\n  return <PhoneFrame post={{\"handle\":\"@acme.eats\",\"caption\":\"ten minutes of total silence\",\"place\":\"Acme Pita · Westside\",\"likes\":\"1,890\",\"comments\":\"145\",\"saves\":\"312\",\"shares\":\"86\"}} note=\"From last month's visits\" />\n}\n",
+      "requires": [
+        "skeleton"
+      ],
+      "packages": [
+        "lucide-react"
+      ]
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/site/PhoneFrame.tsx",
+          "content": "import { Bookmark, Heart, MapPin, MessageCircle, Share2 } from 'lucide-react'\nimport { PLACEHOLDER_ATTR } from '@/lib/image'\nimport { cn } from '@/react/lib/cn'\n\n// A phone playing a short video (the home page's .phone): an orange body with a drawn ink edge and a stacked ink\n// shadow that gives it depth, an ink screen with the island at its top. Over the picture: two feed tabs at the top, and\n// at the foot the poster's handle, the caption and a pill naming the place; down the right, likes, comments, saves and\n// shares with their counts. Pass `poster` (an image) or `video` (it plays muted and loops); without them the screen\n// keeps a placeholder. The post is sample data: use Acme names, never a real creator's.\nexport interface PhonePost {\n  handle: string\n  caption?: string\n  /** \"Acme Tacos · Pasadena\". */\n  place?: string\n  likes?: string\n  comments?: string\n  saves?: string\n  shares?: string\n}\n\nexport interface PhoneFrameProps {\n  post?: PhonePost\n  poster?: string\n  video?: string\n  /** What the video shows. */\n  alt?: string\n  /** A line under the phone. */\n  note?: string\n  className?: string\n}\n\nconst DEPTH = 'shadow-[inset_0_0_0_3px_var(--ds-color-ink),1px_1px_0_var(--ds-color-ink),2px_2px_0_var(--ds-color-ink),3px_3px_0_var(--ds-color-ink),4px_4px_0_var(--ds-color-ink),5px_5px_0_var(--ds-color-ink),6px_6px_0_var(--ds-color-ink)]'\n\nexport function PhoneFrame({ post, poster, video, alt = '', note, className }: PhoneFrameProps) {\n  const rail = post ? [[Heart, post.likes], [MessageCircle, post.comments], [Bookmark, post.saves], [Share2, post.shares]] as const : []\n  return (\n    <figure data-ds=\"phone-frame\" className={cn('flex flex-col items-center gap-4', className)}>\n      <div className={cn('relative aspect-[1/2] w-80 max-w-full rounded-phone bg-surface-accent p-2.75', DEPTH)}>\n        <div className=\"relative size-full overflow-hidden rounded-phone-screen bg-(--ds-color-ink) text-(--ds-color-cream)\">\n          {video\n            ? <video src={video} poster={poster} muted autoPlay loop playsInline aria-label={alt} className=\"absolute inset-0 size-full object-cover\" />\n            : poster\n              ? <img src={poster} alt={alt} className=\"absolute inset-0 size-full object-cover\" />\n              : <span {...{ [PLACEHOLDER_ATTR]: '' }} className=\"absolute inset-0 bg-(--ds-color-ink-raised)\" />}\n          <span aria-hidden=\"true\" className=\"absolute inset-0 bg-linear-to-b from-transparent via-transparent to-(--ds-color-ink)/70\" />\n          <span aria-hidden=\"true\" className=\"absolute top-2.5 left-1/2 h-6 w-18 -translate-x-1/2 rounded-full bg-(--ds-color-ink)\" />\n          {post && (\n            <>\n              <p aria-hidden=\"true\" className=\"absolute inset-x-0 top-10 flex justify-center gap-4 type-ui-strong font-(--ds-font-heading)\"><span className=\"opacity-70\">Following</span><span>Nearby</span></p>\n              <div className=\"absolute inset-x-3 bottom-5 flex items-end justify-between gap-3\">\n                <div className=\"flex min-w-0 flex-col items-start gap-1.5\">\n                  <p className=\"flex items-center gap-2 type-ui-strong font-(--ds-font-heading)\"><span aria-hidden=\"true\" className=\"size-6 rounded-full border-2 border-(--ds-color-cream) bg-surface-peach\" />{post.handle}</p>\n                  {post.caption && <p className=\"type-ui\">{post.caption}</p>}\n                  {post.place && <p className=\"flex items-center gap-1 rounded-full bg-(--ds-color-scrim-ink) py-1 pr-2 pl-1 type-small\"><MapPin aria-hidden=\"true\" size={14} strokeWidth={2} className=\"text-(--ds-color-orange)\" />{post.place}</p>}\n                </div>\n                <ul className=\"flex shrink-0 flex-col items-center gap-3\">\n                  {rail.map(([Icon, n], i) => (\n                    <li key={i} className=\"flex flex-col items-center gap-0.5 type-small font-(--ds-font-heading) font-(--ds-font-weight-heading)\"><Icon aria-hidden=\"true\" size={26} strokeWidth={2} />{n}</li>\n                  ))}\n                </ul>\n              </div>\n            </>\n          )}\n        </div>\n      </div>\n      {note && <figcaption className=\"type-ui text-fg-soft\">{note}</figcaption>}\n    </figure>\n  )\n}\n\nexport default PhoneFrame\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "skeleton"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "PhoneFrame",
+            "file": "react/components/site/PhoneFrame.tsx",
+            "props": [
+              {
+                "name": "post",
+                "type": "PhonePost",
+                "required": false
+              },
+              {
+                "name": "poster",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "video",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "alt",
+                "type": "string",
+                "required": false,
+                "default": "''",
+                "description": "What the video shows."
+              },
+              {
+                "name": "note",
+                "type": "string",
+                "required": false,
+                "description": "A line under the phone."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Post",
+          "label": "A post",
+          "center": true,
+          "half": false,
+          "path": "react/examples/phone-frame/Post.tsx",
+          "content": "import { PhoneFrame } from '@/react/components/site/PhoneFrame'\n// A creator's post on the phone, as the home page shows last month's visits. Sample post; pass your own poster or video.\n\nexport default function Post() {\n  return <PhoneFrame post={{\"handle\":\"@acme.eats\",\"caption\":\"ten minutes of total silence\",\"place\":\"Acme Pita · Westside\",\"likes\":\"1,890\",\"comments\":\"145\",\"saves\":\"312\",\"shares\":\"86\"}} note=\"From last month's visits\" />\n}\n",
+          "registryDependencies": [
+            "skeleton"
+          ],
+          "dependencies": [
+            "lucide-react@0.479.0"
+          ]
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/site/phone-frame.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { Bookmark, Heart, MapPin, MessageCircle, Share2 } from 'lucide'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport { icon } from '@/elements/lib/icon'\nimport styles from 'virtual:tw'\n\n// PhoneFrame.tsx as <tn-phone-frame>: an orange phone with depth playing a short video, the post's handle, caption,\n// place and counts over it. Sample data only.\nexport interface PhonePost { handle: string; caption?: string; place?: string; likes?: string; comments?: string; saves?: string; shares?: string }\nconst DEPTH = 'shadow-[inset_0_0_0_3px_var(--ds-color-ink),1px_1px_0_var(--ds-color-ink),2px_2px_0_var(--ds-color-ink),3px_3px_0_var(--ds-color-ink),4px_4px_0_var(--ds-color-ink),5px_5px_0_var(--ds-color-ink),6px_6px_0_var(--ds-color-ink)]'\n\n/**\n * @summary A phone playing a short video, with the post over it.\n */\nexport class PhoneFrame extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"phone-frame\"]'))\n\tstatic properties = { post: { type: Object }, poster: {}, video: {}, alt: {}, note: {} }\n\t/** { handle, caption, place, likes, comments, saves, shares }. */\n\tpost?: PhonePost\n\tposter?: string\n\tvideo?: string\n\talt = ''\n\tnote?: string\n\n\trender() {\n\t\tconst p = this.post\n\t\tconst rail = p ? ([[Heart, 'heart', p.likes], [MessageCircle, 'message-circle', p.comments], [Bookmark, 'bookmark', p.saves], [Share2, 'share-2', p.shares]] as const) : []\n\t\tconst media = this.video\n\t\t\t? html`<video src=${this.video} poster=${this.poster ?? nothing} muted autoplay loop playsinline aria-label=${this.alt} class=\"absolute inset-0 size-full object-cover\"></video>`\n\t\t\t: this.poster\n\t\t\t\t? html`<img src=${this.poster} alt=${this.alt} class=\"absolute inset-0 size-full object-cover\">`\n\t\t\t\t: html`<span data-ds-placeholder class=\"absolute inset-0 bg-(--ds-color-ink-raised)\"></span>`\n\t\treturn html`<figure data-ds=\"phone-frame\" class=\"flex flex-col items-center gap-4\">\n\t\t\t<div class=${`relative aspect-[1/2] w-80 max-w-full rounded-phone bg-surface-accent p-2.75 ${DEPTH}`}>\n\t\t\t\t<div class=\"relative size-full overflow-hidden rounded-phone-screen bg-(--ds-color-ink) text-(--ds-color-cream)\">\n\t\t\t\t\t${media}\n\t\t\t\t\t<span aria-hidden=\"true\" class=\"absolute inset-0 bg-linear-to-b from-transparent via-transparent to-(--ds-color-ink)/70\"></span>\n\t\t\t\t\t<span aria-hidden=\"true\" class=\"absolute top-2.5 left-1/2 h-6 w-18 -translate-x-1/2 rounded-full bg-(--ds-color-ink)\"></span>\n\t\t\t\t\t${p ? html`<p aria-hidden=\"true\" class=\"absolute inset-x-0 top-10 flex justify-center gap-4 type-ui-strong font-(--ds-font-heading)\"><span class=\"opacity-70\">Following</span><span>Nearby</span></p>\n\t\t\t\t\t<div class=\"absolute inset-x-3 bottom-5 flex items-end justify-between gap-3\">\n\t\t\t\t\t\t<div class=\"flex min-w-0 flex-col items-start gap-1.5\"><p class=\"flex items-center gap-2 type-ui-strong font-(--ds-font-heading)\"><span aria-hidden=\"true\" class=\"size-6 rounded-full border-2 border-(--ds-color-cream) bg-surface-peach\"></span>${p.handle}</p>${p.caption ? html`<p class=\"type-ui\">${p.caption}</p>` : nothing}${p.place ? html`<p class=\"flex items-center gap-1 rounded-full bg-(--ds-color-scrim-ink) py-1 pr-2 pl-1 type-small\">${icon(MapPin, 'map-pin', { size: 14, class: 'text-(--ds-color-orange)', attrs: { 'aria-hidden': 'true' } })}${p.place}</p>` : nothing}</div>\n\t\t\t\t\t\t<ul class=\"flex shrink-0 flex-col items-center gap-3\">${rail.map(([node, name, n]) => html`<li class=\"flex flex-col items-center gap-0.5 type-small font-(--ds-font-heading) font-(--ds-font-weight-heading)\">${icon(node, name, { size: 26, attrs: { 'aria-hidden': 'true' } })}${n}</li>`)}</ul>\n\t\t\t\t\t</div>` : nothing}\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t${this.note ? html`<figcaption class=\"type-ui text-fg-soft\">${this.note}</figcaption>` : nothing}\n\t\t</figure>`\n\t}\n}\n\ndefine('phone-frame', PhoneFrame)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/phone-frame.js"
+      ],
+      "tag": "tn-phone-frame",
+      "tags": [
+        "tn-phone-frame"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "tn-phone-frame",
+            "name": "PhoneFrame",
+            "module": "elements/phone-frame.js",
+            "description": "A phone playing a short video, with the post over it.",
+            "attributes": [
+              {
+                "name": "post",
+                "field": "post",
+                "type": "PhonePost | undefined",
+                "description": "{ handle, caption, place, likes, comments, saves, shares }."
+              },
+              {
+                "name": "poster",
+                "field": "poster",
+                "type": "string | undefined"
+              },
+              {
+                "name": "video",
+                "field": "video",
+                "type": "string | undefined"
+              },
+              {
+                "name": "alt",
+                "field": "alt",
+                "type": "string",
+                "default": "''"
+              },
+              {
+                "name": "note",
+                "field": "note",
+                "type": "string | undefined"
+              }
+            ],
+            "properties": [
+              {
+                "name": "post",
+                "type": "PhonePost | undefined",
+                "description": "{ handle, caption, place, likes, comments, saves, shares }.",
+                "attribute": "post"
+              },
+              {
+                "name": "poster",
+                "type": "string | undefined",
+                "attribute": "poster"
+              },
+              {
+                "name": "video",
+                "type": "string | undefined",
+                "attribute": "video"
+              },
+              {
+                "name": "alt",
+                "type": "string",
+                "default": "''",
+                "attribute": "alt"
+              },
+              {
+                "name": "note",
+                "type": "string | undefined",
+                "attribute": "note"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Post",
+          "label": "A post",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/phone-frame/Post.html",
+          "content": "<!-- A creator's post on the phone, as the home page shows last month's visits. Sample post; pass your own poster or video. -->\n<tn-phone-frame post='{\"handle\":\"@acme.eats\",\"caption\":\"ten minutes of total silence\",\"place\":\"Acme Pita · Westside\",\"likes\":\"1,890\",\"comments\":\"145\",\"saves\":\"312\",\"shares\":\"86\"}' note=\"From last month's visits\"></tn-phone-frame>\n"
+        }
+      ]
+    }
+  }
+}

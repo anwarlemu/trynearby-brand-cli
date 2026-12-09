@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "qa-signs",
+  "type": "registry:ui",
+  "title": "Q&A signs",
+  "description": "Questions and answers as hanging signs: each question a little cream board on a string from an orange nail, an orange inner border inside a drawn ink outline and shadow, tipped a degree; the answer sits under it in soft ink.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/site/QaSigns.tsx",
+      "type": "registry:ui",
+      "content": "import { cn } from '@/lib/cn'\n\n// Questions and answers as hanging signs (the home page's .qa-list): each question is a little board on a string from\n// an orange nail, cream inside an orange inner border and a 2px ink outline with a 3px ink shadow, tipped a degree one\n// way or the other; the answer sits under it in soft ink. Three across, stacked on phones.\nexport interface Qa { q: string; a: string }\n\nexport interface QaSignsProps {\n  items: Qa[]\n  className?: string\n}\n\nconst TILT = ['-rotate-1', 'rotate-1', '-rotate-[0.5deg]']\n\nexport function QaSigns({ items, className }: QaSignsProps) {\n  return (\n    <ul data-ds=\"qa-signs\" className={cn('grid w-full gap-x-12 gap-y-14 md:grid-cols-3', className)}>\n      {items.map((it, i) => (\n        <li key={it.q} className=\"flex flex-col items-start gap-4\">\n          <div className=\"relative pt-6\">\n            <svg aria-hidden=\"true\" viewBox=\"0 0 64 28\" fill=\"none\" className=\"absolute top-0 left-1/2 w-16 -translate-x-1/2 stroke-(--ds-color-ink)\">\n              <path d=\"M6 27 L32 7 L58 27\" strokeWidth=\"2\" strokeLinecap=\"round\" />\n              <circle cx=\"32\" cy=\"6\" r=\"4.5\" strokeWidth=\"1.5\" className=\"fill-surface-accent\" />\n            </svg>\n            <h3 className={cn('rounded-control border-2 border-edge-strong bg-surface px-5 py-3 type-label text-fg shadow-[inset_0_0_0_4px_var(--ds-color-orange),var(--ds-shadow-control)]', TILT[i % 3])}>{it.q}</h3>\n          </div>\n          <p className=\"max-w-80 type-ui text-fg-soft\">{it.a}</p>\n        </li>\n      ))}\n    </ul>\n  )\n}\n\nexport default QaSigns\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

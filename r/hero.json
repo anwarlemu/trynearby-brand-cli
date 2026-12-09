@@ -1,0 +1,293 @@
+{
+  "name": "hero",
+  "title": "Hero",
+  "type": "registry:ui",
+  "group": "site",
+  "description": "The home page's lead: a small line, the headline in Parkinsans 800 with its second line in orange, a soft lead line, the dark button beside a lavender one, and the blinking pin standing on chalk rings flattened into the ground; the figures go under it.",
+  "use_for": "The top of the home page and of a landing page with one audience.",
+  "never": [
+    "A photo behind the headline",
+    "More than two buttons, or two dark ones",
+    "An orange first line: the accent is the second line"
+  ],
+  "source": "components/sections/Hero.tsx and styles/hero.css .lead (h1.lead-title: Parkinsans 800 72/76, 32/36 on phones, -0.03em; .lead-sub 20/32 ink-soft, max 600; .lead-cta gap 16; the pin scene: the blinking pin over ground ripples).",
+  "body": "",
+  "requires": [
+    "button",
+    "chalk-rings",
+    "logo"
+  ],
+  "dependencies": [
+    "lucide-react@0.479.0"
+  ],
+  "files": [
+    {
+      "path": "react/components/site/Hero.tsx",
+      "content": "import type { ReactNode } from 'react'\nimport { ArrowRight } from 'lucide-react'\nimport { Button, type ButtonVariant } from '@/react/components/ui/Button'\nimport { ChalkRings } from '@/react/components/visuals/ChalkRings'\nimport { Logo } from '@/react/components/visuals/Logo'\nimport { cn } from '@/react/lib/cn'\n\n// The home page's lead (components/sections/Hero.tsx, styles/hero.css .lead): centered on the cream page, a small line\n// above (a badge or a note), the headline in Parkinsans 800 at 72px (32 on phones), its second line in orange, the\n// lead line in soft ink at 20px, then the dark button and a second one side by side. Under them the blinking pin\n// stands on chalk rings flattened into the ground. Children go under it all (the stats).\nexport interface HeroAction {\n  label: string\n  href: string\n  variant?: ButtonVariant\n  /** An arrow after the label. */\n  arrow?: boolean\n}\n\nexport interface HeroProps {\n  /** The headline's first line. */\n  title: string\n  /** Its second line, in orange. */\n  accent?: string\n  /** The line under the headline. */\n  lead?: string\n  /** A small line above the headline. */\n  badge?: ReactNode\n  actions?: HeroAction[]\n  /** The pin on its rings under the actions. */\n  pin?: boolean\n  children?: ReactNode\n  className?: string\n}\n\nexport function Hero({ title, accent, lead, badge, actions = [], pin = true, children, className }: HeroProps) {\n  return (\n    <section data-ds=\"hero\" className={cn('relative w-full overflow-hidden pt-16 pb-6', className)}>\n      <div className=\"mx-auto flex w-full max-w-(--ds-layout-page) flex-col items-center px-(--ds-layout-gutter) text-center\">\n        {badge && <p className=\"mb-4 type-ui text-fg-soft\">{badge}</p>}\n        <h1 className=\"flex flex-col type-display-fluid text-fg\">\n          <span>{title}</span>\n          {accent && <span className=\"text-fg-accent\">{accent}</span>}\n        </h1>\n        {lead && <p className=\"mt-6 max-w-(--ds-layout-measure) type-body text-balance text-fg-soft\">{lead}</p>}\n        {actions.length > 0 && (\n          <div className=\"mt-8 flex flex-wrap justify-center gap-4\">\n            {actions.map((a, i) => (\n              <Button key={a.href + a.label} href={a.href} variant={a.variant ?? (i === 0 ? 'primary' : 'lavender')}>\n                {a.label}\n                {a.arrow && <ArrowRight aria-hidden=\"true\" size={16} strokeWidth={2.5} />}\n              </Button>\n            ))}\n          </div>\n        )}\n      </div>\n      {pin && (\n        <div aria-hidden=\"true\" className=\"relative mx-auto -mt-2 h-40 w-full max-w-5xl\">\n          <div className=\"absolute top-1/2 left-1/2 w-[1010px] -translate-x-1/2 -translate-y-1/2 scale-y-[0.32] opacity-25\">\n            <ChalkRings rings={5} start={130} gap={70} className=\"w-full\" />\n          </div>\n          <span className=\"absolute bottom-6 left-1/2 -translate-x-1/2\"><Logo variant=\"mark\" blink height={110} label=\"TryNearby\" /></span>\n        </div>\n      )}\n      {children && <div className=\"mx-auto mt-10 w-full max-w-(--ds-layout-page) px-(--ds-layout-gutter)\">{children}</div>}\n    </section>\n  )\n}\n\nexport default Hero\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Lead",
+      "label": "The lead",
+      "center": false,
+      "half": false,
+      "bleed": true,
+      "path": "react/examples/hero/Lead.tsx",
+      "content": "import { Hero } from '@/react/components/site/Hero'\nimport { Stats } from '@/react/components/site/Stats'\n// The home page's lead as the site sets it, with its figures under the pin.\n\nexport default function Lead() {\n  return (\n    <Hero\n      badge=\"Backed by Acme Ventures\"\n      title=\"Word of mouth\"\n      accent=\"for local businesses.\"\n      lead=\"We help local restaurants get discovered by the people who live around them.\"\n      actions={[{ label: 'Start growing today', href: '#', arrow: true }, { label: 'Are you a creator?', href: '#' }]}\n    >\n      <Stats stats={[{ value: '200+', label: 'restaurants on TryNearby' }, { live: 4589, label: 'creator visits through TryNearby' }, { value: '600+', label: 'zip codes with local creators' }]} />\n    </Hero>\n  )\n}\n",
+      "requires": [
+        "button",
+        "chalk-rings",
+        "logo",
+        "stats"
+      ],
+      "packages": [
+        "lucide-react"
+      ]
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/site/Hero.tsx",
+          "content": "import type { ReactNode } from 'react'\nimport { ArrowRight } from 'lucide-react'\nimport { Button, type ButtonVariant } from '@/react/components/ui/Button'\nimport { ChalkRings } from '@/react/components/visuals/ChalkRings'\nimport { Logo } from '@/react/components/visuals/Logo'\nimport { cn } from '@/react/lib/cn'\n\n// The home page's lead (components/sections/Hero.tsx, styles/hero.css .lead): centered on the cream page, a small line\n// above (a badge or a note), the headline in Parkinsans 800 at 72px (32 on phones), its second line in orange, the\n// lead line in soft ink at 20px, then the dark button and a second one side by side. Under them the blinking pin\n// stands on chalk rings flattened into the ground. Children go under it all (the stats).\nexport interface HeroAction {\n  label: string\n  href: string\n  variant?: ButtonVariant\n  /** An arrow after the label. */\n  arrow?: boolean\n}\n\nexport interface HeroProps {\n  /** The headline's first line. */\n  title: string\n  /** Its second line, in orange. */\n  accent?: string\n  /** The line under the headline. */\n  lead?: string\n  /** A small line above the headline. */\n  badge?: ReactNode\n  actions?: HeroAction[]\n  /** The pin on its rings under the actions. */\n  pin?: boolean\n  children?: ReactNode\n  className?: string\n}\n\nexport function Hero({ title, accent, lead, badge, actions = [], pin = true, children, className }: HeroProps) {\n  return (\n    <section data-ds=\"hero\" className={cn('relative w-full overflow-hidden pt-16 pb-6', className)}>\n      <div className=\"mx-auto flex w-full max-w-(--ds-layout-page) flex-col items-center px-(--ds-layout-gutter) text-center\">\n        {badge && <p className=\"mb-4 type-ui text-fg-soft\">{badge}</p>}\n        <h1 className=\"flex flex-col type-display-fluid text-fg\">\n          <span>{title}</span>\n          {accent && <span className=\"text-fg-accent\">{accent}</span>}\n        </h1>\n        {lead && <p className=\"mt-6 max-w-(--ds-layout-measure) type-body text-balance text-fg-soft\">{lead}</p>}\n        {actions.length > 0 && (\n          <div className=\"mt-8 flex flex-wrap justify-center gap-4\">\n            {actions.map((a, i) => (\n              <Button key={a.href + a.label} href={a.href} variant={a.variant ?? (i === 0 ? 'primary' : 'lavender')}>\n                {a.label}\n                {a.arrow && <ArrowRight aria-hidden=\"true\" size={16} strokeWidth={2.5} />}\n              </Button>\n            ))}\n          </div>\n        )}\n      </div>\n      {pin && (\n        <div aria-hidden=\"true\" className=\"relative mx-auto -mt-2 h-40 w-full max-w-5xl\">\n          <div className=\"absolute top-1/2 left-1/2 w-[1010px] -translate-x-1/2 -translate-y-1/2 scale-y-[0.32] opacity-25\">\n            <ChalkRings rings={5} start={130} gap={70} className=\"w-full\" />\n          </div>\n          <span className=\"absolute bottom-6 left-1/2 -translate-x-1/2\"><Logo variant=\"mark\" blink height={110} label=\"TryNearby\" /></span>\n        </div>\n      )}\n      {children && <div className=\"mx-auto mt-10 w-full max-w-(--ds-layout-page) px-(--ds-layout-gutter)\">{children}</div>}\n    </section>\n  )\n}\n\nexport default Hero\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "chalk-rings",
+        "logo"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "Hero",
+            "file": "react/components/site/Hero.tsx",
+            "props": [
+              {
+                "name": "title",
+                "type": "string",
+                "required": true,
+                "description": "The headline's first line."
+              },
+              {
+                "name": "accent",
+                "type": "string",
+                "required": false,
+                "description": "Its second line, in orange."
+              },
+              {
+                "name": "lead",
+                "type": "string",
+                "required": false,
+                "description": "The line under the headline."
+              },
+              {
+                "name": "badge",
+                "type": "ReactNode",
+                "required": false,
+                "description": "A small line above the headline."
+              },
+              {
+                "name": "actions",
+                "type": "HeroAction[]",
+                "required": false,
+                "default": "[]"
+              },
+              {
+                "name": "pin",
+                "type": "boolean",
+                "required": false,
+                "default": "true",
+                "description": "The pin on its rings under the actions."
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Lead",
+          "label": "The lead",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "react/examples/hero/Lead.tsx",
+          "content": "import { Hero } from '@/react/components/site/Hero'\nimport { Stats } from '@/react/components/site/Stats'\n// The home page's lead as the site sets it, with its figures under the pin.\n\nexport default function Lead() {\n  return (\n    <Hero\n      badge=\"Backed by Acme Ventures\"\n      title=\"Word of mouth\"\n      accent=\"for local businesses.\"\n      lead=\"We help local restaurants get discovered by the people who live around them.\"\n      actions={[{ label: 'Start growing today', href: '#', arrow: true }, { label: 'Are you a creator?', href: '#' }]}\n    >\n      <Stats stats={[{ value: '200+', label: 'restaurants on TryNearby' }, { live: 4589, label: 'creator visits through TryNearby' }, { value: '600+', label: 'zip codes with local creators' }]} />\n    </Hero>\n  )\n}\n",
+          "registryDependencies": [
+            "button",
+            "chalk-rings",
+            "logo",
+            "stats"
+          ],
+          "dependencies": [
+            "lucide-react@0.479.0"
+          ]
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/site/hero.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { ArrowRight } from 'lucide'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport { icon } from '@/elements/lib/icon'\nimport '@/elements/components/ui/button'\nimport '@/elements/components/visuals/chalk-rings'\nimport '@/elements/components/visuals/logo'\nimport styles from 'virtual:tw'\n\n// Hero.tsx as <tn-hero>: a small line, the two-line headline (the second in orange), the lead line, two buttons, and the\n// blinking pin on flattened chalk rings. The default slot goes under it all (the stats).\nexport interface HeroAction { label: string; href: string; variant?: string; arrow?: boolean }\n\n/**\n * @summary The home page's lead: headline, lead line, actions and the pin on its rings.\n * @slot - Under the pin (the stats).\n * @slot badge - The small line above the headline, in place of `badge`.\n */\nexport class Hero extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"hero\"]'))\n\tstatic properties = { heading: {}, accent: {}, lead: {}, badge: {}, actions: { type: Array }, pin: { converter: { fromAttribute: (v: string | null) => v !== 'false' } } }\n\t/** The headline's first line (React's `title`). */\n\theading = ''\n\t/** Its second line, in orange. */\n\taccent?: string\n\t/** The line under the headline. */\n\tlead?: string\n\t/** A small line above the headline. */\n\tbadge?: string\n\t/** [{ label, href, variant, arrow }]. */\n\tactions: HeroAction[] = []\n\t/** The pin on its rings under the actions. */\n\tpin = true\n\n\trender() {\n\t\tconst actions = this.actions ?? []\n\t\tconst kids = this.hasSlot('')\n\t\tconst badge = this.badge || this.hasSlot('badge')\n\t\treturn html`<section data-ds=\"hero\" class=\"relative w-full overflow-hidden pt-16 pb-6\">\n\t\t\t<div class=\"mx-auto flex w-full max-w-(--ds-layout-page) flex-col items-center px-(--ds-layout-gutter) text-center\">\n\t\t\t\t${badge ? html`<p class=\"mb-4 type-ui text-fg-soft\"><slot name=\"badge\">${this.badge}</slot></p>` : nothing}\n\t\t\t\t<h1 class=\"flex flex-col type-display-fluid text-fg\"><span>${this.heading}</span>${this.accent ? html`<span class=\"text-fg-accent\">${this.accent}</span>` : nothing}</h1>\n\t\t\t\t${this.lead ? html`<p class=\"mt-6 max-w-(--ds-layout-measure) type-body text-balance text-fg-soft\">${this.lead}</p>` : nothing}\n\t\t\t\t${actions.length ? html`<div class=\"mt-8 flex flex-wrap justify-center gap-4\">${actions.map((a, i) => html`<tn-button href=${a.href} variant=${a.variant ?? (i === 0 ? 'primary' : 'lavender')}>${a.label}${a.arrow ? icon(ArrowRight, 'arrow-right', { size: 16, strokeWidth: 2.5, attrs: { 'aria-hidden': 'true' } }) : nothing}</tn-button>`)}</div>` : nothing}\n\t\t\t</div>\n\t\t\t${this.pin ? html`<div aria-hidden=\"true\" class=\"relative mx-auto -mt-2 h-40 w-full max-w-5xl\"><div class=\"absolute top-1/2 left-1/2 w-[1010px] -translate-x-1/2 -translate-y-1/2 scale-y-[0.32] opacity-25\"><tn-chalk-rings rings=\"5\" start=\"130\" gap=\"70\" class=\"w-full\"></tn-chalk-rings></div><span class=\"absolute bottom-6 left-1/2 -translate-x-1/2\"><tn-logo variant=\"mark\" blink height=\"110\" aria-label=\"TryNearby\"></tn-logo></span></div>` : nothing}\n\t\t\t${kids ? html`<div class=\"mx-auto mt-10 w-full max-w-(--ds-layout-page) px-(--ds-layout-gutter)\"><slot></slot></div>` : nothing}\n\t\t</section>`\n\t}\n}\n\ndefine('hero', Hero)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/hero.js",
+        "elements/button.js",
+        "elements/chalk-rings.js",
+        "elements/logo.js",
+        "elements/stats.js"
+      ],
+      "tag": "tn-hero",
+      "tags": [
+        "tn-hero"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "chalk-rings",
+        "logo"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "tn-hero",
+            "name": "Hero",
+            "module": "elements/hero.js",
+            "description": "The home page's lead: headline, lead line, actions and the pin on its rings.",
+            "attributes": [
+              {
+                "name": "heading",
+                "field": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The headline's first line (React's `title`)."
+              },
+              {
+                "name": "accent",
+                "field": "accent",
+                "type": "string | undefined",
+                "description": "Its second line, in orange."
+              },
+              {
+                "name": "lead",
+                "field": "lead",
+                "type": "string | undefined",
+                "description": "The line under the headline."
+              },
+              {
+                "name": "badge",
+                "field": "badge",
+                "type": "string | undefined",
+                "description": "A small line above the headline."
+              },
+              {
+                "name": "actions",
+                "field": "actions",
+                "type": "HeroAction[]",
+                "default": "[]",
+                "description": "[{ label, href, variant, arrow }]."
+              },
+              {
+                "name": "pin",
+                "field": "pin",
+                "type": "boolean",
+                "default": "true",
+                "description": "The pin on its rings under the actions."
+              }
+            ],
+            "properties": [
+              {
+                "name": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The headline's first line (React's `title`).",
+                "attribute": "heading"
+              },
+              {
+                "name": "accent",
+                "type": "string | undefined",
+                "description": "Its second line, in orange.",
+                "attribute": "accent"
+              },
+              {
+                "name": "lead",
+                "type": "string | undefined",
+                "description": "The line under the headline.",
+                "attribute": "lead"
+              },
+              {
+                "name": "badge",
+                "type": "string | undefined",
+                "description": "A small line above the headline.",
+                "attribute": "badge"
+              },
+              {
+                "name": "actions",
+                "type": "HeroAction[]",
+                "default": "[]",
+                "description": "[{ label, href, variant, arrow }].",
+                "attribute": "actions"
+              },
+              {
+                "name": "pin",
+                "type": "boolean",
+                "default": "true",
+                "description": "The pin on its rings under the actions.",
+                "attribute": "pin"
+              }
+            ],
+            "events": [],
+            "slots": [
+              {
+                "name": "",
+                "description": "Under the pin (the stats)."
+              },
+              {
+                "name": "badge",
+                "description": "The small line above the headline, in place of `badge`."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Lead",
+          "label": "The lead",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "elements/examples/hero/Lead.html",
+          "content": "<!-- The home page's lead as the site sets it, with its figures under the pin. -->\n<tn-hero\n  badge=\"Backed by Acme Ventures\"\n  heading=\"Word of mouth\"\n  accent=\"for local businesses.\"\n  lead=\"We help local restaurants get discovered by the people who live around them.\"\n  actions='[{\"label\":\"Start growing today\",\"href\":\"#\",\"arrow\":true},{\"label\":\"Are you a creator?\",\"href\":\"#\"}]'\n>\n  <tn-stats stats='[{\"value\":\"200+\",\"label\":\"restaurants on TryNearby\"},{\"live\":4589,\"label\":\"creator visits through TryNearby\"},{\"value\":\"600+\",\"label\":\"zip codes with local creators\"}]'></tn-stats>\n</tn-hero>\n"
+        }
+      ]
+    }
+  }
+}

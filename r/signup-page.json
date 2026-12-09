@@ -1,0 +1,207 @@
+{
+  "name": "signup-page",
+  "title": "Sign-up page",
+  "type": "registry:ui",
+  "group": "pages",
+  "description": "The sign-up page in two halves: the lockup, the title with its second line in orange, a white provider button, an or rule, email and a password with an eye, the dark submit, the log-in and terms lines; beside it a peach half with a short head, three lines after orange dashes and the owner waving from his door.",
+  "use_for": "Sign-up and log-in for owners or creators: change lib/pages/signup.ts and wire onSubmit.",
+  "never": [
+    "A third-party logo on the provider button: its name is the label",
+    "More than two fields before the account exists"
+  ],
+  "source": "The site's /signup: the 28px lockup, the title at 40 with an orange second line, the 48px fields and buttons, the 13px terms line, the peach half behind a hairline with ul.ticks and the owner-waving drawing.",
+  "body": "",
+  "requires": [
+    "button",
+    "illustration",
+    "logo"
+  ],
+  "dependencies": [
+    "lucide-react@0.479.0"
+  ],
+  "files": [
+    {
+      "path": "react/components/pages/SignupPage.tsx",
+      "content": "'use client'\nimport { useState, type FormEvent } from 'react'\nimport { Eye, EyeOff } from 'lucide-react'\nimport { artSrc } from '@/lib/art'\nimport { SIGNUP } from '@/lib/pages/signup'\nimport { Button } from '@/react/components/ui/Button'\nimport { Logo } from '@/react/components/visuals/Logo'\nimport { cn } from '@/react/lib/cn'\n\n// The sign-up page (the site's /signup): two halves. Left, on cream: the lockup, the title with its second line in\n// orange, a white provider button, an \"or\" rule, email and password (the eye shows the password), the dark submit\n// across, the log-in line and the terms. Right, on peach behind a hairline: a short head, three lines after orange\n// dashes, a rule and the owner waving from his door. On phones the right half goes. onSubmit gets the values.\nexport interface SignupPageProps {\n  onSubmit?: (values: { email: string; password: string }) => void\n  /** The provider button was pressed. */\n  onProvider?: () => void\n  artBase?: string\n  className?: string\n}\n\nconst FIELD = 'h-control-field w-full rounded-field border-0 bg-surface-raised px-4 type-input text-fg shadow-[inset_0_0_0_2px_var(--ds-color-ink)] outline-none transition-[box-shadow,background-color] duration-150 ease-out placeholder:text-fg-faint hover:not-focus:bg-surface-hover focus:shadow-[inset_0_0_0_2px_var(--ds-color-ink),var(--ds-shadow-field-focus)]'\nconst TICK = 'relative pl-6 type-body text-fg before:absolute before:top-[0.8em] before:left-0 before:h-0.5 before:w-3.5 before:bg-surface-accent'\n\nexport function SignupPage({ onSubmit, onProvider, artBase, className }: SignupPageProps) {\n  const s = SIGNUP\n  const [show, setShow] = useState(false)\n  const submit = (e: FormEvent<HTMLFormElement>) => {\n    e.preventDefault()\n    const f = new FormData(e.currentTarget)\n    onSubmit?.({ email: String(f.get('email') ?? ''), password: String(f.get('password') ?? '') })\n  }\n  return (\n    <div data-ds=\"signup-page\" className={cn('grid min-h-screen bg-surface text-fg md:grid-cols-2', className)}>\n      <main className=\"flex flex-col px-(--ds-layout-gutter) py-8 md:px-[11%]\">\n        <a href=\"/\" aria-label=\"Home\" className=\"flex\"><Logo height={28} /></a>\n        <div className=\"flex w-full max-w-100 flex-1 flex-col justify-center gap-6 py-12\">\n          <h1 className=\"flex flex-col type-display-s text-fg md:text-(length:--ds-text-heading-2)\"><span>{s.title}</span><span className=\"text-fg-accent\">{s.accent}</span></h1>\n          <Button variant=\"secondary\" size=\"form\" className=\"w-full\" onClick={onProvider}>{s.provider}</Button>\n          <p className=\"flex items-center gap-4 type-ui text-fg-soft before:h-px before:flex-1 before:bg-edge after:h-px after:flex-1 after:bg-edge\">or</p>\n          <form onSubmit={submit} className=\"flex flex-col gap-5\">\n            <label className=\"flex flex-col gap-2 type-ui-strong text-fg\">Email<input name=\"email\" type=\"email\" autoComplete=\"email\" required className={FIELD} /></label>\n            <div className=\"flex flex-col gap-2\">\n              <label htmlFor=\"ds-signup-password\" className=\"type-ui-strong text-fg\">Password</label>\n              <div className=\"relative\">\n                <input id=\"ds-signup-password\" name=\"password\" type={show ? 'text' : 'password'} autoComplete=\"new-password\" minLength={8} required className={cn(FIELD, 'pr-12')} />\n                <button type=\"button\" aria-label={show ? 'Hide password' : 'Show password'} aria-pressed={show} onClick={() => setShow(!show)} className=\"absolute inset-y-0 right-1 flex w-10 cursor-pointer items-center justify-center text-fg-soft transition-[color] duration-150 ease-out hover:text-fg\">{show ? <EyeOff aria-hidden=\"true\" size={18} strokeWidth={2} /> : <Eye aria-hidden=\"true\" size={18} strokeWidth={2} />}</button>\n              </div>\n              <p className=\"type-caption text-fg-soft\">{s.passwordHint}</p>\n            </div>\n            <Button type=\"submit\" size=\"form\" className=\"mt-4 w-full\">{s.submit}</Button>\n          </form>\n          <p className=\"text-center type-ui text-fg-soft\">{s.login.text} <a href={s.login.href} className=\"text-fg underline underline-offset-4\">{s.login.label}</a></p>\n          <p className=\"text-center type-caption text-fg-soft\">{s.terms.before} <a href={s.terms.terms.href} className=\"underline underline-offset-2\">{s.terms.terms.label}</a> and <a href={s.terms.privacy.href} className=\"underline underline-offset-2\">{s.terms.privacy.label}</a>.</p>\n        </div>\n        <p className=\"text-center type-ui text-fg-soft\">{s.backed}</p>\n      </main>\n      <aside className=\"flex flex-col gap-8 border-l border-edge bg-surface-peach/50 px-[10%] py-24 max-md:hidden\">\n        <h2 className=\"type-heading-3 text-fg md:text-(length:--ds-text-heading-2)\">{s.side.title}</h2>\n        <ul className=\"flex flex-col gap-2.5\">{s.side.points.map((p) => <li key={p} className={TICK}>{p}</li>)}</ul>\n        <hr className=\"border-edge\" />\n        <img src={artSrc(s.side.art, artBase)} alt=\"\" className=\"mx-auto mt-auto block h-auto w-full max-w-90\" />\n      </aside>\n    </div>\n  )\n}\n\nexport default SignupPage\n"
+    },
+    {
+      "path": "lib/pages/signup.ts",
+      "content": "// The sign-up page's content (the site's /signup), shared by both flavors.\nexport const SIGNUP = {\n\ttitle: 'Get local creators',\n\taccent: 'in every month.',\n\tprovider: 'Continue with Google',\n\tsubmit: 'Create account',\n\tpasswordHint: 'At least 8 characters.',\n\tlogin: { text: 'Already have an account?', label: 'Log in', href: '/login' },\n\tterms: { before: 'By continuing, you agree to the', terms: { label: 'Terms', href: '/terms' }, privacy: { label: 'Privacy Policy', href: '/privacy' } },\n\tbacked: 'Backed by Acme Ventures',\n\tside: { title: 'It starts at your door.', points: ['A few minutes to set up', '$399 a month per location', 'No contract, cancel any time'], art: 'owner-waving' },\n}\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Signup",
+      "label": "Sign up",
+      "center": false,
+      "half": false,
+      "bleed": true,
+      "path": "react/examples/signup-page/Signup.tsx",
+      "content": "import { SignupPage } from '@/react/components/pages/SignupPage'\n// The sign-up page for owners. Its content is lib/pages/signup.ts.\n\nexport default function Signup() {\n  return <SignupPage />\n}\n",
+      "requires": [
+        "button",
+        "illustration",
+        "logo"
+      ],
+      "packages": [
+        "lucide-react"
+      ]
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/pages/SignupPage.tsx",
+          "content": "'use client'\nimport { useState, type FormEvent } from 'react'\nimport { Eye, EyeOff } from 'lucide-react'\nimport { artSrc } from '@/lib/art'\nimport { SIGNUP } from '@/lib/pages/signup'\nimport { Button } from '@/react/components/ui/Button'\nimport { Logo } from '@/react/components/visuals/Logo'\nimport { cn } from '@/react/lib/cn'\n\n// The sign-up page (the site's /signup): two halves. Left, on cream: the lockup, the title with its second line in\n// orange, a white provider button, an \"or\" rule, email and password (the eye shows the password), the dark submit\n// across, the log-in line and the terms. Right, on peach behind a hairline: a short head, three lines after orange\n// dashes, a rule and the owner waving from his door. On phones the right half goes. onSubmit gets the values.\nexport interface SignupPageProps {\n  onSubmit?: (values: { email: string; password: string }) => void\n  /** The provider button was pressed. */\n  onProvider?: () => void\n  artBase?: string\n  className?: string\n}\n\nconst FIELD = 'h-control-field w-full rounded-field border-0 bg-surface-raised px-4 type-input text-fg shadow-[inset_0_0_0_2px_var(--ds-color-ink)] outline-none transition-[box-shadow,background-color] duration-150 ease-out placeholder:text-fg-faint hover:not-focus:bg-surface-hover focus:shadow-[inset_0_0_0_2px_var(--ds-color-ink),var(--ds-shadow-field-focus)]'\nconst TICK = 'relative pl-6 type-body text-fg before:absolute before:top-[0.8em] before:left-0 before:h-0.5 before:w-3.5 before:bg-surface-accent'\n\nexport function SignupPage({ onSubmit, onProvider, artBase, className }: SignupPageProps) {\n  const s = SIGNUP\n  const [show, setShow] = useState(false)\n  const submit = (e: FormEvent<HTMLFormElement>) => {\n    e.preventDefault()\n    const f = new FormData(e.currentTarget)\n    onSubmit?.({ email: String(f.get('email') ?? ''), password: String(f.get('password') ?? '') })\n  }\n  return (\n    <div data-ds=\"signup-page\" className={cn('grid min-h-screen bg-surface text-fg md:grid-cols-2', className)}>\n      <main className=\"flex flex-col px-(--ds-layout-gutter) py-8 md:px-[11%]\">\n        <a href=\"/\" aria-label=\"Home\" className=\"flex\"><Logo height={28} /></a>\n        <div className=\"flex w-full max-w-100 flex-1 flex-col justify-center gap-6 py-12\">\n          <h1 className=\"flex flex-col type-display-s text-fg md:text-(length:--ds-text-heading-2)\"><span>{s.title}</span><span className=\"text-fg-accent\">{s.accent}</span></h1>\n          <Button variant=\"secondary\" size=\"form\" className=\"w-full\" onClick={onProvider}>{s.provider}</Button>\n          <p className=\"flex items-center gap-4 type-ui text-fg-soft before:h-px before:flex-1 before:bg-edge after:h-px after:flex-1 after:bg-edge\">or</p>\n          <form onSubmit={submit} className=\"flex flex-col gap-5\">\n            <label className=\"flex flex-col gap-2 type-ui-strong text-fg\">Email<input name=\"email\" type=\"email\" autoComplete=\"email\" required className={FIELD} /></label>\n            <div className=\"flex flex-col gap-2\">\n              <label htmlFor=\"ds-signup-password\" className=\"type-ui-strong text-fg\">Password</label>\n              <div className=\"relative\">\n                <input id=\"ds-signup-password\" name=\"password\" type={show ? 'text' : 'password'} autoComplete=\"new-password\" minLength={8} required className={cn(FIELD, 'pr-12')} />\n                <button type=\"button\" aria-label={show ? 'Hide password' : 'Show password'} aria-pressed={show} onClick={() => setShow(!show)} className=\"absolute inset-y-0 right-1 flex w-10 cursor-pointer items-center justify-center text-fg-soft transition-[color] duration-150 ease-out hover:text-fg\">{show ? <EyeOff aria-hidden=\"true\" size={18} strokeWidth={2} /> : <Eye aria-hidden=\"true\" size={18} strokeWidth={2} />}</button>\n              </div>\n              <p className=\"type-caption text-fg-soft\">{s.passwordHint}</p>\n            </div>\n            <Button type=\"submit\" size=\"form\" className=\"mt-4 w-full\">{s.submit}</Button>\n          </form>\n          <p className=\"text-center type-ui text-fg-soft\">{s.login.text} <a href={s.login.href} className=\"text-fg underline underline-offset-4\">{s.login.label}</a></p>\n          <p className=\"text-center type-caption text-fg-soft\">{s.terms.before} <a href={s.terms.terms.href} className=\"underline underline-offset-2\">{s.terms.terms.label}</a> and <a href={s.terms.privacy.href} className=\"underline underline-offset-2\">{s.terms.privacy.label}</a>.</p>\n        </div>\n        <p className=\"text-center type-ui text-fg-soft\">{s.backed}</p>\n      </main>\n      <aside className=\"flex flex-col gap-8 border-l border-edge bg-surface-peach/50 px-[10%] py-24 max-md:hidden\">\n        <h2 className=\"type-heading-3 text-fg md:text-(length:--ds-text-heading-2)\">{s.side.title}</h2>\n        <ul className=\"flex flex-col gap-2.5\">{s.side.points.map((p) => <li key={p} className={TICK}>{p}</li>)}</ul>\n        <hr className=\"border-edge\" />\n        <img src={artSrc(s.side.art, artBase)} alt=\"\" className=\"mx-auto mt-auto block h-auto w-full max-w-90\" />\n      </aside>\n    </div>\n  )\n}\n\nexport default SignupPage\n"
+        },
+        {
+          "path": "lib/pages/signup.ts",
+          "content": "// The sign-up page's content (the site's /signup), shared by both flavors.\nexport const SIGNUP = {\n\ttitle: 'Get local creators',\n\taccent: 'in every month.',\n\tprovider: 'Continue with Google',\n\tsubmit: 'Create account',\n\tpasswordHint: 'At least 8 characters.',\n\tlogin: { text: 'Already have an account?', label: 'Log in', href: '/login' },\n\tterms: { before: 'By continuing, you agree to the', terms: { label: 'Terms', href: '/terms' }, privacy: { label: 'Privacy Policy', href: '/privacy' } },\n\tbacked: 'Backed by Acme Ventures',\n\tside: { title: 'It starts at your door.', points: ['A few minutes to set up', '$399 a month per location', 'No contract, cancel any time'], art: 'owner-waving' },\n}\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "illustration",
+        "logo"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "SignupPage",
+            "file": "react/components/pages/SignupPage.tsx",
+            "props": [
+              {
+                "name": "onSubmit",
+                "type": "(values: { email: string; password: string }) => void",
+                "required": false
+              },
+              {
+                "name": "onProvider",
+                "type": "() => void",
+                "required": false,
+                "description": "The provider button was pressed."
+              },
+              {
+                "name": "artBase",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Signup",
+          "label": "Sign up",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "react/examples/signup-page/Signup.tsx",
+          "content": "import { SignupPage } from '@/react/components/pages/SignupPage'\n// The sign-up page for owners. Its content is lib/pages/signup.ts.\n\nexport default function Signup() {\n  return <SignupPage />\n}\n",
+          "registryDependencies": [
+            "button",
+            "illustration",
+            "logo"
+          ],
+          "dependencies": [
+            "lucide-react@0.479.0"
+          ]
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/pages/signup-page.ts",
+          "content": "import { html } from 'lit'\nimport { Eye, EyeOff } from 'lucide'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport { icon } from '@/elements/lib/icon'\nimport { artSrc } from '@/lib/art'\nimport { SIGNUP } from '@/lib/pages/signup'\nimport '@/elements/components/ui/button'\nimport '@/elements/components/visuals/logo'\nimport styles from 'virtual:tw'\n\n// SignupPage.tsx as <tn-signup-page>: the title, a provider button, email and password and the dark submit beside a\n// peach half with three lines and a drawing.\nconst FIELD = 'h-control-field w-full rounded-field border-0 bg-surface-raised px-4 type-input text-fg shadow-[inset_0_0_0_2px_var(--ds-color-ink)] outline-none transition-[box-shadow,background-color] duration-150 ease-out placeholder:text-fg-faint hover:not-focus:bg-surface-hover focus:shadow-[inset_0_0_0_2px_var(--ds-color-ink),var(--ds-shadow-field-focus)]'\nconst TICK = 'relative pl-6 type-body text-fg before:absolute before:top-[0.8em] before:left-0 before:h-0.5 before:w-3.5 before:bg-surface-accent'\n\n/**\n * @summary The sign-up page: a short form beside a peach half.\n * @fires submit - detail is { email, password }.\n * @fires provider - The provider button was pressed.\n */\nexport class SignupPage extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"signup-page\"]'))\n\tstatic properties = { artBase: { attribute: 'art-base' }, show: { state: true } }\n\tartBase?: string\n\tprivate show = false\n\n\tprivate submit(e: Event) {\n\t\te.preventDefault()\n\t\tconst f = new FormData(e.currentTarget as HTMLFormElement)\n\t\tthis.emit('submit', { email: String(f.get('email') ?? ''), password: String(f.get('password') ?? '') })\n\t}\n\n\trender() {\n\t\tconst s = SIGNUP\n\t\treturn html`<div data-ds=\"signup-page\" class=\"grid min-h-screen bg-surface text-fg md:grid-cols-2\">\n\t\t\t<main class=\"flex flex-col px-(--ds-layout-gutter) py-8 md:px-[11%]\">\n\t\t\t\t<a href=\"/\" aria-label=\"Home\" class=\"flex\"><tn-logo height=\"28\"></tn-logo></a>\n\t\t\t\t<div class=\"flex w-full max-w-100 flex-1 flex-col justify-center gap-6 py-12\">\n\t\t\t\t\t<h1 class=\"flex flex-col type-display-s text-fg md:text-(length:--ds-text-heading-2)\"><span>${s.title}</span><span class=\"text-fg-accent\">${s.accent}</span></h1>\n\t\t\t\t\t<tn-button variant=\"secondary\" size=\"form\" class=\"w-full\" @click=${() => this.emit('provider')}>${s.provider}</tn-button>\n\t\t\t\t\t<p class=\"flex items-center gap-4 type-ui text-fg-soft before:h-px before:flex-1 before:bg-edge after:h-px after:flex-1 after:bg-edge\">or</p>\n\t\t\t\t\t<form @submit=${this.submit} class=\"flex flex-col gap-5\">\n\t\t\t\t\t\t<label class=\"flex flex-col gap-2 type-ui-strong text-fg\">Email<input name=\"email\" type=\"email\" autocomplete=\"email\" required class=${FIELD}></label>\n\t\t\t\t\t\t<div class=\"flex flex-col gap-2\">\n\t\t\t\t\t\t\t<label for=\"ds-signup-password\" class=\"type-ui-strong text-fg\">Password</label>\n\t\t\t\t\t\t\t<div class=\"relative\"><input id=\"ds-signup-password\" name=\"password\" type=${this.show ? 'text' : 'password'} autocomplete=\"new-password\" minlength=\"8\" required class=${`${FIELD} pr-12`}><button type=\"button\" aria-label=${this.show ? 'Hide password' : 'Show password'} aria-pressed=${String(this.show)} @click=${() => (this.show = !this.show)} class=\"absolute inset-y-0 right-1 flex w-10 cursor-pointer items-center justify-center text-fg-soft transition-[color] duration-150 ease-out hover:text-fg\">${this.show ? icon(EyeOff, 'eye-off', { size: 18, attrs: { 'aria-hidden': 'true' } }) : icon(Eye, 'eye', { size: 18, attrs: { 'aria-hidden': 'true' } })}</button></div>\n\t\t\t\t\t\t\t<p class=\"type-caption text-fg-soft\">${s.passwordHint}</p>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<tn-button type=\"submit\" size=\"form\" class=\"mt-4 w-full\">${s.submit}</tn-button>\n\t\t\t\t\t</form>\n\t\t\t\t\t<p class=\"text-center type-ui text-fg-soft\">${s.login.text} <a href=${s.login.href} class=\"text-fg underline underline-offset-4\">${s.login.label}</a></p>\n\t\t\t\t\t<p class=\"text-center type-caption text-fg-soft\">${s.terms.before} <a href=${s.terms.terms.href} class=\"underline underline-offset-2\">${s.terms.terms.label}</a> and <a href=${s.terms.privacy.href} class=\"underline underline-offset-2\">${s.terms.privacy.label}</a>.</p>\n\t\t\t\t</div>\n\t\t\t\t<p class=\"text-center type-ui text-fg-soft\">${s.backed}</p>\n\t\t\t</main>\n\t\t\t<aside class=\"flex flex-col gap-8 border-l border-edge bg-surface-peach/50 px-[10%] py-24 max-md:hidden\">\n\t\t\t\t<h2 class=\"type-heading-3 text-fg md:text-(length:--ds-text-heading-2)\">${s.side.title}</h2>\n\t\t\t\t<ul class=\"flex flex-col gap-2.5\">${s.side.points.map((p) => html`<li class=${TICK}>${p}</li>`)}</ul>\n\t\t\t\t<hr class=\"border-edge\">\n\t\t\t\t<img src=${artSrc(s.side.art, this.artBase)} alt=\"\" class=\"mx-auto mt-auto block h-auto w-full max-w-90\">\n\t\t\t</aside>\n\t\t</div>`\n\t}\n}\n\ndefine('signup-page', SignupPage)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/signup-page.js",
+        "elements/button.js",
+        "elements/logo.js"
+      ],
+      "tag": "tn-signup-page",
+      "tags": [
+        "tn-signup-page"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "logo"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "tn-signup-page",
+            "name": "SignupPage",
+            "module": "elements/signup-page.js",
+            "description": "The sign-up page: a short form beside a peach half.",
+            "attributes": [
+              {
+                "name": "art-base",
+                "field": "artBase",
+                "type": "string | undefined"
+              },
+              {
+                "name": "show",
+                "field": "show",
+                "type": "boolean",
+                "default": "false"
+              }
+            ],
+            "properties": [
+              {
+                "name": "artBase",
+                "type": "string | undefined",
+                "attribute": "art-base"
+              }
+            ],
+            "events": [
+              {
+                "name": "submit",
+                "description": "detail is { email, password }."
+              },
+              {
+                "name": "provider",
+                "description": "The provider button was pressed."
+              }
+            ],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Signup",
+          "label": "Sign up",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "elements/examples/signup-page/Signup.html",
+          "content": "<!-- The sign-up page for owners. Its content is lib/pages/signup.ts. -->\n<tn-signup-page></tn-signup-page>\n"
+        }
+      ]
+    }
+  }
+}

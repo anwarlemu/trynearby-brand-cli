@@ -1,0 +1,195 @@
+{
+  "name": "flip-counter",
+  "title": "Flip counter",
+  "type": "registry:ui",
+  "group": "visuals",
+  "description": "A number on split-flap tiles: each digit on a peach tile in a drawn ink outline with a hairline across its middle. When the number changes, the digits that changed flip over; a suffix follows in orange.",
+  "use_for": "A live count that grows (creator visits, votes so far), once per page, beside its label.",
+  "never": [
+    "Every stat on tiles: the others are plain figures",
+    "Flipping without a change, or on a loop",
+    "Decimals or currency on the tiles"
+  ],
+  "source": "The hero's live counter (components/Counter.tsx; styles: .tile 36 by 48, peach, 2px ink, the small drawn corner, a 2px shadow, a line-strong hairline at the middle; .flap-fall 220ms and .flap-land 380ms with an overshoot to -8deg).",
+  "body": "",
+  "requires": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/visuals/FlipCounter.tsx",
+      "content": "'use client'\nimport { useEffect, useRef, useState } from 'react'\nimport { cn } from '@/react/lib/cn'\n\n// The site's live counter (components/Counter.tsx, the hero's \"creator visits\"): each digit on its own peach tile in a\n// 2px ink outline with the small drawn corner and a 2px shadow, a hairline across its middle like a split-flap board.\n// When the number changes, each digit that changed flips: the old top half falls away in 220ms and the new bottom half\n// lands with a little overshoot in 380ms. With reduced motion the digits change in place. Commas sit between the tiles;\n// a suffix (\"+\") follows in orange. Screen readers hear the number once, not the tiles.\nexport interface FlipCounterProps {\n  /** The number. */\n  value: number\n  /** After the number, in orange (\"+\"). */\n  suffix?: string\n  /** Group thousands with commas. */\n  group?: boolean\n  className?: string\n}\n\nconst TILE = 'relative block h-12 w-9 overflow-hidden rounded-ds-sm border-2 border-edge-strong bg-surface-peach text-center shadow-ds-tile [perspective:160px] after:absolute after:inset-x-0 after:top-1/2 after:z-1 after:h-px after:bg-edge-surface'\n\nexport function FlipCounter({ value, suffix, group = true, className }: FlipCounterProps) {\n  const text = group ? Math.round(value).toLocaleString('en-US') : String(Math.round(value))\n  const prev = useRef(text)\n  const [from, setFrom] = useState(text)\n  useEffect(() => {\n    setFrom(prev.current)\n    prev.current = text\n  }, [text])\n  const old = from.padStart(text.length, ' ')\n  return (\n    <span data-ds=\"flip-counter\" className={cn('inline-flex items-end type-figure text-fg tabular-nums', className)}>\n      <style href=\"ds-flip-counter\" precedence=\"ds\">{css}</style>\n      <span className=\"sr-only\">{text}{suffix}</span>\n      <span aria-hidden=\"true\" className=\"inline-flex items-end gap-1\">\n        {[...text].map((ch, i) => {\n          if (ch === ',') return <span key={i} className=\"-mx-0.5 block\">,</span>\n          const was = old[i] ?? ch\n          const flip = was !== ch\n          return (\n            <span key={`${i}-${ch}-${was}`} className={TILE}>\n              <span className=\"absolute inset-0 leading-11\">{ch}</span>\n              {flip && <span className=\"ds-flap-fall absolute inset-0 bg-surface-peach leading-11 [clip-path:inset(0_0_50%)]\">{was}</span>}\n              {flip && <span className=\"ds-flap-land absolute inset-0 bg-surface-peach leading-11 [clip-path:inset(50%_0_0)]\">{ch}</span>}\n            </span>\n          )\n        })}\n        {suffix && <span className=\"block text-fg-accent\">{suffix}</span>}\n      </span>\n    </span>\n  )\n}\n\nexport default FlipCounter\n\nconst css = `\n@media (prefers-reduced-motion: no-preference) {\n  .ds-flap-fall { transform-origin: 50%; backface-visibility: hidden; animation: ds-flap-fall var(--ds-duration-glide) var(--ds-easing-in-out) both; }\n  .ds-flap-land { transform-origin: 50%; backface-visibility: hidden; animation: ds-flap-land var(--ds-duration-land) var(--ds-easing-out) var(--ds-duration-glide) both; }\n}\n@media (prefers-reduced-motion: reduce) { .ds-flap-fall, .ds-flap-land { display: none; } }\n@keyframes ds-flap-fall { from { transform: rotateX(0); } to { transform: rotateX(-90deg); filter: brightness(0.8); } }\n@keyframes ds-flap-land { from { transform: rotateX(90deg); filter: brightness(0.8); } 70% { transform: rotateX(-8deg); filter: none; } to { transform: rotateX(0); } }\n`\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Live",
+      "label": "Live counter",
+      "center": true,
+      "half": false,
+      "path": "react/examples/flip-counter/Live.tsx",
+      "content": "'use client'\nimport { useState } from 'react'\nimport { FlipCounter } from '@/react/components/visuals/FlipCounter'\nimport { Button } from '@/react/components/ui/Button'\n// The hero's live counter. Press the button: the digits that change flip over.\n\nexport default function Live() {\n  const [n, setN] = useState(4589)\n  return (\n    <div className=\"flex flex-col items-center gap-6\">\n      <FlipCounter value={n} />\n      <Button variant=\"secondary\" size=\"sm\" onClick={() => setN(n + 1)}>Add a visit</Button>\n    </div>\n  )\n}\n",
+      "requires": [
+        "button"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/visuals/FlipCounter.tsx",
+          "content": "'use client'\nimport { useEffect, useRef, useState } from 'react'\nimport { cn } from '@/react/lib/cn'\n\n// The site's live counter (components/Counter.tsx, the hero's \"creator visits\"): each digit on its own peach tile in a\n// 2px ink outline with the small drawn corner and a 2px shadow, a hairline across its middle like a split-flap board.\n// When the number changes, each digit that changed flips: the old top half falls away in 220ms and the new bottom half\n// lands with a little overshoot in 380ms. With reduced motion the digits change in place. Commas sit between the tiles;\n// a suffix (\"+\") follows in orange. Screen readers hear the number once, not the tiles.\nexport interface FlipCounterProps {\n  /** The number. */\n  value: number\n  /** After the number, in orange (\"+\"). */\n  suffix?: string\n  /** Group thousands with commas. */\n  group?: boolean\n  className?: string\n}\n\nconst TILE = 'relative block h-12 w-9 overflow-hidden rounded-ds-sm border-2 border-edge-strong bg-surface-peach text-center shadow-ds-tile [perspective:160px] after:absolute after:inset-x-0 after:top-1/2 after:z-1 after:h-px after:bg-edge-surface'\n\nexport function FlipCounter({ value, suffix, group = true, className }: FlipCounterProps) {\n  const text = group ? Math.round(value).toLocaleString('en-US') : String(Math.round(value))\n  const prev = useRef(text)\n  const [from, setFrom] = useState(text)\n  useEffect(() => {\n    setFrom(prev.current)\n    prev.current = text\n  }, [text])\n  const old = from.padStart(text.length, ' ')\n  return (\n    <span data-ds=\"flip-counter\" className={cn('inline-flex items-end type-figure text-fg tabular-nums', className)}>\n      <style href=\"ds-flip-counter\" precedence=\"ds\">{css}</style>\n      <span className=\"sr-only\">{text}{suffix}</span>\n      <span aria-hidden=\"true\" className=\"inline-flex items-end gap-1\">\n        {[...text].map((ch, i) => {\n          if (ch === ',') return <span key={i} className=\"-mx-0.5 block\">,</span>\n          const was = old[i] ?? ch\n          const flip = was !== ch\n          return (\n            <span key={`${i}-${ch}-${was}`} className={TILE}>\n              <span className=\"absolute inset-0 leading-11\">{ch}</span>\n              {flip && <span className=\"ds-flap-fall absolute inset-0 bg-surface-peach leading-11 [clip-path:inset(0_0_50%)]\">{was}</span>}\n              {flip && <span className=\"ds-flap-land absolute inset-0 bg-surface-peach leading-11 [clip-path:inset(50%_0_0)]\">{ch}</span>}\n            </span>\n          )\n        })}\n        {suffix && <span className=\"block text-fg-accent\">{suffix}</span>}\n      </span>\n    </span>\n  )\n}\n\nexport default FlipCounter\n\nconst css = `\n@media (prefers-reduced-motion: no-preference) {\n  .ds-flap-fall { transform-origin: 50%; backface-visibility: hidden; animation: ds-flap-fall var(--ds-duration-glide) var(--ds-easing-in-out) both; }\n  .ds-flap-land { transform-origin: 50%; backface-visibility: hidden; animation: ds-flap-land var(--ds-duration-land) var(--ds-easing-out) var(--ds-duration-glide) both; }\n}\n@media (prefers-reduced-motion: reduce) { .ds-flap-fall, .ds-flap-land { display: none; } }\n@keyframes ds-flap-fall { from { transform: rotateX(0); } to { transform: rotateX(-90deg); filter: brightness(0.8); } }\n@keyframes ds-flap-land { from { transform: rotateX(90deg); filter: brightness(0.8); } 70% { transform: rotateX(-8deg); filter: none; } to { transform: rotateX(0); } }\n`\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "FlipCounter",
+            "file": "react/components/visuals/FlipCounter.tsx",
+            "props": [
+              {
+                "name": "value",
+                "type": "number",
+                "required": true,
+                "description": "The number."
+              },
+              {
+                "name": "suffix",
+                "type": "string",
+                "required": false,
+                "description": "After the number, in orange (\"+\")."
+              },
+              {
+                "name": "group",
+                "type": "boolean",
+                "required": false,
+                "default": "true",
+                "description": "Group thousands with commas."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Live",
+          "label": "Live counter",
+          "center": true,
+          "half": false,
+          "path": "react/examples/flip-counter/Live.tsx",
+          "content": "'use client'\nimport { useState } from 'react'\nimport { FlipCounter } from '@/react/components/visuals/FlipCounter'\nimport { Button } from '@/react/components/ui/Button'\n// The hero's live counter. Press the button: the digits that change flip over.\n\nexport default function Live() {\n  const [n, setN] = useState(4589)\n  return (\n    <div className=\"flex flex-col items-center gap-6\">\n      <FlipCounter value={n} />\n      <Button variant=\"secondary\" size=\"sm\" onClick={() => setN(n + 1)}>Add a visit</Button>\n    </div>\n  )\n}\n",
+          "registryDependencies": [
+            "button"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/visuals/flip-counter.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\n// FlipCounter.tsx as <tn-flip-counter>: each digit on a peach tile; a changed digit flips when the value changes.\nconst TILE = 'relative block h-12 w-9 overflow-hidden rounded-ds-sm border-2 border-edge-strong bg-surface-peach text-center shadow-ds-tile [perspective:160px] after:absolute after:inset-x-0 after:top-1/2 after:z-1 after:h-px after:bg-edge-surface'\n\n/**\n * @summary A number on split-flap tiles that flip when it changes.\n */\nexport class FlipCounter extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"flip-counter\"]'))\n\tstatic properties = { value: { type: Number }, suffix: {}, group: { converter: { fromAttribute: (v: string | null) => v !== 'false' } } }\n\t/** The number. */\n\tvalue = 0\n\t/** After the number, in orange. */\n\tsuffix?: string\n\t/** Group thousands with commas. */\n\tgroup = true\n\tprivate from?: string\n\tprivate shown?: string\n\n\twillUpdate(changed: Map<string, unknown>) {\n\t\tif (changed.has('value') || changed.has('group')) {\n\t\t\tconst text = this.text()\n\t\t\tthis.from = this.shown ?? text\n\t\t\tthis.shown = text\n\t\t}\n\t}\n\tprivate text() {\n\t\treturn this.group ? Math.round(this.value).toLocaleString('en-US') : String(Math.round(this.value))\n\t}\n\n\trender() {\n\t\tconst text = this.text()\n\t\tconst old = (this.from ?? text).padStart(text.length, ' ')\n\t\treturn html`<span data-ds=\"flip-counter\" class=\"inline-flex items-end type-figure text-fg tabular-nums\"><span class=\"sr-only\">${text}${this.suffix ?? ''}</span><span aria-hidden=\"true\" class=\"inline-flex items-end gap-1\">${[...text].map((ch, i) => {\n\t\t\tif (ch === ',') return html`<span class=\"-mx-0.5 block\">,</span>`\n\t\t\tconst was = old[i] ?? ch\n\t\t\tconst flip = was !== ch\n\t\t\treturn html`<span class=${TILE}><span class=\"absolute inset-0 leading-11\">${ch}</span>${flip ? html`<span class=\"ds-flap-fall absolute inset-0 bg-surface-peach leading-11 [clip-path:inset(0_0_50%)]\">${was}</span><span class=\"ds-flap-land absolute inset-0 bg-surface-peach leading-11 [clip-path:inset(50%_0_0)]\">${ch}</span>` : nothing}</span>`\n\t\t})}${this.suffix ? html`<span class=\"block text-fg-accent\">${this.suffix}</span>` : nothing}</span></span>`\n\t}\n}\n\ndefine('flip-counter', FlipCounter)\n"
+        },
+        {
+          "path": "elements/components/visuals/flip-counter.css",
+          "content": "/* FlipCounter.tsx's flaps, as they are. */\n@media (prefers-reduced-motion: no-preference) {\n  .ds-flap-fall { transform-origin: 50%; backface-visibility: hidden; animation: ds-flap-fall var(--ds-duration-glide) var(--ds-easing-in-out) both; }\n  .ds-flap-land { transform-origin: 50%; backface-visibility: hidden; animation: ds-flap-land var(--ds-duration-land) var(--ds-easing-out) var(--ds-duration-glide) both; }\n}\n@media (prefers-reduced-motion: reduce) { .ds-flap-fall, .ds-flap-land { display: none; } }\n@keyframes ds-flap-fall { from { transform: rotateX(0); } to { transform: rotateX(-90deg); filter: brightness(0.8); } }\n@keyframes ds-flap-land { from { transform: rotateX(90deg); filter: brightness(0.8); } 70% { transform: rotateX(-8deg); filter: none; } to { transform: rotateX(0); } }\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/flip-counter.js",
+        "elements/button.js"
+      ],
+      "tag": "tn-flip-counter",
+      "tags": [
+        "tn-flip-counter"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "tn-flip-counter",
+            "name": "FlipCounter",
+            "module": "elements/flip-counter.js",
+            "description": "A number on split-flap tiles that flip when it changes.",
+            "attributes": [
+              {
+                "name": "value",
+                "field": "value",
+                "type": "number",
+                "default": "0",
+                "description": "The number."
+              },
+              {
+                "name": "suffix",
+                "field": "suffix",
+                "type": "string | undefined",
+                "description": "After the number, in orange."
+              },
+              {
+                "name": "group",
+                "field": "group",
+                "type": "boolean",
+                "default": "true",
+                "description": "Group thousands with commas."
+              }
+            ],
+            "properties": [
+              {
+                "name": "value",
+                "type": "number",
+                "default": "0",
+                "description": "The number.",
+                "attribute": "value"
+              },
+              {
+                "name": "suffix",
+                "type": "string | undefined",
+                "description": "After the number, in orange.",
+                "attribute": "suffix"
+              },
+              {
+                "name": "group",
+                "type": "boolean",
+                "default": "true",
+                "description": "Group thousands with commas.",
+                "attribute": "group"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Live",
+          "label": "Live counter",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/flip-counter/Live.html",
+          "content": "<!-- The hero's live counter. Press the button: the digits that change flip over. -->\n<div class=\"flex flex-col items-center gap-6\">\n  <tn-flip-counter id=\"visits\" value=\"4589\"></tn-flip-counter>\n  <tn-button id=\"add-visit\" variant=\"secondary\" size=\"sm\">Add a visit</tn-button>\n</div>\n<script type=\"module\">\n  const counter = document.getElementById('visits')\n  document.getElementById('add-visit').addEventListener('click', () => { counter.value = counter.value + 1 })\n</script>\n"
+        }
+      ]
+    }
+  }
+}

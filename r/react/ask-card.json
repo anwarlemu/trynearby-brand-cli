@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ask-card",
+  "type": "registry:ui",
+  "title": "Ask card",
+  "description": "A contact card: lavender in a drawn ink outline and shadow, a title and a line of copy beside a short form (name and email side by side, a message, the orange submit across). Fields are white in an ink ring; focused, an orange slab drops under them.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://trynearby-ds.agencidev.com/r/react/button.json",
+    "https://trynearby-ds.agencidev.com/r/react/illustration.json"
+  ],
+  "files": [
+    {
+      "path": "components/site/AskCard.tsx",
+      "type": "registry:ui",
+      "content": "'use client'\nimport type { FormEvent } from 'react'\nimport { artSrc } from '@/lib/art'\nimport { Button } from '@/components/ui/Button'\nimport { cn } from '@/lib/cn'\n\n// \"Still have a question?\" (the home page's .ask): a lavender card in a 2px ink outline with the wide drawn corner and a\n// 6px ink shadow. Left: a drawing, the title at the section size and a line of copy. Right: name and email side by side,\n// a message, and the orange submit across the full width. Fields are white with a 2px ink ring and an 8px corner; under\n// the pointer they turn cream; focused, an orange slab drops under them. onSubmit gets the values; the page sends them.\nexport interface AskCardProps {\n  title?: string\n  text?: string\n  /** A drawing above the title (brand/art name). */\n  art?: string\n  submitLabel?: string\n  onSubmit?: (values: { name: string; email: string; message: string }) => void\n  artBase?: string\n  className?: string\n}\n\nconst FIELD = 'h-control-field w-full rounded-field border-0 bg-surface-raised px-4 type-input text-fg shadow-[inset_0_0_0_2px_var(--ds-color-ink)] outline-none transition-[box-shadow,background-color] duration-150 ease-out placeholder:text-fg-faint hover:not-focus:bg-surface-hover focus:shadow-[inset_0_0_0_2px_var(--ds-color-ink),var(--ds-shadow-field-focus)]'\n\nexport function AskCard({ title = 'Still have a question?', text, art, submitLabel = 'Send message', onSubmit, artBase, className }: AskCardProps) {\n  const submit = (e: FormEvent<HTMLFormElement>) => {\n    e.preventDefault()\n    const f = new FormData(e.currentTarget)\n    onSubmit?.({ name: String(f.get('name') ?? ''), email: String(f.get('email') ?? ''), message: String(f.get('message') ?? '') })\n  }\n  return (\n    <section data-ds=\"ask-card\" className={cn('grid w-full items-center gap-10 rounded-container border-2 border-edge-strong bg-surface-lavender p-14 shadow-ds-panel max-md:p-6 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]', className)}>\n      <div className=\"flex flex-col items-start gap-6\">\n        {art && <img src={artSrc(art, artBase)} alt=\"\" className=\"block h-24 w-auto\" />}\n        <h2 className=\"type-section text-fg\">{title}</h2>\n        {text && <p className=\"max-w-88 type-body text-fg\">{text}</p>}\n      </div>\n      <form onSubmit={submit} className=\"flex flex-col gap-4\">\n        <div className=\"grid gap-3 sm:grid-cols-2\">\n          <label className=\"flex flex-col gap-2 type-ui-strong text-fg\">Name<input name=\"name\" autoComplete=\"name\" placeholder=\"Your name\" className={FIELD} /></label>\n          <label className=\"flex flex-col gap-2 type-ui-strong text-fg\">Email<input name=\"email\" type=\"email\" autoComplete=\"email\" placeholder=\"you@acme.com\" className={FIELD} /></label>\n        </div>\n        <label className=\"flex flex-col gap-2 type-ui-strong text-fg\">Message<textarea name=\"message\" rows={4} placeholder=\"How can we help you?\" className={cn(FIELD, 'h-auto resize-y py-3')} /></label>\n        <Button type=\"submit\" variant=\"accent\" size=\"form\" className=\"mt-2 w-full\">{submitLabel}</Button>\n      </form>\n    </section>\n  )\n}\n\nexport default AskCard\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

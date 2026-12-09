@@ -1,0 +1,1949 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "trynearby-react",
+  "homepage": "https://trynearby-ds.agencidev.com",
+  "items": [
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "A stack of disclosures: hairlines between the rows, a Parkinsans question, a soft answer that opens in place and a chevron that turns. One open at a time, or several.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Accordion.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/AccordionItem.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useAccordion.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert dialog",
+      "description": "A question that needs an answer before anything else: a white panel in a 2px ink outline with the drawn corner and a 6px ink shadow over a dimmed page, a Parkinsans title, one line saying what happens, Cancel and the action (red for what removes something).",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/AlertDialog.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A note or a problem in a white box with a 2px ink outline, the drawn corner and a 4px ink shadow: a Lucide icon, the subject in Parkinsans, a soft line under it and the button that goes with it. Red words for what broke.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Alert.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "ask-card",
+      "type": "registry:ui",
+      "title": "Ask card",
+      "description": "A contact card: lavender in a drawn ink outline and shadow, a title and a line of copy beside a short form (name and email side by side, a message, the orange submit across). Fields are white in an ink ring; focused, an orange slab drops under them.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json",
+        "https://trynearby-ds.agencidev.com/r/react/illustration.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/AskCard.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect ratio",
+      "description": "A box that keeps its shape as it grows: a 1:1 post, a 4:5 story, a 16:9 slide. It draws nothing itself; the drawn outline and a fill are classes on it.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/AspectRatio.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Who something belongs to, in a circle with a 2px ink ring: a picture cropped round, or the name's initial in Parkinsans on peach. Three sizes.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Avatar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A short label as the site's pills: Parkinsans in a 2px ink outline with round ends and a small ink shadow, in peach, lavender, white or a red wash; a solid ink pill for a saving. A dot in an ink ring can lead it, orange when live.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Badge.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "A one-line ask in a peach or lavender card with a drawn ink outline and shadow: a drawing, a Parkinsans title over a soft line, and two small buttons (the dark one with an arrow, then a white one).",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json",
+        "https://trynearby-ds.agencidev.com/r/react/illustration.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/Banner.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Where you are: each step back a soft link that turns ink under the pointer, a small chevron between, the page itself in ink.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Breadcrumb.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button group",
+      "description": "Buttons that belong together, joined into one drawn block: the outline and shadow around the whole, the drawn corner on the outer corners only and the ink outline as the seam between them.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/ButtonGroup.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "The site's button: Parkinsans in a 2.5px ink outline with the drawn corner and a hard ink shadow. Ink with cream type on an orange slab for the one main action, orange for a form's submit, lavender for the second audience, white for the rest, and a bare ghost for links in rows. It lifts a pixel under the pointer and drops when pressed.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month to pick a day from: 40px day cells, the picked day in ink with a cream figure, today ringed in ink, the months either side faint. Arrows, Home, End and Page Up and Down move; Enter picks.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Calendar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "The brand's card: white in a 2px ink outline with the wide drawn corner and a 4px ink shadow, a Parkinsans title, a soft line and the body, with actions at the foot.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Slides in a row 16px apart, one to three in view, with white drawn arrow buttons and the place in tabular figures. Native scroll snap: a swipe, a trackpad, the arrows and the arrow keys all move it. It never plays on its own. The track's edges fade while there are slides past them.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chalk-rings",
+      "type": "registry:ui",
+      "title": "Chalk rings",
+      "description": "The brand's signature: concentric rings in broken chalk dashes, each fainter than the last, in orange on cream or cream on a color, turning slowly around the blinking pin. With ripples on, a click on bare page sends two chalk rings out from the pointer.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/logo.json"
+      ],
+      "files": [
+        {
+          "path": "components/visuals/ChalkRings.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/rings.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "How a number is drawn: orange bars per day under a total, and lines over time in the brand's series order (orange, deep lavender, ink, peach, lavender; every other one dashed). Five series at most. Axes from 0 on hairlines; pointing reads a value in a drawn tip.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/BarChart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/LineChart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/chart.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A yes or no that is part of a form: a 20px box in a 2px ink outline with the small drawn corner that fills ink with a cream check, a bar for a group partly on, and a label beside it. Form-associated.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Checkbox.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code block",
+      "description": "Tabs of code: a white panel in a drawn ink outline with a head of tabs (an orange line under the chosen one) and a copy button whose label turns to Copied, over code in white with its punctuation and comments muted, scrolling across. Code and the copy button also stand alone.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/site/CodeBlock.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/site/Code.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/site/CopyButton.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/code.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "A part that opens in place and pushes what follows: a quiet trigger with a chevron that turns, and content that grows to its height and settles in.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Collapsible.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A trigger drawn as the field that opens a list to pick one option from, with a filter over it, in a white panel with the ink outline and shadow: the menus' rows, the skeleton fill on the row the arrows or the pointer are on, the pick checked at the end. The list scrolls with fading edges.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Combobox.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A box to type in over a list of actions and places, in a white panel with the ink outline and shadow: the field on top over a hairline, groups under a small Parkinsans label, rows with an icon and a shortcut. On the page, or in a window opened with Cmd+K. The list scrolls with fading edges, so no row is cut off.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Command.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/CommandDialog.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "comment-bubble",
+      "type": "registry:ui",
+      "title": "Comment bubble",
+      "description": "A neighbor's comment in a peach speech bubble with a drawn ink outline: the words, the handle and where it was said, and the likes; bubbles float over a drawn scene.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/site/CommentBubble.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context menu",
+      "description": "The dropdown menu's rows in a white panel with the ink outline and shadow, opened where the pointer right-clicks, or under the focused row with Shift+F10 or the menu key. Arrows, Home, End and Escape are handled; focus returns to what was clicked.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/dropdown-menu.json",
+        "https://trynearby-ds.agencidev.com/r/react/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/ContextMenu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "creators-page",
+      "type": "registry:ui",
+      "title": "Creators page",
+      "description": "The page for creators: a lead beside a creator at a table with a lavender call, how it works in four drawings, the join form, what you get beside the food truck, questions as hanging signs, and a lavender closing card with the open sign.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json",
+        "https://trynearby-ds.agencidev.com/r/react/illustration.json",
+        "https://trynearby-ds.agencidev.com/r/react/qa-signs.json",
+        "https://trynearby-ds.agencidev.com/r/react/section-head.json",
+        "https://trynearby-ds.agencidev.com/r/react/site-footer.json",
+        "https://trynearby-ds.agencidev.com/r/react/site-header.json",
+        "https://trynearby-ds.agencidev.com/r/react/steps.json"
+      ],
+      "files": [
+        {
+          "path": "components/pages/CreatorsPage.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/pages/creators.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data table",
+      "description": "A table people filter, sort and page through: a dropdown per filter, heads that sort, 40px rows on hairlines that take the skeleton fill under the pointer, numbers in tabular figures, Previous and Next under it. It scrolls sideways with fading edges inside its drawn frame.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json",
+        "https://trynearby-ds.agencidev.com/r/react/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/DataTable.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "A date in a field: a button drawn as the text field that opens the calendar in a white panel with the ink outline and shadow. Opening puts focus on the picked day, picking closes it and returns focus, Escape closes it unchanged.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/calendar.json",
+        "https://trynearby-ds.agencidev.com/r/react/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/DatePicker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A modal window: a white panel in a 2px ink outline with the wide drawn corner and a 6px ink shadow over a dimmed page, a Parkinsans title, a line under it, a close button, a short form, and buttons at the foot.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Dialog.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "direction",
+      "type": "registry:ui",
+      "title": "Direction",
+      "description": "Sets the reading direction for what is inside it, so logical spacing and the components follow right-to-left text. Code stays left to right.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Direction.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useDirection.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel that slides in from an edge over a dimmed page: white, its inner edge in a 2px ink line, from the bottom with the drawn corner on its top edge and a grab handle, or from the left or right at full height. The body's edges fade while there is more to scroll.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json",
+        "https://trynearby-ds.agencidev.com/r/react/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Drawer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "hooks/useSheet.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown menu",
+      "description": "A button that opens a short list of actions or choices: a white panel in a 2px ink outline with the drawn corner and an ink shadow, rows with an 8px corner that take the skeleton fill under the pointer. Arrows, Home, End, Escape and Tab are handled.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/DropdownMenu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/MenuItem.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/MenuLabel.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/MenuSeparator.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useMenu.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "What shows where a list has nothing in it yet: a dashed outline with the drawn corner, a Lucide icon on a peach tile, a Parkinsans title, one soft line and the actions that fill it.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Empty.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "feature-split",
+      "type": "registry:ui",
+      "title": "Feature split",
+      "description": "A head beside a picture: the title at the section size, a soft line, a list after short orange dashes and the dark button on one side; a phone or a drawing on the other.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/FeatureSplit.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "A label over one control, with a description or an error under it. The label is DM Sans 600; the help is soft; an error takes the help's place in red.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Field.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "flip-counter",
+      "type": "registry:ui",
+      "title": "Flip counter",
+      "description": "A number on split-flap tiles: each digit on a peach tile in a drawn ink outline with a hairline across its middle. When the number changes, the digits that changed flip over; a suffix follows in orange.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/visuals/FlipCounter.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "Fields stacked 24px apart, a failure from the server in a peach-washed box with the words in red, and the actions at the end, the main one last. Errors wait until a field is left or the form is sent.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Form.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useForm.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hero",
+      "type": "registry:ui",
+      "title": "Hero",
+      "description": "The home page's lead: a small line, the headline in Parkinsans 800 with its second line in orange, a soft lead line, the dark button beside a lavender one, and the blinking pin standing on chalk rings flattened into the ground; the figures go under it.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json",
+        "https://trynearby-ds.agencidev.com/r/react/chalk-rings.json",
+        "https://trynearby-ds.agencidev.com/r/react/logo.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/Hero.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "home-page",
+      "type": "registry:ui",
+      "title": "Home page",
+      "description": "The home page as the site lays it out: the bar; the lead with the blinking pin on its rings and the figures; an owner's word; how it works; what you get every month beside a phone; the offer to owners; owners' results; the plan; questions and answers; the contact card; two asks; the footer with its street.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/ask-card.json",
+        "https://trynearby-ds.agencidev.com/r/react/banner.json",
+        "https://trynearby-ds.agencidev.com/r/react/feature-split.json",
+        "https://trynearby-ds.agencidev.com/r/react/hero.json",
+        "https://trynearby-ds.agencidev.com/r/react/offer.json",
+        "https://trynearby-ds.agencidev.com/r/react/phone-frame.json",
+        "https://trynearby-ds.agencidev.com/r/react/plan-card.json",
+        "https://trynearby-ds.agencidev.com/r/react/qa-signs.json",
+        "https://trynearby-ds.agencidev.com/r/react/quote.json",
+        "https://trynearby-ds.agencidev.com/r/react/section-head.json",
+        "https://trynearby-ds.agencidev.com/r/react/site-footer.json",
+        "https://trynearby-ds.agencidev.com/r/react/site-header.json",
+        "https://trynearby-ds.agencidev.com/r/react/stats.json",
+        "https://trynearby-ds.agencidev.com/r/react/steps.json",
+        "https://trynearby-ds.agencidev.com/r/react/story-cards.json"
+      ],
+      "files": [
+        {
+          "path": "components/pages/HomePage.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/pages/home.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "More about a link while the pointer rests on it: a white card with the ink outline, the drawn corner and an ink shadow. The pointer can cross into it; on touch the link just works.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/HoverCard.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "illustration",
+      "type": "registry:ui",
+      "title": "Illustration",
+      "description": "The brand's drawings: shops, stands, trucks and houses, the neighbors who walk, film and eat, and the things they carry, in a thick ink line over the palette. Served as files; each keeps its own proportions.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/visuals/Illustration.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/art.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "A field with an icon, a prefix, a unit or a small button inside its 2px ink outline, drawn and sized as the input is. Focused, the whole group takes the orange slab.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/InputGroup.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "A one-time code, one cell per character, each cell drawn as the input. It is one real field, so paste and the phone's code suggestion work.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/InputOtp.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A text field as the site's forms draw it: white in a 2px ink outline with an 8px corner, DM Sans, a soft placeholder; cream under the pointer, and an orange slab drops under it while it has focus. Sizes match the button's.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "A row: media, a Parkinsans title with a soft line under it, and actions at the end. Bare, or in a drawn white card. ItemGroup puts a hairline between rows.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Item.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/ItemGroup.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A key: a small box in a 2px ink outline with the small drawn corner, the key in DM Sans. KbdGroup holds the keys of one shortcut.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Kbd.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/KbdGroup.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "A field's label: DM Sans 600 in ink over the control it names. A soft hint can follow it.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Label.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "logo",
+      "type": "registry:ui",
+      "title": "Logo",
+      "description": "The pin with its ripples, alone or with the lettering, from the site's own paths: an orange pin and lettering with a peach ripple, or one color in ink or cream. The pin can blink.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/visuals/Logo.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/logos.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "Menu triggers in a row in a white strip with the ink outline, each opening a white panel of rows with the ink outline and shadow. Arrow keys move along the bar and through the rows.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Menubar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/MenubarMenu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/MenubarItem.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/MenubarLabel.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/MenubarSeparator.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native Select",
+      "description": "The browser's own select, drawn as the input: white in a 2px ink outline with an 8px corner and a chevron, cream under the pointer, an orange slab when focused. Phones open the system picker.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/NativeSelect.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "A site's top navigation: soft links and triggers that take the skeleton fill, each trigger opening a white panel of links in the ink outline with a soft lift. It opens under a resting pointer, switches at once between triggers, and opens at once from the keyboard.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/NavigationMenu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/NavigationMenuItem.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/NavigationMenuLink.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "neighborhood",
+      "type": "registry:ui",
+      "title": "Neighborhood",
+      "description": "A row of drawn houses standing on one line whose windows light up one after another, as word gets around; with reduced motion every other house stays lit.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/illustration.json"
+      ],
+      "files": [
+        {
+          "path": "components/visuals/Neighborhood.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "offer",
+      "type": "registry:ui",
+      "title": "Offer",
+      "description": "The offer to one audience: a big drawing beside a kicker, the title, the price with a soft note, numbered steps (each number in an orange circle with an ink ring) and the dark button.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json",
+        "https://trynearby-ds.agencidev.com/r/react/illustration.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/Offer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Previous and Next around the page numbers: bare buttons that take the skeleton fill under the pointer, the current page in a drawn white box. First and last always show, an ellipsis stands for the rest.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Pagination.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "phone-frame",
+      "type": "registry:ui",
+      "title": "Phone frame",
+      "description": "A phone playing a short video: an orange body with a drawn ink edge and stacked ink depth, an ink visit with the island; over the picture the feed tabs, the poster's handle, caption and a place pill, and likes, comments, saves and shares down the right.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/skeleton.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/PhoneFrame.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "plan-card",
+      "type": "registry:ui",
+      "title": "Plan card",
+      "description": "The pricing card: a billing switch with a sliding orange thumb and an ink badge on its corner, the price large with its unit and a note, a dashed rule, what is included after short orange dashes, and the dark button; a drawing can stand beside it.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json",
+        "https://trynearby-ds.agencidev.com/r/react/illustration.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/PlanCard.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A panel for any content, opened from a button: white in a 2px ink outline with the drawn corner and an ink shadow. It grows from its trigger and flips to the side with room.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Popover.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/PopoverPanel.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/usePopover.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "lib/transition.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "How far a task has got: an orange bar on a peach track in a 2px ink outline with round ends, sliding to each new value. Without a value, a short bar sweeps across at a steady pace.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Progress.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "qa-signs",
+      "type": "registry:ui",
+      "title": "Q&A signs",
+      "description": "Questions and answers as hanging signs: each question a little cream board on a string from an orange nail, an orange inner border inside a drawn ink outline and shadow, tipped a degree; the answer sits under it in soft ink.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/site/QaSigns.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "quote",
+      "type": "registry:ui",
+      "title": "Quote",
+      "description": "A customer's word, big: a drawn scene above, the quote in Parkinsans with its turn on a line of its own in orange, and the person under it, a round face in an ink ring with their name and role.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/illustration.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/Quote.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "One of a few, all in view: round marks in a 2px ink ring, the picked one with an ink dot. Arrows move the pick.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/RadioGroup.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Two panes and the line between them. The line is the handle: it turns ink under the pointer, while dragged and when focused, and can carry a small grip. Arrow keys move it too. A pane that overflows scrolls with fading edges.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Resizable.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "A region that scrolls on its own with thin scrollbars: an ink thumb at low strength on a clear track. Native scrolling, so wheel, touch and keyboard all work; overscroll stays inside. An edge with more past it fades (fade-y, fade-x, fade-xy) instead of cutting rows off.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/ScrollArea.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "section-head",
+      "type": "registry:ui",
+      "title": "Section head",
+      "description": "A section's head: a Parkinsans title at the section size, tracked in, with an intro line in soft ink under it; centered, or left beside a picture, with an optional kicker (an orange dot and a label).",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/site/SectionHead.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "One choice from a short list, drawn as the field is: white in a 2px ink outline, a chevron, the orange slab while open. The list opens in a white panel with the ink outline and shadow, the chosen row checked. A long list scrolls with fading edges.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Select.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "The hairline: 1px in ink at 12%, across or down; dashed where the site divides a card.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Separator.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A modal panel at an edge of the visit: white with a 2px ink line on its inner edge, a Parkinsans title, the body scrolling on its own and buttons at the foot. It slides in on the drawer curve; Escape closes it at once. The body's edges fade while there is more to scroll.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Sheet.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "hooks/useSheet.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "The app's rail: cream with a hairline at its edge, the logo at the top, groups under small Parkinsans labels, the page you are on in ink with cream type, the account at the foot. It folds to icons with one button. Its body scrolls with fading edges.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Sidebar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/SidebarLabel.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/SidebarLink.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "signup-page",
+      "type": "registry:ui",
+      "title": "Sign-up page",
+      "description": "The sign-up page in two halves: the lockup, the title with its second line in orange, a white provider button, an or rule, email and a password with an eye, the dark submit, the log-in and terms lines; beside it a peach half with a short head, three lines after orange dashes and the owner waving from his door.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json",
+        "https://trynearby-ds.agencidev.com/r/react/illustration.json",
+        "https://trynearby-ds.agencidev.com/r/react/logo.json"
+      ],
+      "files": [
+        {
+          "path": "components/pages/SignupPage.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/pages/signup.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "site-footer",
+      "type": "registry:ui",
+      "title": "Site footer",
+      "description": "The site's footer: the lockup, a line about the company, social and legal links on the left; columns of links under small Parkinsans heads on the right (a link can carry a peach badge); a street of drawings standing on the bottom edge.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/logo.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/SiteFooter.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "site-header",
+      "type": "registry:ui",
+      "title": "Site header",
+      "description": "The site's bar: the lockup, a divider and menus that drop a white panel in a drawn ink outline (links over a peach drawing), quiet links and the small dark button; a hairline under it once the page scrolls, and one list behind a toggle on phones.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json",
+        "https://trynearby-ds.agencidev.com/r/react/logo.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/SiteHeader.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/pages/chrome.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "A placeholder in the shape of what is loading: a block in the skeleton fill with the drawn corner, or a circle, that breathes between full and half opacity. Never a shimmer; still with reduced motion.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Skeleton.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/image.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "A value on a range: a track in the edge, orange up to the value, and a thumb in an ink ring. It follows the hand without easing.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Slider.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sonner",
+      "type": "registry:ui",
+      "title": "Sonner",
+      "description": "The corner where notes from toast() show: the newest in front, two more peeking out above, each a drawn white card. Pointing at the stack spreads it out and holds their time. A note rises in from below and leaves faster.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/toast.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Sonner.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/sonner.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Work with no known end: a quarter arc in ink turning on a faint ring at a constant speed. With reduced motion it breathes instead of turning.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Spinner.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "stats",
+      "type": "registry:ui",
+      "title": "Stats",
+      "description": "A row of figures in Parkinsans over soft labels, in equal centered columns; one can be live on the flip counter's tiles.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/flip-counter.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/Stats.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "description": "How it works, in drawings: each step a drawing over a Parkinsans title and a short soft line, centered, joined by dotted orange curves that dip and rise in turn; stacked on phones.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/illustration.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/Steps.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "story-cards",
+      "type": "registry:ui",
+      "title": "Story cards",
+      "description": "Results from owners as drawn cards in peach, lavender and white: a face and a name, the result as a head, the owner's words, and two figures under a dashed rule.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/site/StoryCards.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "On or off, with no words: a track in a 2px ink outline, white with an ink thumb when off, ink with a cream thumb when on. The thumb slides on the strong ease-out.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Switch.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Rows of one kind of thing: heads in Parkinsans, cells in DM Sans, hairlines between rows and the skeleton fill under the pointer. Framed, it sits in a drawn white box. It scrolls sideways with fading edges inside the frame.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Table.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Views of one thing, one at a time. The default is the site's switch: a white track in a 2px ink outline with the drawn corner and an ink shadow, the current view in ink with cream type. Line tabs sit over a hairline with a 2px orange line under the current one.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Tabs.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Several lines of text, drawn as the input is: white in a 2px ink outline with an 8px corner, cream under the pointer, an orange slab while focused. It grows by hand downward.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Textarea.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "One note, what just happened: a white card in a 2px ink outline with the drawn corner and an ink shadow, a Parkinsans title, a soft line, one small dark button when there is something to do, and a close button.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Toast.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "Buttons that stay pressed, side by side on one drawn track. Each pressed one takes the peach fill. On a narrow visit the track scrolls with fading edges.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/ToggleGroup.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays pressed: bare or drawn in a white outline at rest, peach while it is on. Sizes match the button's.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Toggle.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A control's name, for icon buttons: an ink fill with cream caption text and the small corner. It waits 300ms under the pointer, shows at once on keyboard focus, and the next one in a row shows at once.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "typography",
+      "type": "registry:ui",
+      "title": "Typography",
+      "description": "The brand's type scale as one part: Parkinsans 800 for the home headline, Parkinsans 600 for heads, labels and figures, DM Sans for copy, the system mono for code. Every variant is a type utility from the tokens.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Text.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    }
+  ]
+}

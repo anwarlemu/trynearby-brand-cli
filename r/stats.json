@@ -1,0 +1,156 @@
+{
+  "name": "stats",
+  "title": "Stats",
+  "type": "registry:ui",
+  "group": "site",
+  "description": "A row of figures in Parkinsans over soft labels, in equal centered columns; one can be live on the flip counter's tiles.",
+  "use_for": "Under the hero, or wherever three numbers make the case.",
+  "never": [
+    "More than one live figure",
+    "Figures the business cannot stand behind"
+  ],
+  "source": "The hero's dl.stats (dd.stat-number: Parkinsans 600 32/48, 24/32 on phones; dt 16px ink-soft) and its live tile counter.",
+  "body": "",
+  "requires": [
+    "flip-counter"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/site/Stats.tsx",
+      "content": "import { FlipCounter } from '@/react/components/visuals/FlipCounter'\nimport { cn } from '@/react/lib/cn'\n\n// The hero's figures (the site's dl.stats): a row of numbers in Parkinsans (32px, 24 on phones), each over a 16px\n// line in soft ink, centered in equal columns. One of them can be live: it sits on the flip counter's tiles.\nexport interface Stat {\n  /** The figure as written (\"200+\"). */\n  value?: string\n  /** A live count on flip tiles, in place of `value`. */\n  live?: number\n  label: string\n}\n\nexport interface StatsProps {\n  stats: Stat[]\n  className?: string\n}\n\nexport function Stats({ stats, className }: StatsProps) {\n  return (\n    <dl data-ds=\"stats\" className={cn('grid w-full grid-cols-3 gap-6 text-center max-sm:grid-cols-1 max-sm:gap-8', className)}>\n      {stats.map((s) => (\n        <div key={s.label} className=\"flex flex-col items-center gap-2\">\n          <dd className=\"order-1 flex min-h-12 items-end type-figure text-fg\">{typeof s.live === 'number' ? <FlipCounter value={s.live} /> : s.value}</dd>\n          <dt className=\"order-2 type-ui text-fg-soft\">{s.label}</dt>\n        </div>\n      ))}\n    </dl>\n  )\n}\n\nexport default Stats\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Row",
+      "label": "The hero's figures",
+      "center": true,
+      "half": false,
+      "path": "react/examples/stats/Row.tsx",
+      "content": "import { Stats } from '@/react/components/site/Stats'\n// The hero's three figures, the middle one live.\n\nexport default function Row() {\n  return <Stats className=\"max-w-5xl\" stats={[{ value: '200+', label: 'restaurants on TryNearby' }, { live: 4589, label: 'creator visits through TryNearby' }, { value: '600+', label: 'zip codes with local creators' }]} />\n}\n",
+      "requires": [
+        "flip-counter"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/site/Stats.tsx",
+          "content": "import { FlipCounter } from '@/react/components/visuals/FlipCounter'\nimport { cn } from '@/react/lib/cn'\n\n// The hero's figures (the site's dl.stats): a row of numbers in Parkinsans (32px, 24 on phones), each over a 16px\n// line in soft ink, centered in equal columns. One of them can be live: it sits on the flip counter's tiles.\nexport interface Stat {\n  /** The figure as written (\"200+\"). */\n  value?: string\n  /** A live count on flip tiles, in place of `value`. */\n  live?: number\n  label: string\n}\n\nexport interface StatsProps {\n  stats: Stat[]\n  className?: string\n}\n\nexport function Stats({ stats, className }: StatsProps) {\n  return (\n    <dl data-ds=\"stats\" className={cn('grid w-full grid-cols-3 gap-6 text-center max-sm:grid-cols-1 max-sm:gap-8', className)}>\n      {stats.map((s) => (\n        <div key={s.label} className=\"flex flex-col items-center gap-2\">\n          <dd className=\"order-1 flex min-h-12 items-end type-figure text-fg\">{typeof s.live === 'number' ? <FlipCounter value={s.live} /> : s.value}</dd>\n          <dt className=\"order-2 type-ui text-fg-soft\">{s.label}</dt>\n        </div>\n      ))}\n    </dl>\n  )\n}\n\nexport default Stats\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "flip-counter"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "Stats",
+            "file": "react/components/site/Stats.tsx",
+            "props": [
+              {
+                "name": "stats",
+                "type": "Stat[]",
+                "required": true
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Row",
+          "label": "The hero's figures",
+          "center": true,
+          "half": false,
+          "path": "react/examples/stats/Row.tsx",
+          "content": "import { Stats } from '@/react/components/site/Stats'\n// The hero's three figures, the middle one live.\n\nexport default function Row() {\n  return <Stats className=\"max-w-5xl\" stats={[{ value: '200+', label: 'restaurants on TryNearby' }, { live: 4589, label: 'creator visits through TryNearby' }, { value: '600+', label: 'zip codes with local creators' }]} />\n}\n",
+          "registryDependencies": [
+            "flip-counter"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/site/stats.ts",
+          "content": "import { html } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport '@/elements/components/visuals/flip-counter'\nimport styles from 'virtual:tw'\n\n// Stats.tsx as <tn-stats>: a row of figures over soft labels; a live one sits on flip tiles.\nexport interface Stat { value?: string; live?: number; label: string }\n\n/**\n * @summary A row of figures, one of them live on flip tiles.\n */\nexport class Stats extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"stats\"]'))\n\tstatic properties = { stats: { type: Array } }\n\t/** [{ value, label }] or [{ live, label }]. */\n\tstats: Stat[] = []\n\n\trender() {\n\t\treturn html`<dl data-ds=\"stats\" class=\"grid w-full grid-cols-3 gap-6 text-center max-sm:grid-cols-1 max-sm:gap-8\">${(this.stats ?? []).map((s) => html`<div class=\"flex flex-col items-center gap-2\"><dd class=\"order-1 flex min-h-12 items-end type-figure text-fg\">${typeof s.live === 'number' ? html`<tn-flip-counter value=${s.live}></tn-flip-counter>` : s.value}</dd><dt class=\"order-2 type-ui text-fg-soft\">${s.label}</dt></div>`)}</dl>`\n\t}\n}\n\ndefine('stats', Stats)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/stats.js",
+        "elements/flip-counter.js"
+      ],
+      "tag": "tn-stats",
+      "tags": [
+        "tn-stats"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "flip-counter"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "tn-stats",
+            "name": "Stats",
+            "module": "elements/stats.js",
+            "description": "A row of figures, one of them live on flip tiles.",
+            "attributes": [
+              {
+                "name": "stats",
+                "field": "stats",
+                "type": "Stat[]",
+                "default": "[]",
+                "description": "[{ value, label }] or [{ live, label }]."
+              }
+            ],
+            "properties": [
+              {
+                "name": "stats",
+                "type": "Stat[]",
+                "default": "[]",
+                "description": "[{ value, label }] or [{ live, label }].",
+                "attribute": "stats"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Row",
+          "label": "The hero's figures",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/stats/Row.html",
+          "content": "<!-- The hero's three figures, the middle one live. -->\n<tn-stats class=\"max-w-5xl\" stats='[{\"value\":\"200+\",\"label\":\"restaurants on TryNearby\"},{\"live\":4589,\"label\":\"creator visits through TryNearby\"},{\"value\":\"600+\",\"label\":\"zip codes with local creators\"}]'></tn-stats>\n"
+        }
+      ]
+    }
+  }
+}

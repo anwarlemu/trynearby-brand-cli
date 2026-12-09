@@ -1,0 +1,260 @@
+{
+  "name": "quote",
+  "title": "Quote",
+  "type": "registry:ui",
+  "group": "site",
+  "description": "A customer's word, big: a drawn scene above, the quote in Parkinsans with its turn on a line of its own in orange, and the person under it, a round face in an ink ring with their name and role.",
+  "use_for": "Right after the hero, where one owner says why it works.",
+  "never": [
+    "A quote the person did not say, or a name without their consent",
+    "More than one big quote on a page"
+  ],
+  "source": "The home page's owner quote (.oq-scene drawings, blockquote.oq-quote Parkinsans 600 40/48 -0.025em, 24/28 on phones, .oq-turn in orange, .oq-face 48px in a 2px ink ring, the name in Parkinsans 20).",
+  "body": "",
+  "requires": [
+    "illustration"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/site/Quote.tsx",
+      "content": "import { artSrc } from '@/lib/art'\nimport { cn } from '@/react/lib/cn'\n\n// An owner's word, big (the home page's .oq): a drawn scene above (the drawings stand on one line), the quote in\n// Parkinsans at 40px (24 on phones) with its turn in orange on a line of its own, then the person: a round face in a 2px\n// ink ring (or their initial on peach), their name in Parkinsans and their role in soft ink.\nexport interface QuoteProps {\n  /** The quote, without its marks. */\n  quote: string\n  /** The line that turns it, in orange. */\n  turn?: string\n  name: string\n  role?: string\n  /** Their picture. */\n  face?: string\n  /** Drawings above the quote (brand/art names). */\n  scene?: string[]\n  artBase?: string\n  className?: string\n}\n\nexport function Quote({ quote, turn, name, role, face, scene = [], artBase, className }: QuoteProps) {\n  return (\n    <figure data-ds=\"quote\" className={cn('mx-auto flex w-full max-w-(--ds-layout-content) flex-col items-center gap-8 px-(--ds-layout-gutter) text-center', className)}>\n      {scene.length > 0 && (\n        <div aria-hidden=\"true\" className=\"flex h-56 items-end justify-center gap-10 max-sm:h-32 max-sm:gap-4\">\n          {scene.map((n, i) => <img key={n + i} src={artSrc(n, artBase)} alt=\"\" className=\"block h-full w-auto\" />)}\n        </div>\n      )}\n      <blockquote className=\"flex flex-col gap-4 type-heading-2 text-fg\">\n        <p>“{quote}{turn ? '' : '”'}</p>\n        {turn && <p className=\"text-fg-accent\">{turn}”</p>}\n      </blockquote>\n      <figcaption className=\"flex flex-col items-center gap-1\">\n        {face\n          ? <img src={face} alt=\"\" className=\"mb-2 size-12 rounded-full border-2 border-edge-strong bg-surface-raised object-cover\" />\n          : <span aria-hidden=\"true\" className=\"mb-2 flex size-12 items-center justify-center rounded-full border-2 border-edge-strong bg-surface-peach type-label text-fg\">{name.slice(0, 1)}</span>}\n        <strong className=\"type-heading-4 text-fg\">{name}</strong>\n        {role && <span className=\"type-ui text-fg-soft\">{role}</span>}\n      </figcaption>\n    </figure>\n  )\n}\n\nexport default Quote\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Owner",
+      "label": "An owner's word",
+      "center": true,
+      "half": false,
+      "path": "react/examples/quote/Owner.tsx",
+      "content": "import { Quote } from '@/react/components/site/Quote'\n// An owner's word with the shop and its neighbors drawn above. Sample words.\n\nexport default function Owner() {\n  return (\n    <Quote\n      scene={['taco-shop', 'pointer', 'couple', 'filmer']}\n      quote=\"I was messaging food influencers every week, and most of their followers didn't even live here.\"\n      turn=\"Now our neighbors are the ones walking in.\"\n      name=\"Alex Rivera\"\n      role=\"Owner, Acme Tacos\"\n    />\n  )\n}\n",
+      "requires": [
+        "illustration"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/site/Quote.tsx",
+          "content": "import { artSrc } from '@/lib/art'\nimport { cn } from '@/react/lib/cn'\n\n// An owner's word, big (the home page's .oq): a drawn scene above (the drawings stand on one line), the quote in\n// Parkinsans at 40px (24 on phones) with its turn in orange on a line of its own, then the person: a round face in a 2px\n// ink ring (or their initial on peach), their name in Parkinsans and their role in soft ink.\nexport interface QuoteProps {\n  /** The quote, without its marks. */\n  quote: string\n  /** The line that turns it, in orange. */\n  turn?: string\n  name: string\n  role?: string\n  /** Their picture. */\n  face?: string\n  /** Drawings above the quote (brand/art names). */\n  scene?: string[]\n  artBase?: string\n  className?: string\n}\n\nexport function Quote({ quote, turn, name, role, face, scene = [], artBase, className }: QuoteProps) {\n  return (\n    <figure data-ds=\"quote\" className={cn('mx-auto flex w-full max-w-(--ds-layout-content) flex-col items-center gap-8 px-(--ds-layout-gutter) text-center', className)}>\n      {scene.length > 0 && (\n        <div aria-hidden=\"true\" className=\"flex h-56 items-end justify-center gap-10 max-sm:h-32 max-sm:gap-4\">\n          {scene.map((n, i) => <img key={n + i} src={artSrc(n, artBase)} alt=\"\" className=\"block h-full w-auto\" />)}\n        </div>\n      )}\n      <blockquote className=\"flex flex-col gap-4 type-heading-2 text-fg\">\n        <p>“{quote}{turn ? '' : '”'}</p>\n        {turn && <p className=\"text-fg-accent\">{turn}”</p>}\n      </blockquote>\n      <figcaption className=\"flex flex-col items-center gap-1\">\n        {face\n          ? <img src={face} alt=\"\" className=\"mb-2 size-12 rounded-full border-2 border-edge-strong bg-surface-raised object-cover\" />\n          : <span aria-hidden=\"true\" className=\"mb-2 flex size-12 items-center justify-center rounded-full border-2 border-edge-strong bg-surface-peach type-label text-fg\">{name.slice(0, 1)}</span>}\n        <strong className=\"type-heading-4 text-fg\">{name}</strong>\n        {role && <span className=\"type-ui text-fg-soft\">{role}</span>}\n      </figcaption>\n    </figure>\n  )\n}\n\nexport default Quote\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "// Joins class names, skipping falsy ones: cn('a', on && 'b', ['c', undefined]). It does not merge conflicting\n// utilities (no tailwind-merge), as Vue's class binding does not: the library's classes are written not to compete,\n// and a className from the caller is appended after them, as Vue appends a fallthrough class.\nexport type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "illustration"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "Quote",
+            "file": "react/components/site/Quote.tsx",
+            "props": [
+              {
+                "name": "quote",
+                "type": "string",
+                "required": true,
+                "description": "The quote, without its marks."
+              },
+              {
+                "name": "turn",
+                "type": "string",
+                "required": false,
+                "description": "The line that turns it, in orange."
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "role",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "face",
+                "type": "string",
+                "required": false,
+                "description": "Their picture."
+              },
+              {
+                "name": "scene",
+                "type": "string[]",
+                "required": false,
+                "default": "[]",
+                "description": "Drawings above the quote (brand/art names)."
+              },
+              {
+                "name": "artBase",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Owner",
+          "label": "An owner's word",
+          "center": true,
+          "half": false,
+          "path": "react/examples/quote/Owner.tsx",
+          "content": "import { Quote } from '@/react/components/site/Quote'\n// An owner's word with the shop and its neighbors drawn above. Sample words.\n\nexport default function Owner() {\n  return (\n    <Quote\n      scene={['taco-shop', 'pointer', 'couple', 'filmer']}\n      quote=\"I was messaging food influencers every week, and most of their followers didn't even live here.\"\n      turn=\"Now our neighbors are the ones walking in.\"\n      name=\"Alex Rivera\"\n      role=\"Owner, Acme Tacos\"\n    />\n  )\n}\n",
+          "registryDependencies": [
+            "illustration"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/site/quote.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport { artSrc } from '@/lib/art'\nimport styles from 'virtual:tw'\n\n// Quote.tsx as <tn-quote>: a drawn scene, the quote big with its turn in orange, and the person under it.\n\n/**\n * @summary A customer's word, big, with its turn in orange.\n */\nexport class Quote extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"quote\"]'))\n\tstatic properties = { quote: {}, turn: {}, name: {}, personRole: { attribute: 'person-role' }, face: {}, scene: { type: Array }, artBase: { attribute: 'art-base' } }\n\t/** The quote, without its marks. */\n\tquote = ''\n\t/** The line that turns it, in orange. */\n\tturn?: string\n\tname = ''\n\t/** Their role (React's `role`). */\n\tpersonRole?: string\n\t/** Their picture. */\n\tface?: string\n\t/** Drawings above the quote. */\n\tscene: string[] = []\n\tartBase?: string\n\n\trender() {\n\t\tconst scene = this.scene ?? []\n\t\treturn html`<figure data-ds=\"quote\" class=\"mx-auto flex w-full max-w-(--ds-layout-content) flex-col items-center gap-8 px-(--ds-layout-gutter) text-center\">\n\t\t\t${scene.length ? html`<div aria-hidden=\"true\" class=\"flex h-56 items-end justify-center gap-10 max-sm:h-32 max-sm:gap-4\">${scene.map((n) => html`<img src=${artSrc(n, this.artBase)} alt=\"\" class=\"block h-full w-auto\">`)}</div>` : nothing}\n\t\t\t<blockquote class=\"flex flex-col gap-4 type-heading-2 text-fg\"><p>“${this.quote}${this.turn ? '' : '”'}</p>${this.turn ? html`<p class=\"text-fg-accent\">${this.turn}”</p>` : nothing}</blockquote>\n\t\t\t<figcaption class=\"flex flex-col items-center gap-1\">${this.face ? html`<img src=${this.face} alt=\"\" class=\"mb-2 size-12 rounded-full border-2 border-edge-strong bg-surface-raised object-cover\">` : html`<span aria-hidden=\"true\" class=\"mb-2 flex size-12 items-center justify-center rounded-full border-2 border-edge-strong bg-surface-peach type-label text-fg\">${this.name.slice(0, 1)}</span>`}<strong class=\"type-heading-4 text-fg\">${this.name}</strong>${this.personRole ? html`<span class=\"type-ui text-fg-soft\">${this.personRole}</span>` : nothing}</figcaption>\n\t\t</figure>`\n\t}\n}\n\ndefine('quote', Quote)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/quote.js"
+      ],
+      "tag": "tn-quote",
+      "tags": [
+        "tn-quote"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "tn-quote",
+            "name": "Quote",
+            "module": "elements/quote.js",
+            "description": "A customer's word, big, with its turn in orange.",
+            "attributes": [
+              {
+                "name": "quote",
+                "field": "quote",
+                "type": "string",
+                "default": "''",
+                "description": "The quote, without its marks."
+              },
+              {
+                "name": "turn",
+                "field": "turn",
+                "type": "string | undefined",
+                "description": "The line that turns it, in orange."
+              },
+              {
+                "name": "name",
+                "field": "name",
+                "type": "string",
+                "default": "''"
+              },
+              {
+                "name": "person-role",
+                "field": "personRole",
+                "type": "string | undefined",
+                "description": "Their role (React's `role`)."
+              },
+              {
+                "name": "face",
+                "field": "face",
+                "type": "string | undefined",
+                "description": "Their picture."
+              },
+              {
+                "name": "scene",
+                "field": "scene",
+                "type": "string[]",
+                "default": "[]",
+                "description": "Drawings above the quote."
+              },
+              {
+                "name": "art-base",
+                "field": "artBase",
+                "type": "string | undefined"
+              }
+            ],
+            "properties": [
+              {
+                "name": "quote",
+                "type": "string",
+                "default": "''",
+                "description": "The quote, without its marks.",
+                "attribute": "quote"
+              },
+              {
+                "name": "turn",
+                "type": "string | undefined",
+                "description": "The line that turns it, in orange.",
+                "attribute": "turn"
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "default": "''",
+                "attribute": "name"
+              },
+              {
+                "name": "personRole",
+                "type": "string | undefined",
+                "description": "Their role (React's `role`).",
+                "attribute": "person-role"
+              },
+              {
+                "name": "face",
+                "type": "string | undefined",
+                "description": "Their picture.",
+                "attribute": "face"
+              },
+              {
+                "name": "scene",
+                "type": "string[]",
+                "default": "[]",
+                "description": "Drawings above the quote.",
+                "attribute": "scene"
+              },
+              {
+                "name": "artBase",
+                "type": "string | undefined",
+                "attribute": "art-base"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Owner",
+          "label": "An owner's word",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/quote/Owner.html",
+          "content": "<!-- An owner's word with the shop and its neighbors drawn above. Sample words. -->\n<tn-quote\n  scene='[\"taco-shop\",\"pointer\",\"couple\",\"filmer\"]'\n  quote=\"I was messaging food influencers every week, and most of their followers didn't even live here.\"\n  turn=\"Now our neighbors are the ones walking in.\"\n  name=\"Alex Rivera\"\n  person-role=\"Owner, Acme Tacos\"\n></tn-quote>\n"
+        }
+      ]
+    }
+  }
+}

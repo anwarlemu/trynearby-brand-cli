@@ -1,0 +1,114 @@
+{
+  "name": "TryNearby",
+  "bin": "trynearby-ds",
+  "source": "github:anwarlemu/trynearby-brand-cli#release",
+  "registryUrl": "https://trynearby-ds.agencidev.com",
+  "site": "https://www.trynearby.com",
+  "reference": "https://trynearby-hero-preview.vercel.app",
+  "domain": "trynearby.com",
+  "framework": "react",
+  "elementPrefix": "tn",
+  "assetBase": "/trynearby-ds",
+  "tagline": "Word of mouth for local businesses.",
+  "fonts": {
+    "$comment": "Faces from the site (Parkinsans for headings, labels and figures; DM Sans for copy), both OFL (licenses/README.md). use web: the variable files the site serves (Latin). use render: static instances cut with fontTools for the image and video renderers.",
+    "files": [
+      {
+        "family": "Parkinsans",
+        "weight": 600,
+        "range": "300 800",
+        "file": "Parkinsans.woff2",
+        "role": "heading",
+        "use": "web",
+        "license": "licenses/README.md"
+      },
+      {
+        "family": "Parkinsans",
+        "weight": 600,
+        "file": "Parkinsans-600.woff2",
+        "role": "heading",
+        "use": "render",
+        "license": "licenses/README.md"
+      },
+      {
+        "family": "Parkinsans",
+        "weight": 800,
+        "file": "Parkinsans-800.woff2",
+        "role": "display",
+        "use": "render",
+        "license": "licenses/README.md"
+      },
+      {
+        "family": "DM Sans",
+        "weight": 400,
+        "range": "100 1000",
+        "file": "DMSans.woff2",
+        "role": "text",
+        "use": "web",
+        "license": "licenses/README.md"
+      },
+      {
+        "family": "DM Sans",
+        "weight": 400,
+        "file": "DMSans-400.woff2",
+        "role": "text",
+        "use": "render",
+        "license": "licenses/README.md"
+      },
+      {
+        "family": "DM Sans",
+        "weight": 600,
+        "file": "DMSans-600.woff2",
+        "role": "text-strong",
+        "use": "render",
+        "license": "licenses/README.md"
+      }
+    ],
+    "css": ""
+  },
+  "icons": {
+    "name": "Lucide",
+    "packages": [
+      "lucide-react",
+      "lucide",
+      "lucide-vue-next",
+      "@lucide/svelte",
+      "lucide-svelte",
+      "lucide-angular",
+      "lucide-solid",
+      "lucide-preact"
+    ],
+    "stroke": 2
+  },
+  "type": {
+    "caps": false,
+    "bold": true,
+    "buttonCaps": false,
+    "$comment": "Headings, buttons, labels and figures are Parkinsans 600 (the home headline 800); copy is DM Sans 400 with 600 for names. Sentence case everywhere, nothing in capitals."
+  },
+  "logo": {
+    "source": "The site's wordmark (components/Wordmark.tsx: the pin with its ripples and the TryNearby lettering, 475x88) and logomark (public/trynearby-logomark.svg)",
+    "clearSpace": 0.5,
+    "clearSpaceText": "Keep clear space of at least half the pin's height on every side. Never recolor the pin or its ripples, never stretch it, never set the lettering without the pin.",
+    "markHeight": {
+      "mark": 0.74,
+      "horizontal": 0.74
+    },
+    "minHeight": {
+      "mark": 16,
+      "horizontal": 18
+    },
+    "rules": [
+      "The pin is orange with peach ripples; the lettering is orange.",
+      "On ink, the same colors: orange holds on ink and on cream.",
+      "The pin blinks: its eyes close and open now and then (the blinking logo). Never animate anything else in the mark.",
+      "Never recolor, outline or distort it."
+    ]
+  },
+  "groups": {
+    "ui": "Components",
+    "site": "Site",
+    "visuals": "Brand",
+    "pages": "Pages"
+  }
+}
