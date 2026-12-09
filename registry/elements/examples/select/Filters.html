@@ -1,0 +1,12 @@
+<!-- Two filters for a search: a cuisine to pick (a placeholder until then) and the order, already chosen. -->
+<div class="flex min-h-72 w-72 max-w-full flex-col gap-6">
+  <div class="flex flex-col gap-2">
+    <label for="select-discipline" class="type-label text-fg-soft">Cuisine</label>
+    <tn-select id="select-discipline" aria-label="Cuisine" name="cuisine" placeholder="Any cuisine" options='[{"value":"product","label":"Tacos"},{"value":"brand","label":"Noodles"},{"value":"build","label":"Bakery"},{"value":"hardware","label":"Sushi","disabled":true}]'></tn-select>
+  </div>
+  <div class="flex flex-col gap-2">
+    <label for="select-order" class="type-label text-fg-soft">Sort by</label>
+    <tn-select id="select-order" aria-label="Sort by" name="order" value="longest" options='[{"value":"newest","label":"Newest first"},{"value":"longest","label":"Longest running"},{"value":"comments","label":"Most comments"}]'></tn-select>
+    <p class="type-caption text-fg-muted">The longest restaurants first.</p>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+<!-- A restaurant's tools as a menubar: the restaurant itself, how its visits are sorted, and who sees it. Open one, then point
+     at the next or press Right. -->
+<div class="min-h-72">
+  <tn-menubar label="Restaurant">
+    <tn-menubar-menu label="Restaurant">
+      <tn-menubar-item shortcut="⌘N"><i data-lucide="folder-plus" data-size="16" data-stroke-width="1.5" class="shrink-0 text-fg-muted" aria-hidden="true"></i>New restaurant</tn-menubar-item>
+      <tn-menubar-item><i data-lucide="copy" data-size="16" data-stroke-width="1.5" class="shrink-0 text-fg-muted" aria-hidden="true"></i>Duplicate</tn-menubar-item>
+      <tn-menubar-item><i data-lucide="download" data-size="16" data-stroke-width="1.5" class="shrink-0 text-fg-muted" aria-hidden="true"></i>Export as PDF</tn-menubar-item>
+      <tn-menubar-separator></tn-menubar-separator>
+      <tn-menubar-item danger><i data-lucide="trash-2" data-size="16" data-stroke-width="1.5" class="shrink-0" aria-hidden="true"></i>Archive restaurant</tn-menubar-item>
+    </tn-menubar-menu>
+    <tn-menubar-menu label="View">
+      <tn-menubar-label>Sort visits</tn-menubar-label>
+      <tn-menubar-item item-role="menuitemradio" data-sort="newest" checked>Newest first</tn-menubar-item>
+      <tn-menubar-item item-role="menuitemradio" data-sort="longest">Longest running</tn-menubar-item>
+      <tn-menubar-item item-role="menuitemradio" data-sort="comments">Most comments</tn-menubar-item>
+    </tn-menubar-menu>
+    <tn-menubar-menu label="Share">
+      <tn-menubar-item><i data-lucide="link" data-size="16" data-stroke-width="1.5" class="shrink-0 text-fg-muted" aria-hidden="true"></i>Copy link</tn-menubar-item>
+      <tn-menubar-item><i data-lucide="user-plus" data-size="16" data-stroke-width="1.5" class="shrink-0 text-fg-muted" aria-hidden="true"></i>Invite a teammate</tn-menubar-item>
+    </tn-menubar-menu>
+  </tn-menubar>
+</div>
+<script type="module">
+  const rows = document.querySelectorAll('tn-menubar-item[data-sort]')
+  for (const row of rows) row.addEventListener('select', () => { for (const r of rows) r.checked = r === row })
+</script>

@@ -1,0 +1,4 @@
+/* Logo.tsx's blink, as it is. */
+.ds-logo-eyes { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) { .ds-logo-eyes { animation: ds-logo-blink 4.2s var(--ds-easing-in-out) infinite; } }
+@keyframes ds-logo-blink { 0%, 92%, 100% { transform: none; } 95% { transform: scaleY(0.12); } }

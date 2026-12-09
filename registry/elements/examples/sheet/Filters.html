@@ -1,0 +1,25 @@
+<!-- A restaurant list's filters in a sheet at the right edge: two fields and the buttons at the foot. Escape, Close or the
+     dimmed page closes it. -->
+<div class="flex min-h-40 items-center justify-center">
+  <tn-button id="filters-open" variant="secondary"><i data-lucide="sliders-horizontal" data-size="16" data-stroke-width="1.5" aria-hidden="true"></i>Filters</tn-button>
+  <tn-sheet id="filters-sheet" heading="Filter restaurants" description="Narrow the list to one creator and how long the work ran.">
+    <div class="flex flex-col gap-6">
+      <div class="flex flex-col gap-2">
+        <label for="sheet-client" class="type-label text-fg-soft">Creator</label>
+        <tn-input id="sheet-client" name="creator" value="Acme" aria-label="Creator"></tn-input>
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="sheet-days" class="type-label text-fg-soft">Longer than</label>
+        <tn-input id="sheet-days" name="days" value="4 weeks" aria-label="Longer than"></tn-input>
+        <p class="type-caption text-fg-muted">Counts from the first visit.</p>
+      </div>
+    </div>
+    <tn-button slot="foot" variant="ghost" data-close>Reset</tn-button>
+    <tn-button slot="foot" data-close>Show results</tn-button>
+  </tn-sheet>
+</div>
+<script type="module">
+  const sheet = document.getElementById('filters-sheet')
+  document.getElementById('filters-open').addEventListener('click', () => { sheet.open = true })
+  for (const b of sheet.querySelectorAll('[data-close]')) b.addEventListener('click', () => { sheet.open = false })
+</script>

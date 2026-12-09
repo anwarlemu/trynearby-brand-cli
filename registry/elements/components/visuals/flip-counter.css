@@ -1,0 +1,8 @@
+/* FlipCounter.tsx's flaps, as they are. */
+@media (prefers-reduced-motion: no-preference) {
+  .ds-flap-fall { transform-origin: 50%; backface-visibility: hidden; animation: ds-flap-fall var(--ds-duration-glide) var(--ds-easing-in-out) both; }
+  .ds-flap-land { transform-origin: 50%; backface-visibility: hidden; animation: ds-flap-land var(--ds-duration-land) var(--ds-easing-out) var(--ds-duration-glide) both; }
+}
+@media (prefers-reduced-motion: reduce) { .ds-flap-fall, .ds-flap-land { display: none; } }
+@keyframes ds-flap-fall { from { transform: rotateX(0); } to { transform: rotateX(-90deg); filter: brightness(0.8); } }
+@keyframes ds-flap-land { from { transform: rotateX(90deg); filter: brightness(0.8); } 70% { transform: rotateX(-8deg); filter: none; } to { transform: rotateX(0); } }

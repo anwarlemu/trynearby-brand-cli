@@ -1,0 +1,18 @@
+<!-- A list that shows its first restaurants and opens to the rest, open with the page. -->
+<div class="w-100 max-w-full">
+  <p class="py-2 type-ui text-fg">Acme Tacos</p>
+  <tn-collapsible id="restaurants-more" open>
+    <span slot="trigger" class="contents"><span class="text-fg-muted" data-label>Show fewer restaurants</span></span>
+    <ul class="flex flex-col">
+      <li class="py-2 type-ui text-fg">Acme Noodles</li>
+      <li class="py-2 type-ui text-fg">Acme Bakery</li>
+      <li class="py-2 type-ui text-fg">Acme Cafe</li>
+    </ul>
+  </tn-collapsible>
+</div>
+<script type="module">
+  const more = document.getElementById('restaurants-more')
+  more.addEventListener('open-change', (e) => {
+    more.querySelector('[data-label]').textContent = e.detail.value ? 'Show fewer restaurants' : 'Show 3 more restaurants'
+  })
+</script>

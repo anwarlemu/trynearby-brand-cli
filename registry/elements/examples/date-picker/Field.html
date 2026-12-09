@@ -1,0 +1,12 @@
+<!-- A restaurant's start date in a form: a label over the field, a hint under it. -->
+<div class="flex h-110 w-full max-w-80 flex-col gap-2">
+  <label for="restaurant-start" class="type-label text-fg-muted">Restaurant starts</label>
+  <tn-date-picker id="restaurant-start" aria-label="Restaurant starts" aria-description="The day of the first visit."></tn-date-picker>
+  <p id="restaurant-start-hint" class="type-caption text-fg-muted">The day of the first visit.</p>
+</div>
+<script type="module">
+  const picker = document.getElementById('restaurant-start')
+  picker.addEventListener('change', () => {
+    document.getElementById('restaurant-start-hint').textContent = picker.value ? `Kickoff on ${picker.value.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}.` : 'The day of the first visit.'
+  })
+</script>

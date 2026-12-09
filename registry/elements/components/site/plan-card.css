@@ -1,0 +1,3 @@
+/* PlanCard.tsx's thumb, as it is. */
+.ds-plan-thumb { transition: transform var(--ds-duration-glide) var(--ds-easing-out); }
+@media (prefers-reduced-motion: reduce) { .ds-plan-thumb { transition: none; } }

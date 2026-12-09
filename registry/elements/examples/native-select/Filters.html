@@ -1,0 +1,20 @@
+<!-- Two filters over a search: what the work is and how long it ran. -->
+<div class="grid w-full max-w-120 gap-4 sm:grid-cols-2">
+  <div class="flex flex-col gap-2">
+    <label for="native-select-discipline" class="type-label text-fg-soft">Cuisine</label>
+    <tn-native-select id="native-select-discipline" name="cuisine" value="product" aria-label="Cuisine">
+      <option value="all">All cuisines</option>
+      <option value="product">Tacos</option>
+      <option value="brand">Noodles</option>
+      <option value="build">Bakery</option>
+    </tn-native-select>
+  </div>
+  <div class="flex flex-col gap-2">
+    <label for="native-select-range" class="type-label text-fg-soft">Longer than</label>
+    <tn-native-select id="native-select-range" name="range" value="30" aria-label="Longer than">
+      <option value="7">Two weeks</option>
+      <option value="30">A month</option>
+      <option value="90">A quarter</option>
+    </tn-native-select>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<!-- Press Share: a note rises in the corner, with Undo. Press it quickly and they stack, three at most; point at the
+     stack to spread it out and hold their time. -->
+<div class="flex min-h-72 flex-wrap items-start justify-center gap-2">
+  <tn-button id="sonner-save">Share</tn-button>
+  <tn-button id="sonner-track" variant="secondary">Send message</tn-button>
+  <tn-sonner id="sonner"></tn-sonner>
+</div>
+<script type="module">
+  const sonner = document.getElementById('sonner')
+  let count = 23
+  document.getElementById('sonner-save').addEventListener('click', () => {
+    count += 1
+    sonner.toast('Shared', { description: `Acme Tacos is open to ${count} people.`, action: { label: 'Undo' } })
+  })
+  document.getElementById('sonner-track').addEventListener('click', () => {
+    sonner.toast('Message sent', { description: 'We reply within a day.' })
+  })
+</script>

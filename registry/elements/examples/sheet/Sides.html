@@ -1,0 +1,16 @@
+<!-- The four edges a sheet comes from: right and left for details beside the page, top and bottom for a short row. -->
+<div class="flex min-h-40 flex-wrap items-center justify-center gap-2">
+  <tn-button variant="secondary" data-side="top">Top</tn-button>
+  <tn-button variant="secondary" data-side="right">Right</tn-button>
+  <tn-button variant="secondary" data-side="bottom">Bottom</tn-button>
+  <tn-button variant="secondary" data-side="left">Left</tn-button>
+  <tn-sheet side="top" heading="Acme" description="A partner since January: 3 restaurants, 1 in review."><p class="type-ui text-fg-soft">Open the creator to see every restaurant and who works on it.</p></tn-sheet>
+  <tn-sheet side="right" heading="Acme" description="A partner since January: 3 restaurants, 1 in review."><p class="type-ui text-fg-soft">Open the creator to see every restaurant and who works on it.</p></tn-sheet>
+  <tn-sheet side="bottom" heading="Acme" description="A partner since January: 3 restaurants, 1 in review."><p class="type-ui text-fg-soft">Open the creator to see every restaurant and who works on it.</p></tn-sheet>
+  <tn-sheet side="left" heading="Acme" description="A partner since January: 3 restaurants, 1 in review."><p class="type-ui text-fg-soft">Open the creator to see every restaurant and who works on it.</p></tn-sheet>
+</div>
+<script type="module">
+  for (const b of document.querySelectorAll('tn-button[data-side]')) {
+    b.addEventListener('click', () => { document.querySelector(`tn-sheet[side="${b.dataset.side}"]`).open = true })
+  }
+</script>

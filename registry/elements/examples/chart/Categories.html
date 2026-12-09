@@ -1,0 +1,15 @@
+<!-- Hours per day by cuisine over two weeks: five series in the brand's order, monochrome and every other one dashed. Point at the plot to
+     read a day. Sample data. -->
+<div class="w-full max-w-238">
+  <tn-line-chart id="categories-chart" heading="Hours per day"></tn-line-chart>
+</div>
+<script type="module">
+  const day = (i) => Date.UTC(2026, 10, 2 + i)
+  const categories = ['Product', 'Brand', 'Coffee', 'Web', 'Mobile']
+  const chart = document.getElementById('categories-chart')
+  chart.format = (v) => `${Math.round(v)} hours`
+  chart.series = categories.map((label, k) => ({
+    label,
+    points: Array.from({ length: 14 }, (_, i) => ({ t: day(i), v: Math.round(30 - k * 4 + ((i * (k + 3) * 7) % 11) + i * (1 - k * 0.15)) })),
+  }))
+</script>

@@ -1,0 +1,6 @@
+/* ChalkRings.tsx's turning, as it is. */
+@media (prefers-reduced-motion: no-preference) {
+  .ds-rings-turn { animation: ds-rings-turn 160s linear infinite; }
+  .ds-rings-turn-back { animation: ds-rings-turn 120s linear infinite reverse; }
+}
+@keyframes ds-rings-turn { to { rotate: 360deg; } }

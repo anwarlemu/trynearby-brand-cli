@@ -1,0 +1,23 @@
+<!-- Pick a cuisine to filter by: type to narrow the list, arrows to move, Enter to pick. Counts are open restaurants. -->
+<div class="flex h-96 w-72 max-w-full flex-col gap-2">
+  <label for="combobox-discipline" class="type-label text-fg-soft">Cuisine</label>
+  <tn-combobox id="combobox-discipline" value="" label="Cuisine" placeholder="Choose a cuisine" filter-label="Filter cuisines" match-width></tn-combobox>
+  <p id="combobox-discipline-note" class="type-caption text-fg-muted" aria-live="polite">Filter by one cuisine at a time.</p>
+</div>
+<script type="module">
+  await customElements.whenDefined('tn-combobox')
+  const categories = [
+    { value: 'product', label: 'Tacos', hint: '12' },
+    { value: 'brand', label: 'Noodles', hint: '8' },
+    { value: 'strategy', label: 'Coffee', hint: '6' },
+    { value: 'web', label: 'Web development', hint: '5' },
+    { value: 'mobile', label: 'Mobile development', hint: '4' },
+    { value: 'systems', label: 'Design systems', hint: '3' },
+    { value: 'research', label: 'Research', hint: '2' },
+  ]
+  const box = document.getElementById('combobox-discipline')
+  box.options = categories
+  box.addEventListener('change', () => {
+    document.getElementById('combobox-discipline-note').textContent = `Showing ${categories.find((c) => c.value === box.value)?.label} restaurants.`
+  })
+</script>

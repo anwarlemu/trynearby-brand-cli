@@ -1,0 +1,13 @@
+<!-- Archiving a restaurant asks first: focus starts on Cancel, and only a choice closes it. The line under says what happened. -->
+<div class="flex min-h-72 flex-col items-center justify-center gap-3">
+  <tn-button id="archive-project" variant="secondary">Archive restaurant</tn-button>
+  <p id="archive-project-note" class="type-caption text-fg-muted" aria-live="polite">Acme Tacos: 48 visits.</p>
+  <tn-alert-dialog id="archive-project-dialog" heading="Archive this restaurant?" description="Acme Tacos and its 48 visits leave everyone's list. This can't be undone." action="Archive restaurant"></tn-alert-dialog>
+</div>
+<script type="module">
+  const dialog = document.getElementById('archive-project-dialog')
+  const note = document.getElementById('archive-project-note')
+  document.getElementById('archive-project').addEventListener('click', () => { dialog.open = true })
+  dialog.addEventListener('confirm', () => { note.textContent = 'Restaurant archived.' })
+  dialog.addEventListener('cancel', () => { note.textContent = 'Kept the restaurant.' })
+</script>

@@ -1,0 +1,39 @@
+<!-- The app's rail: the logo and the fold button at the top, a label over each group, the page you are on in white,
+     and the account at the foot. Fold it to icons with the button. -->
+<div class="flex h-120 overflow-hidden rounded-container border border-edge">
+  <tn-sidebar id="app-rail" label="App" collapsible>
+    <tn-logo slot="head" height="20"></tn-logo>
+    <tn-sidebar-label>Team</tn-sidebar-label>
+    <tn-sidebar-link href="#" active><i data-lucide="search" slot="icon" data-size="16" data-stroke-width="1.5" aria-hidden="true"></i>Search</tn-sidebar-link>
+    <tn-sidebar-link href="#"><i data-lucide="compass" slot="icon" data-size="16" data-stroke-width="1.5" aria-hidden="true"></i>Work</tn-sidebar-link>
+    <tn-sidebar-link href="#" status="12"><i data-lucide="store" slot="icon" data-size="16" data-stroke-width="1.5" aria-hidden="true"></i>Creators</tn-sidebar-link>
+    <tn-sidebar-link href="#" status="8"><i data-lucide="users" slot="icon" data-size="16" data-stroke-width="1.5" aria-hidden="true"></i>Team</tn-sidebar-link>
+    <tn-sidebar-label>Restaurants</tn-sidebar-label>
+    <tn-sidebar-link href="#" status="24"><i data-lucide="folder" slot="icon" data-size="16" data-stroke-width="1.5" aria-hidden="true"></i>Acme Tacos</tn-sidebar-link>
+    <tn-sidebar-link href="#" status="9"><i data-lucide="folder" slot="icon" data-size="16" data-stroke-width="1.5" aria-hidden="true"></i>Acme Noodles</tn-sidebar-link>
+    <tn-sidebar-link href="#"><i data-lucide="bookmark" slot="icon" data-size="16" data-stroke-width="1.5" aria-hidden="true"></i>Saved</tn-sidebar-link>
+    <div slot="foot" class="flex flex-col gap-0.5">
+      <tn-sidebar-link href="#" data-static><i data-lucide="settings" slot="icon" data-size="16" data-stroke-width="1.5" aria-hidden="true"></i>Settings</tn-sidebar-link>
+      <div class="flex flex-col px-3 pt-2">
+        <span class="type-ui-strong text-fg">Acme</span>
+        <span class="type-caption text-fg-muted">Monthly plan</span>
+      </div>
+    </div>
+  </tn-sidebar>
+  <div class="hidden min-w-0 flex-1 flex-col gap-2 p-8 md:flex">
+    <h2 id="app-page" class="type-heading-3 text-fg">Search</h2>
+    <p class="type-ui text-fg-muted">Tacos thinking and implementation.</p>
+  </div>
+</div>
+<script type="module">
+  const rail = document.getElementById('app-rail')
+  const links = rail.querySelectorAll('tn-sidebar-link:not([data-static])')
+  for (const link of rail.querySelectorAll('tn-sidebar-link')) {
+    link.addEventListener('click', (event) => {
+      event.preventDefault()
+      if (link.hasAttribute('data-static')) return
+      for (const l of links) l.active = l === link
+      document.getElementById('app-page').textContent = link.textContent.trim()
+    })
+  }
+</script>

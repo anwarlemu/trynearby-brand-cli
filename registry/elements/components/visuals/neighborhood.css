@@ -1,0 +1,6 @@
+/* Neighborhood.tsx's windows, as they are. */
+@media (prefers-reduced-motion: no-preference) {
+  .ds-home-lit { animation: ds-home-lit 7.2s var(--ds-easing-out) infinite; animation-delay: calc(var(--n) * 1.2s); }
+}
+@media (prefers-reduced-motion: reduce) { .ds-home:nth-child(odd of .ds-home) .ds-home-lit { opacity: 1; } }
+@keyframes ds-home-lit { 0% { opacity: 0; } 5%, 32% { opacity: 1; } 46%, 100% { opacity: 0; } }

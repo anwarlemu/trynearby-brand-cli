@@ -1,0 +1,9 @@
+<!-- The hero's live counter. Press the button: the digits that change flip over. -->
+<div class="flex flex-col items-center gap-6">
+  <tn-flip-counter id="visits" value="4589"></tn-flip-counter>
+  <tn-button id="add-visit" variant="secondary" size="sm">Add a visit</tn-button>
+</div>
+<script type="module">
+  const counter = document.getElementById('visits')
+  document.getElementById('add-visit').addEventListener('click', () => { counter.value = counter.value + 1 })
+</script>

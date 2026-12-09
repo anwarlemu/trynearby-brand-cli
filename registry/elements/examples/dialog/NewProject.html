@@ -1,0 +1,28 @@
+<!-- A new restaurant in a short form: the button opens it on the Name field, Enter creates it, Escape or the scrim closes it. -->
+<div class="flex min-h-96 flex-col items-center justify-center gap-3">
+  <tn-button id="new-project">New restaurant</tn-button>
+  <p id="new-project-note" class="type-caption text-fg-muted" aria-live="polite">Restaurants hold the work for one creator.</p>
+  <tn-dialog id="new-project-dialog" heading="New restaurant" description="Name it after the creator and the work.">
+    <form class="flex flex-col gap-6">
+      <div class="flex flex-col gap-2">
+        <label for="new-project-name" class="type-label text-fg-soft">Name</label>
+        <tn-input id="new-project-name" name="name" placeholder="Acme Tacos" aria-label="Name"></tn-input>
+      </div>
+      <div class="flex flex-wrap justify-end gap-2">
+        <tn-button variant="secondary" data-close>Cancel</tn-button>
+        <tn-button type="submit">Create restaurant</tn-button>
+      </div>
+    </form>
+  </tn-dialog>
+</div>
+<script type="module">
+  const dialog = document.getElementById('new-project-dialog')
+  document.getElementById('new-project').addEventListener('click', () => { dialog.open = true })
+  dialog.querySelector('[data-close]').addEventListener('click', () => { dialog.open = false })
+  dialog.querySelector('form').addEventListener('submit', (event) => {
+    event.preventDefault()
+    const name = new FormData(event.currentTarget).get('name') || 'Untitled restaurant'
+    document.getElementById('new-project-note').textContent = `Created ${name}.`
+    dialog.open = false
+  })
+</script>

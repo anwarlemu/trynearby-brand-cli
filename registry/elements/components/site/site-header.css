@@ -1,0 +1,3 @@
+/* SiteHeader.tsx's panel entrance, as it is. */
+@media (prefers-reduced-motion: no-preference) { .ds-header-panel { animation: ds-header-in var(--ds-duration-enter) var(--ds-easing-out); } }
+@keyframes ds-header-in { from { opacity: 0; transform: translateY(-4px); } }
