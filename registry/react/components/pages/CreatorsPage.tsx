@@ -1,3 +1,4 @@
+'use client'
 import type { FormEvent } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { artSrc } from '@/lib/art'
