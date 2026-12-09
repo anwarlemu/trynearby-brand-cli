@@ -39,8 +39,8 @@ export default Slider
 
 const css = `
 .ds-slider { position: relative; display: flex; width: 100%; height: var(--ds-size-control-sm); align-items: center; }
-.ds-slider-track { position: absolute; right: 0; left: 0; height: var(--ds-space-xs); overflow: hidden; border-radius: var(--ds-radius-sm); background: var(--ds-color-edge-strong); pointer-events: none; }
-.ds-slider-track > span { display: block; width: var(--p); height: 100%; background: var(--ds-color-fg); }
+.ds-slider-track { position: absolute; right: 0; left: 0; height: var(--ds-space-sm); overflow: hidden; border-radius: var(--ds-radius-full); background: var(--ds-color-surface-subtle); pointer-events: none; }
+.ds-slider-track > span { display: block; width: var(--p); height: 100%; background: var(--ds-color-surface-accent); }
 .ds-slider[data-disabled] .ds-slider-track > span { background: var(--ds-color-action-disabled-fg); }
 .ds-slider > input { position: relative; width: 100%; height: 100%; margin: 0; background: transparent; appearance: none; cursor: pointer; }
 .ds-slider > input:disabled { cursor: not-allowed; }

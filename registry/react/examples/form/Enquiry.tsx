@@ -49,7 +49,7 @@ export default function Message() {
               <Field label="Needs">
                 {({ id }) => (
                   <NativeSelect id={id} value={values.needs} onChange={e => set('needs', e.target.value)}>
-                    <option value="product">Tacos</option><option value="brand">Noodles</option><option value="all">Both, and the build</option>
+                    <option value="owners">Tacos</option><option value="brand">Noodles</option><option value="all">Both, and the build</option>
                   </NativeSelect>
                 )}
               </Field>

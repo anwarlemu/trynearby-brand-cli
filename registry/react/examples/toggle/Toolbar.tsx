@@ -5,8 +5,8 @@ import { Toggle } from '@/react/components/ui/Toggle'
 export default function Toolbar() {
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <Toggle defaultPressed><Play size={16} strokeWidth={1.5} aria-hidden="true" />Product</Toggle>
-      <Toggle><Grid2x2 size={16} strokeWidth={1.5} aria-hidden="true" />Brand</Toggle>
+      <Toggle defaultPressed><Play size={16} strokeWidth={1.5} aria-hidden="true" />Tacos</Toggle>
+      <Toggle><Grid2x2 size={16} strokeWidth={1.5} aria-hidden="true" />Noodles</Toggle>
       <Toggle variant="outline" icon aria-label="Saved only"><Bookmark size={16} strokeWidth={1.5} aria-hidden="true" /></Toggle>
       <Toggle variant="outline" disabled>Sushi</Toggle>
     </div>

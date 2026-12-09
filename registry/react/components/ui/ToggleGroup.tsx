@@ -41,7 +41,7 @@ export function ToggleGroup<T extends string>({ options, label, multiple, size =
     else setModel(model === v ? null : v)
   }
   return (
-    <div data-ds="toggle-group" role="group" aria-label={label} className={cn('inline-flex max-w-full rounded-control bg-surface-subtle shadow-[inset_0_0_0_var(--ds-border-hairline)_var(--ds-color-neutral-4)]', className)}>
+    <div data-ds="toggle-group" role="group" aria-label={label} className={cn('inline-flex max-w-full rounded-control border-2 border-edge-strong bg-surface-raised shadow-ds-control', className)}>
       <div className="flex min-w-0 items-center gap-1 overflow-x-auto p-1 fade-x">
         {options.map(norm).map(o => (
           <button

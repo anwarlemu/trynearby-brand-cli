@@ -3,7 +3,7 @@ name: spinner
 title: Spinner
 type: registry:ui
 group: ui
-description: "Work with no known end: a quarter arc in orange turning on a peach ring at a constant speed. With reduced motion it breathes instead of turning."
+description: "Work with no known end: a quarter arc in ink turning on a faint ring at a constant speed. With reduced motion it breathes instead of turning."
 use_for: "A search, a save or a load that takes more than a moment, beside the words that say what is happening or inside the busy button."
 never:
   - "A spinner where the shape of the content is known: use Skeleton"

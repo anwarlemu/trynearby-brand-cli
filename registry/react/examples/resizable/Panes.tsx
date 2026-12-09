@@ -20,7 +20,7 @@ export default function Panes() {
         <div className="flex h-full flex-col gap-3 p-4">
           <p className="type-label text-fg-soft">Visit</p>
           <div className="flex-1 rounded-control bg-surface-raised" />
-          <p className="type-caption text-fg-muted">Signup, second step. Updated today.</p>
+          <p className="type-caption text-fg-muted">Lunch rush at Acme Tacos. Posted today.</p>
         </div>
       }
     />

@@ -3,7 +3,7 @@ name: calendar
 title: Calendar
 type: registry:ui
 group: ui
-description: "A month to pick a day from: 40px day cells, the picked day orange in an ink ring, today ringed in ink, the months either side faint. Arrows, Home, End and Page Up and Down move; Enter picks."
+description: "A month to pick a day from: 40px day cells, the picked day in ink with a cream figure, today ringed in ink, the months either side faint. Arrows, Home, End and Page Up and Down move; Enter picks."
 use_for: "Picking a kickoff, a launch day or a review on a page with room for the month. In a field, use the date picker."
 never:
   - "A color for the picked day or today"

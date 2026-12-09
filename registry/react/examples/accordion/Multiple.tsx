@@ -5,7 +5,7 @@ import { AccordionItem } from '@/react/components/ui/AccordionItem'
 export default function Multiple() {
   return (
     <Accordion multiple defaultValue={['design', 'engineering']} className="w-120 max-w-full">
-      <AccordionItem value="design" title="Design">Tacos, branding, design systems.</AccordionItem>
+      <AccordionItem value="design" title="Food">Tacos, noodles, coffee and bakeries.</AccordionItem>
       <AccordionItem value="engineering" title="Engineering">Web, iOS, Android.</AccordionItem>
       <AccordionItem value="hardware" title="Sushi" disabled>Coming soon.</AccordionItem>
     </Accordion>

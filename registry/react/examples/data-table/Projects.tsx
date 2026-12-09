@@ -4,7 +4,7 @@ import { DataTable } from '@/react/components/ui/DataTable'
 // page.
 const formats = ['Tacos', 'Noodles', 'Bakery']
 const statuses = ['In progress', 'Shipped']
-const names = ['onboarding', 'dashboard', 'brand system', 'website', 'mobile app', 'billing', 'design system', 'help center']
+const names = ['Tacos', 'Noodles', 'Cafe', 'Pizza', 'Bakery', 'Pita', 'Sushi', 'Ramen']
 const rows = Array.from({ length: 17 }, (_, i) => ({
   id: `p-${i + 1}`,
   name: `Acme ${names[i % names.length]!}${i >= names.length ? ` ${Math.floor(i / names.length) + 1}` : ''}`,

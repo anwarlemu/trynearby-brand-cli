@@ -27,11 +27,11 @@ export function Progress({ value, max = 100, label, className }: ProgressProps) 
         aria-valuemin={0}
         aria-valuemax={max}
         aria-valuenow={known ? value : undefined}
-        className={cn('relative h-1.5 w-full overflow-hidden rounded-full bg-edge-strong', className)}
+        className={cn('relative h-3 w-full overflow-hidden rounded-full border-2 border-edge-strong bg-surface-peach', className)}
       >
         {known
-          ? <div className="h-full w-full rounded-full bg-fg transition-transform duration-260 ease-out motion-reduce:transition-none" style={{ transform: `translateX(-${(1 - share) * 100}%)` }} />
-          : <div className="ds-progress-sweep h-full w-2/5 rounded-full bg-fg" />}
+          ? <div className="h-full w-full rounded-full bg-surface-accent transition-transform duration-260 ease-out motion-reduce:transition-none" style={{ transform: `translateX(-${(1 - share) * 100}%)` }} />
+          : <div className="ds-progress-sweep h-full w-2/5 rounded-full bg-surface-accent" />}
       </div>
     </>
   )

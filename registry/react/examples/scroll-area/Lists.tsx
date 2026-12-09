@@ -7,7 +7,7 @@ const PROJECTS = [
   'Acme Cafe',
   'Acme Bakery',
   'Acme Pizza',
-  'Acme billing',
+  'Acme Bakery',
   'Acme help center',
   'Acme settings',
   'Acme search',

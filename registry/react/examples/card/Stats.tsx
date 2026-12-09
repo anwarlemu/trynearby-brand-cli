@@ -5,7 +5,7 @@ export default function Stats() {
   return (
     <div className="grid gap-4 sm:grid-cols-3">
       <Card title="48" description="Visits shipped for Acme this month" />
-      <Card title="112" description="Components in the Acme design system" />
+      <Card title="112" description="Creator visits at Acme Tacos this year" />
       <Card title="6" description="Posts in review this week" />
     </div>
   )

@@ -8,8 +8,8 @@ Every item is written in React (`registry/react`, the source of truth) and porte
 | A control with variants and sizes, form-associated, a link form | button | `VARIANTS`/`SIZES`/`PADDING` maps, one padding class per state, `HostLayoutController` |
 | A native field with a value | input | `DsFormElement`, `delegatesFocus`, `live(this.value)`, `setFormValue`, Enter submits |
 | Slots and a title | card | `heading` for `title`, `hasSlot('actions')`, layout classes on the host |
-| A composite that uses another element | search-bar | `import '@/elements/components/ui/button'`, `<tn-button>` in the template, an event with detail |
-| A generated graphic whose host is the box | no-signal | `:host` in a sibling `.css`, `cover`, inline aspect ratio, `svg` templates for SVG children |
+| A composite that uses another element | site-header | `import '@/elements/components/ui/button'`, `<tn-button>` in the template, an event with detail |
+| A generated graphic | chalk-rings | `svg` templates for SVG children, `unsafeSVG` for markup from a lib file, keyframes in a sibling `.css` |
 | Inline SVG markup from a lib file | logo | `dangerouslySetInnerHTML` / `unsafeSVG` with the same markup |
 
 ## What an item is
@@ -46,10 +46,10 @@ Several agents run parity at once: give each its own `--parity-port` and `--out 
 
 ## Writing the React file
 
-- Classes are the theme's utilities: `bg-surface`, `bg-surface-raised` (the #171717 card), `text-fg`, `text-fg-muted`,
+- Classes are the theme's utilities: `bg-surface`, `bg-surface-raised` (the white card), `text-fg`, `text-fg-muted`,
   `border-edge-strong`, `bg-action-primary`, `rounded-control`, `h-control-md`, `type-ui-strong`, `type-heading-2`.
   No raw colors, no Tailwind palette (`bg-white` is flagged; use `bg-action-primary` or `bg-surface-inverse`), no
-  shadows, no bold. `brand/tokens.css` holds every token; add one there only when the brand assets measure it.
+  `brand/tokens.css` holds every token; add one there only when the brand assets measure it.
 - One class per property per state. `cn` does not merge: `px-0` and `px-4` together lose to the stylesheet's order
   (the square button once had an 8px wide icon). Build the list so each property appears once.
 - Props: an exported `<Name>Props` interface with JSDoc on each prop, defaults in the destructuring (the API reader and
@@ -98,7 +98,7 @@ define('card', Card)
 - The host is `display: contents` by default and the shadow root's first element is the box; `HostLayoutController`
   copies the page's layout classes (width, margins, flex) onto it. When React's root is sized and placed by the page
   (`absolute inset-0`), the host is the box instead: write the root's styles as `:host { ... }` in the `.css` and put
-  no `data-ds` inside (the host gets `data-ds` itself) (no-signal).
+  no `data-ds` inside (the host gets `data-ds` itself).
 - Properties: `static properties` plus typed fields with defaults. Never name one after an `HTMLElement` member (`id`,
   `title`, `hidden`...): `title` is `heading`, a private `id` is `headId`, `role` is `personRole`. Booleans that default to true take a
   converter (`fromAttribute: (v) => v !== 'false'`). Lists are JSON attributes or properties.
@@ -114,13 +114,14 @@ define('card', Card)
 
 ## Generated graphics
 
-`registry/lib/signal.ts` is the only way to draw the no-signal static: `signalFrame(width, height, { time, warp, frame,
-seed, grain, density })` returns gray RGBA pixels, `signalInk` where a frame is lit. `registry/lib/no-signal.ts` runs it
-on a canvas for both flavors. The CLI draws with the same code (`build/generators/signal.mjs`).
+`registry/lib/rings.ts` is the only way to draw the chalk rings: `ringList({ rings, start, gap, stroke, onColor })`
+gives each ring's radius, strength, width, dashes and turning layer, `ringCircles` its SVG, `chalkFilter` the chalk
+edge, `startClickRipples` the click ripples. Both flavors and the CLI (`build/generators/rings.mjs`) draw with it.
+Drawings come from `brand/art` through `lib/art.ts`: never inline or redraw one.
 
 ## Docs and data
 
 - `description` and `use_for` say what it is and when to use it in the brand's voice (short declarative sentences);
-  `never` lists the misuses the guidelines name; `source` names the site file it comes from (github.com/anwarlemu/trynearby-website), or says it is shadcn's in the tokens.
-- Example data is Acme or the brand's own copy ("Product design thinking and implementation.", "ongoing monthly
-  partnerships, cancellable at any time"). Never a client's name or work, never a real person's name.
+  `never` lists the misuses the guidelines name; `source` names the site file it comes from (github.com/anwarlemu/trynearby-website, branch pages/first-sketches), or says it is shadcn's in the tokens.
+- Example data is Acme or the brand's own copy ("Word of mouth for local businesses.", "$399 a month per location, no
+  contract"). Never a real owner's name, a real creator's handle or a real restaurant, never a real person's name.

@@ -43,30 +43,30 @@ export default function IllustrationsPage() {
   const of = (style: string) => shots.filter((s) => s.style === style);
   return (
     <>
-      <PageHead eyebrow="Brand" title="Illustrations" description="The brand's own imagery as code: the 404 page's no-signal static, the static alone, and your pictures as the home rail. PNG and SVG from illustrate; the same inputs write the same bytes. The previews below are its output." />
+      <PageHead eyebrow="Brand" title="Illustrations" description="The brand's own imagery as files: the chalk rings on cream and on orange, and a street of the brand's drawings. PNG and SVG from illustrate; the same inputs write the same bytes. The previews below are its output." />
       <PageBody className="max-w-250">
-        <Section id="commands" title="Make them" description={<>One style per call, with <InlineCode>--image</InlineCode> where the style takes one. <InlineCode>--list</InlineCode> names every style; unknown names exit 1 with the closest match. The rules and their sources are in <InlineCode>brand/illustration.md</InlineCode>.</>}>
+        <Section id="commands" title="Make them" description={<>One style per call, with <InlineCode>--art</InlineCode> to name a street's drawings. <InlineCode>--list</InlineCode> names every style; unknown names exit 1 with the closest match. The rules and their sources are in <InlineCode>brand/illustration.md</InlineCode>.</>}>
           <div className="grid gap-2">
-            <Command command={`${CLI} illustrate signal --seed 2`} />
-            <Command command={`${CLI} illustrate field --width 1080 --height 1350`} />
-            <Command command={`${CLI} illustrate rail --image a.jpg --image b.jpg`} />
+            <Command command={`${CLI} illustrate rings`} />
+            <Command command={`${CLI} illustrate rings-color --width 1080 --height 1350`} />
+            <Command command={`${CLI} illustrate street --art shop --art walker --art cafe`} />
           </div>
         </Section>
 
-        <Section id="signal" title="No signal" description={ill.styles.signal?.description}>
-          <div className="grid gap-4 sm:grid-cols-2">{of("signal").map((s) => <Tile key={s.name} shot={s} />)}</div>
+        <Section id="rings" title="Chalk rings" description={ill.styles.rings?.description}>
+          <div className="grid gap-4 sm:grid-cols-2">{of("rings").map((s) => <Tile key={s.name} shot={s} />)}</div>
         </Section>
 
-        <Section id="field" title="Static" description={ill.styles.field?.description}>
-          <div className="grid gap-4 sm:grid-cols-2">{of("field").map((s) => <Tile key={s.name} shot={s} />)}</div>
+        <Section id="rings-color" title="Rings on orange" description={ill.styles["rings-color"]?.description}>
+          <div className="grid gap-4 sm:grid-cols-2">{of("rings-color").map((s) => <Tile key={s.name} shot={s} />)}</div>
         </Section>
 
-        <Section id="rail" title="Work rail" description={ill.styles.rail?.description}>
-          <div className="grid gap-4 sm:grid-cols-2">{of("rail").map((s) => <Tile key={s.name} shot={s} />)}</div>
+        <Section id="street" title="Street" description={ill.styles.street?.description}>
+          <div className="grid gap-4 sm:grid-cols-2">{of("street").map((s) => <Tile key={s.name} shot={s} />)}</div>
         </Section>
 
         <Section id="sources" title="Where each part comes from" description="Each style and the source it follows (brand/assets/illustrate.json).">
-          <div className="divide-y divide-edge rounded-control border border-edge px-5">
+          <div className="divide-y divide-edge rounded-container border-2 border-edge-strong bg-surface-raised px-5 shadow-ds-card">
             {Object.entries(ill.styles).map(([id, s]) => (
               <div key={id} className="grid gap-1 py-4 md:grid-cols-[10rem_1fr]">
                 <p className="type-code text-fg">{id}</p>

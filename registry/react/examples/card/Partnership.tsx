@@ -13,7 +13,7 @@ export default function Plan() {
       <ul className="flex flex-col gap-2 type-ui text-fg">
         <li>Tacos, branding and strategy</li>
         <li>Full-stack development</li>
-        <li>A design system your engineers and agents build from</li>
+        <li>A dashboard of every view, like and save</li>
       </ul>
     </Card>
   )

@@ -1,30 +1,30 @@
-# Design partnership
+# The plan
 
 <!-- An offer with a price. Run: trynearby-ds ad brand/briefs/offer.md -->
 
 ## Goal
-Sell the design partnership.
+Sell the monthly plan to restaurant owners.
 
 ## Platforms
 Instagram feed, Instagram portrait, LinkedIn
 
 ## Headline
-An embedded product team, not a vendor.
+We bring your neighbors in.
 
 ## Plan
-Design partnership
+Monthly plan
 
 ## Offer
-$5,417 a month
+$399 a month
 
 ## Supporting line
-Product design, branding and strategy. Cancel anytime.
+A new group of local creators every month. No contract, cancel anytime.
 
 ## CTA
-Book a call
+Start growing today
 
 ## Look
-dark, minimal, pricing card
+minimal, pricing card
 
 ## Must-haves
 - the price

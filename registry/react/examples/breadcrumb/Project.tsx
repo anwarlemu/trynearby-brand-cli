@@ -8,7 +8,7 @@ export default function Restaurant() {
       items={[
         { label: 'Restaurants', href: '#restaurants' },
         { label: 'Acme Tacos', href: '#acme-onboarding' },
-        { label: 'Signup, second step' },
+        { label: 'Lunch rush' },
       ]}
     />
   )

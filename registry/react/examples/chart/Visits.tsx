@@ -1,6 +1,6 @@
 import { BarChart } from '@/react/components/ui/BarChart'
 import { formatNumber, type DayPoint } from '@/lib/chart'
-// A month of site visits on the slat tile: the total in TryNearby Sans, the bars per day under it. Point at a bar to
+// A month of site visits on a white card: the total in Parkinsans, the bars per day under it. Point at a bar to
 // read it. Sample data.
 const days = Array.from({ length: 30 }, (_, i) => `2026-10-${String(i + 2).padStart(2, '0')}`)
 const points: DayPoint[] = days.map((day, i) => ({ day, value: Math.round(1800 * (0.2 + (((i * 7) % 23) / 23) ** 2 * 0.8)) }))

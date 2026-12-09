@@ -3,7 +3,7 @@ name: checkbox
 title: Checkbox
 type: registry:ui
 group: ui
-description: "A yes or no that is part of a form: a 20px box in a 2px ink outline with the small drawn corner that fills orange with an ink check, a bar for a group partly on, and a label beside it. Form-associated."
+description: "A yes or no that is part of a form: a 20px box in a 2px ink outline with the small drawn corner that fills ink with a cream check, a bar for a group partly on, and a label beside it. Form-associated."
 use_for: "Filters a person combines, consent in a form, picking rows. A setting that takes effect at once is a switch."
 never:
   - "A color for the checked box"

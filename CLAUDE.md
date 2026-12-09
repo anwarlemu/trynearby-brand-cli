@@ -11,7 +11,7 @@ different contract, written from `brand/contract.md`.
 ```sh
 bun install          # root and apps/www
 bun run build        # tsc (src -> dist), then scripts/build-brand.mjs (brand -> build: css, theme, tokens.json,
-                     # fonts, logos, icons, and build/generators: the no-signal generator bundled for node)
+                     # fonts, logos, art, icons, and build/generators: the chalk rings bundled for node)
 bun run registry     # scripts/build-registry.ts: validate, write apps/www/public/r, value check, tsc for both flavors
 bun run ci           # build, limits, registry, tests; must pass before you commit
 bun run parity       # every example as React and as web components, compared in a browser (port 3351)
@@ -24,18 +24,19 @@ sweeps it.
 
 ## Where things are
 
-- `brand/`: the only brand-specific content. `tokens.css` is the single source of values (`--ds-*`; dark, Black ground,
-  at `:root`, the brand kit's black on white under `[data-theme="light"]`; the 1080 canvas as `--ds-asset-*`, and how the
+- `brand/`: the only brand-specific content. `tokens.css` is the single source of values (`--ds-*`; the cream page at
+  `:root`, the ink block under `[data-theme="dark"]`; the 1080 canvas as `--ds-asset-*`, and how the
   product scale is derived from it in the header); `base.css` the base layer; `fade.css` the scroll fade (`fade-y`, `fade-x`, `fade-xy`), shipped with every base and the
   elements' shadow base: every scroll box that can cut content off takes it; `brand.json` names, fonts, icons, groups,
   the logo rules; `principles.md` and `principles.json` (product and website rules, voice),
-  `agent-guide.md`, `contract.md`, `elements.json` (apply's roles and per-kind recipes); `fonts/` (TryNearby Sans and ABC Diatype as the site serves them, a static Diatype for the renderers; licenses/README.md); `logo/source/` (the site's lockup and liquid-glass mark) and `logo/svg/` (every
-  lockup in black and white, split from the source paths by `scripts/make-logos.mjs`, never redrawn); (the
-  brand heat map's Light R layer as exported).
+  `agent-guide.md`, `contract.md`, `elements.json` (apply's roles and per-kind recipes); `fonts/` (Parkinsans and DM Sans as the site serves them, static instances for the renderers; OFL texts in licenses/); `logo/source/` (the site's wordmark) and `logo/svg/` (the pin and the
+  lockup in color, ink and cream, split from the source paths by `scripts/make-logos.mjs`, never redrawn); `art/` (the
+  site's drawings with neutral names and `index.json`); `assets/palette.json` (the template roles' colors, the logo tones,
+  the drawn shape of asset buttons and cards).
 - `registry/`: the library. `react/components/<group>/<Name>.tsx` (groups in brand.json: ui, product, site, visuals),
   `react/hooks/`, `react/lib/` (cn, transition), `react/examples/<item>/<Example>.tsx`; `lib/*.ts` framework-free code
-  both flavors import (`signal.ts`: the no-signal static; `no-signal.ts`: its canvas loop; `logos.ts`:
-  generated lockups); `elements/components/<group>/<name>.ts` (+ `<name>.css`), `elements/lib/` (the shared chunk),
+  both flavors import (`rings.ts`: the chalk rings and click ripples; `art.ts`: the drawings' names and sizes; `logos.ts`: the logo's
+  paths; `pages/*.ts`: the page templates' copy); `elements/components/<group>/<name>.ts` (+ `<name>.css`), `elements/lib/` (the shared chunk),
   `elements/examples/<item>/<Example>.html`; `docs/<item>.md` (frontmatter: name, title, type, group, description,
   use_for, never, source, files, examples as `Name | Label | center half`). Library files import each other as
   `@/react/...` and `@/lib/...` (React) or `@/elements/...` and `@/lib/...` (elements).
@@ -47,13 +48,13 @@ sweeps it.
 - `apps/www/`: the docs site (Next.js 16). `@` points at `registry/`, so pages and `/preview/<item>/<example>` render
   the real React files. One rail (filter, Introduction, All components, Theme, groups A to Z), component pages
   (install, previews, usage, props, React and element examples, source, previous and next), the theme page (every
-  token, the logo set, the static and the rail).
+  token, the logo set, the rings, the drawings and what moves).
 - `apps/parity/`: React and element examples in the same frame; `scripts/check-parity.mjs` compares them (pixels under
   0.5% at 1440 and 390, computed styles of every `data-ds` element, the keyboard trail and the steps in
   `apps/parity/interactions/<item>.mjs`). `PORTING.md` is the recipe.
 - `src/`: the CLI (`bin.js` -> `dist/cli.js`). `check/` (the value check), `convert/` (apply's restyle, in every file
   type including Vue SFCs), `project/graph.ts`, `commands/` (apply, add, init, library: view, search, info, diff; list,
-  tokens; image, deck, video, merch, brand, principles, component, manifest; illustrate: signal, field, rail), `assets/` (the
+  tokens; image, deck, video, merch, brand, principles, component, manifest; illustrate: rings, rings-color, street), `assets/` (the
   asset engine: scenes drawn to SVG and rasterized by resvg, templates, merch, PNG and PDF writers; layouts live in
   `brand/assets/*.json`, written by `scripts/assets/gen-*.mjs`), `image/` (fonts and text measuring),
   `brand/`, `component/` (list, inspect, emit React), `library/` (registry and project detection), `lib/brand.ts`.
@@ -61,12 +62,13 @@ sweeps it.
 
 ## Source of truth
 
-How TryNearby looks comes from the TryNearby website: github.com/anwarlemu/trynearby-website (a local clone at
-`~/Desktop/TRIAGE/Work/TryNearby/AGD`, read only): `app/globals.css` (tokens and the five type steps),
-`components/page-tokens.ts` (the plate and quiet skins), the components (nav-bar, footer, page-head, row, about-view,
-careers-section, testimonials, case-wall, home-gallery, no-signal-404), the brand kit at `/branding`, and the house
-rules in its `AGENTS.md`, measured on www.trynearby.com at 1440 and 390. `brand/site-coverage.md` maps every part to its
-source. Never ship the site's client work, team portraits, names or testimonials: examples use Acme.
+How TryNearby looks comes from the TryNearby website: github.com/anwarlemu/trynearby-website, branch
+`pages/first-sketches` (a local clone at `~/Desktop/TRIAGE/Work/Agencidev/trynearby-website`, read only; its `main` is
+older): `styles/tokens.css` (the palette, the type scale, the drawn radii), `controls.css` (the buttons, the switch),
+`forms.css`, `home.css` and `nav.css`, the sections in `components/sections`, and the drawings in
+`public/illustrations`, measured as computed styles on trynearby-hero-preview.vercel.app at 1440 and 390.
+`brand/site-coverage.md` maps every part to its source. Never ship real owners' names, creators' handles or videos:
+examples use Acme and the brand's drawings.
 
 ## Rules
 
@@ -76,7 +78,7 @@ source. Never ship the site's client work, team portraits, names or testimonials
   no ease-in, no transition-all, durations from the `--ds-duration-*` steps, hover behind `(hover: hover)`, reduced
   motion handled, icons never move on hover), take data through props and slots (no Next imports, API calls or auth),
   and have a docs entry, a React example and its element twin. Every component root carries `data-ds="<file-name>"`.
-- The no-signal static is generated (`registry/lib/signal.ts`), never pasted as an image.
+- The chalk rings are generated (`registry/lib/rings.ts`), never pasted as an image; drawings come from `brand/art`.
 - Apps install the `release` branch, a compiled tree (`scripts/make-release.mjs`); `bun run release` runs CI,
   `registry:release` (every item in React and web components) and parity, builds it and force-pushes it.
 

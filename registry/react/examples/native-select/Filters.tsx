@@ -6,9 +6,9 @@ export default function Filters() {
     <div className="grid w-full max-w-120 gap-4 sm:grid-cols-2">
       <div className="flex flex-col gap-2">
         <label htmlFor="native-select-discipline" className="type-label text-fg-soft">Cuisine</label>
-        <NativeSelect id="native-select-discipline" name="cuisine" defaultValue="product">
+        <NativeSelect id="native-select-discipline" name="cuisine" defaultValue="owners">
           <option value="all">All cuisines</option>
-          <option value="product">Tacos</option>
+          <option value="owners">Tacos</option>
           <option value="brand">Noodles</option>
           <option value="build">Bakery</option>
         </NativeSelect>

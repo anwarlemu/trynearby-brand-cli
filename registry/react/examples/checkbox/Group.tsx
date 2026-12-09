@@ -2,10 +2,10 @@
 import { useState } from 'react'
 import { Checkbox } from '@/react/components/ui/Checkbox'
 // A filter group: the parent is on when every cuisine is, a bar when some are, and turns them all on or off.
-const formats = ['Product', 'Brand', 'Web']
+const formats = ['Tacos', 'Noodles', 'Coffee']
 
 export default function Group() {
-  const [picked, setPicked] = useState<string[]>(['Product'])
+  const [picked, setPicked] = useState<string[]>(['Tacos'])
   const all = picked.length === formats.length
   return (
     <fieldset className="flex flex-col">

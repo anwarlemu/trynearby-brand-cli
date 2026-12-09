@@ -58,10 +58,10 @@ const BRIEF_SECTIONS: [string, string][] = [
   ["Headline, CTA", "The headline and the button label, drawn whole. Required (an offer also needs `Offer`, a customer story `Quote`)."],
   ["Supporting line, Offer, Label, Plan, Features, Quote, Quote name, Quote role, Stat", "More copy, drawn where a layout has room; each label on the sheet says what that ad leaves out."],
   ["Audience", "Who sees them. Read, never drawn."],
-  ["Look", "`dark` or `light theme`, `minimal` or `bold`, `picture-led` or `type-led`, and the brand elements: `no-signal static`, `work rail`, `two-tone statement`, `product UI`, `pricing card`, `photo grid`."],
+  ["Look", "`dark` or `light theme`, `minimal` or `bold`, `picture-led` or `type-led`, and the brand elements: `chalk rings`, `post feed`, `two-tone statement`, `product UI`, `pricing card`, `photo grid`."],
   ["Layout", "Any arrangement in plain words, one row per line from the top, parts side by side split by commas: `headline top left`, `stat left, quote right`, `three photos in a row`, `button bottom right`. That ad comes first; without it, `ad` still lays every part out itself (stacked, centered, two columns) beside the templates that fit."],
   ["Images", "One per line, `file.png: what it shows`; or `--image name=file.png`. Pictures are only ever yours."],
-  ["Must-haves, Don'ts", "One per line: `the price`, `the CTA`, `no static`, `no pictures`. Lines the command cannot check are listed on the sheet to check by eye."],
+  ["Must-haves, Don'ts", "One per line: `the price`, `the CTA`, `no rings`, `no pictures`. Lines the command cannot check are listed on the sheet to check by eye."],
 ];
 const PLATFORMS: [string, string][] = [
   ["X", "landscape 1200x675"],
@@ -76,9 +76,9 @@ const PLATFORMS: [string, string][] = [
 const doc: Doc | undefined = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : undefined;
 
 const GROUPS = [
-  ["post", "Social posts", "1080 by 1080: the homepage statement, the work rail, the 404 page's static, the bets, a quote and the process, in the site's type at 1.5."],
-  ["ad", "Social ads", "1080 by 1350: book a call, the work rail, the static and a partnership. Pictures come from --image; without one a strip is the slat fill."],
-  ["banner", "Banners", "X, LinkedIn, YouTube and email headers: the statement on a strip, and the statement beside the rail."],
+  ["post", "Social posts", "1080 by 1080: the statement, a post feed, the chalk rings, the bets, a quote and the steps, on the cream page."],
+  ["ad", "Social ads", "1080 by 1350: the call, a post feed, the chalk rings and the plan. Pictures come from --image; without one a strip keeps the skeleton fill."],
+  ["banner", "Banners", "X, LinkedIn, YouTube and email headers: the statement on a strip, and the statement beside a post feed."],
   ["logo", "Avatar and logo backgrounds", "The square and the lockup in white on black (or black on white), the liquid-glass and 3D chrome marks, and the avatar."],
   ["derived", "Share card and story", "The site's share image (the lockup alone on black) and a story in the safe area (250px clear at the top and bottom)."],
 ] as const;
@@ -86,7 +86,7 @@ const GROUPS = [
 function Tile({ shot, caption, detail }: { shot: Shot; caption: string; detail?: string }) {
   return (
     <figure className="m-0 grid min-w-0 content-start gap-2">
-      <img src={shot.src} alt={`${shot.title}${detail ? `, ${detail}` : ""}`} width={shot.width} height={shot.height} loading="lazy" className="h-auto w-full rounded-control border border-edge bg-surface" />
+      <img src={shot.src} alt={`${shot.title}${detail ? `, ${detail}` : ""}`} width={shot.width} height={shot.height} loading="lazy" className="h-auto w-full rounded-container border-2 border-edge-strong bg-surface-raised shadow-ds-card bg-surface" />
       <figcaption className="min-w-0">
         <p className="truncate type-code text-fg">{caption}</p>
         {detail && <p className="truncate type-caption text-fg-muted">{detail}</p>}
@@ -108,14 +108,14 @@ export default function AssetsPage() {
     <>
       <PageHead eyebrow="Brand" title="Assets" description="Posts, ads, banners, decks, loops and merch print files, drawn by the CLI in the site's own compositions. The previews below are its output with the default copy." />
       <PageBody className="max-w-250">
-        <Section id="commands" title="Make them" description="Text goes in by slot, pictures by --image, and --seed picks the static's grain. Unknown names exit 1 with the closest match; manifest --json lists everything. The brand imagery on its own is on Illustrations; taking any of it into Figma is on Figma.">
+        <Section id="commands" title="Make them" description="Text goes in by slot, pictures by --image, and --seed varies the rings. Unknown names exit 1 with the closest match; manifest --json lists everything. The brand imagery on its own is on Illustrations; taking any of it into Figma is on Figma.">
           <div className="grid gap-2">
             <Command command={`${CLI} image post-statement --headline "Product design thinking and implementation." --body "..."`} />
             <Command command={`${CLI} image post-feed --image a.jpg --image b.jpg --headline "..."`} />
             <Command command={`${CLI} deck --input deck.json --out deck`} />
             <Command command={`${CLI} video --template rings-loop --size vertical`} />
-            <Command command={`${CLI} merch --item tee-front --variant signal`} />
-            <Command command={`${CLI} illustrate signal --seed 2`} />
+            <Command command={`${CLI} merch --item tee-front --variant rings`} />
+            <Command command={`${CLI} illustrate rings`} />
             <Command command={`${CLI} figma push asset imagery/post-statement.svg`} />
           </div>
         </Section>
@@ -127,7 +127,7 @@ export default function AssetsPage() {
             <Command command={`${CLI} design revise ads/offer/square-1-composed-stacked.design.json "bigger headline"`} />
           </div>
           <Code code={BRIEF} title="brand/briefs/offer.md" tall />
-          <div className="overflow-hidden rounded-control border border-edge">
+          <div className="overflow-hidden rounded-container border-2 border-edge-strong bg-surface-raised shadow-ds-card">
             <div className="overflow-x-auto fade-x">
               <table className="w-full border-collapse type-ui">
                 <thead>
@@ -146,7 +146,7 @@ export default function AssetsPage() {
               </table>
             </div>
           </div>
-          <div className="overflow-hidden rounded-control border border-edge">
+          <div className="overflow-hidden rounded-container border-2 border-edge-strong bg-surface-raised shadow-ds-card">
             <div className="overflow-x-auto fade-x">
               <table className="w-full border-collapse type-ui">
                 <thead>
@@ -185,8 +185,8 @@ export default function AssetsPage() {
           </div>
         </Section>
 
-        <Section id="video" title="Loops and stings" description={`${doc.catalog.video.seconds} seconds at ${doc.catalog.video.fps} fps: the static rolls its band once per loop (the last frame meets the first), its grain runs; the stings bring the lockup in through the band, or the tagline rising as the page heads do.`}>
-          <div className="divide-y divide-edge rounded-control border border-edge px-5">
+        <Section id="video" title="Loops and stings" description={`${doc.catalog.video.seconds} seconds at ${doc.catalog.video.fps} fps: chalk waves run out from the center of the rings, two to a loop (the last frame meets the first); the stings bring the lockup in on a wave, or the tagline rising as the site's sections do.`}>
+          <div className="divide-y divide-edge rounded-container border-2 border-edge-strong bg-surface-raised shadow-ds-card px-5">
             {doc.catalog.video.templates.map((t) => (
               <div key={t.id} className="grid gap-1 py-4 md:grid-cols-[12rem_1fr]">
                 <p className="type-code text-fg">{t.id}</p>
@@ -199,7 +199,7 @@ export default function AssetsPage() {
 
         {doc.coverage && (
           <Section id="coverage" title="I need X" description="The command for each kind of graphic, document, page or part. manifest --json carries the same table as coverage.">
-            <div className="overflow-hidden rounded-control border border-edge">
+            <div className="overflow-hidden rounded-container border-2 border-edge-strong bg-surface-raised shadow-ds-card">
               <div className="overflow-x-auto fade-x">
                 <table className="w-full border-collapse type-ui">
                   <thead>
@@ -234,8 +234,8 @@ export default function AssetsPage() {
           </Section>
         )}
 
-        <Section id="merch" title="Merch print files" description="Print files only, no mockups: SVG at physical size and PNG at 300 dpi with the bleed. The signal variant lays the no-signal static and the white lockup on the canvas; one-color files are the lockup alone, white or black, on a clear ground.">
-          <div className="overflow-hidden rounded-control border border-edge">
+        <Section id="merch" title="Merch print files" description="Print files only, no mockups: SVG at physical size and PNG at 300 dpi with the bleed. The rings variant lays the chalk rings and the lockup on the cream page; one-color files are the lockup alone on a clear ground.">
+          <div className="overflow-hidden rounded-container border-2 border-edge-strong bg-surface-raised shadow-ds-card">
             <div className="overflow-x-auto fade-x">
               <table className="w-full border-collapse type-ui">
                 <thead>
@@ -261,7 +261,7 @@ export default function AssetsPage() {
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {doc.merch.map((m) => (
               <figure key={m.name} className="m-0 grid min-w-0 content-start gap-2">
-                <div className="grid place-items-center rounded-control border border-edge bg-[repeating-conic-gradient(var(--ds-color-neutral-8)_0_25%,var(--ds-color-neutral-7)_0_50%)] bg-[length:16px_16px] p-3">
+                <div className="grid place-items-center rounded-container border-2 border-edge-strong bg-surface-raised shadow-ds-card bg-[repeating-conic-gradient(var(--ds-color-neutral-8)_0_25%,var(--ds-color-neutral-7)_0_50%)] bg-[length:16px_16px] p-3">
                   <img src={m.src} alt={`${m.title}, ${m.variant}`} width={m.width} height={m.height} loading="lazy" className="h-auto max-h-64 w-auto max-w-full" />
                 </div>
                 <figcaption className="min-w-0"><p className="truncate type-code text-fg">{m.item}</p><p className="truncate type-caption text-fg-muted">{m.variant}</p></figcaption>

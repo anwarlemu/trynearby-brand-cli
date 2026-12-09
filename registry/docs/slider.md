@@ -3,7 +3,7 @@ name: slider
 title: Slider
 type: registry:ui
 group: ui
-description: "A value on a range: a track in a 2px ink outline, orange up to the value, and a white thumb in an ink ring. It follows the hand without easing."
+description: "A value on a range: a track in the edge, orange up to the value, and a thumb in an ink ring. It follows the hand without easing."
 use_for: "A rough value where the range matters more than the digit: how long a restaurant ran, a share, hours per week. Show the value beside it."
 never:
   - "Exact values a person would rather type: use Input"

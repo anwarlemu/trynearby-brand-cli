@@ -1,30 +1,30 @@
-# Design systems launch
+# A new city
 
-<!-- A launch on social and Google display. Run: trynearby-ds ad brand/briefs/launch.md -->
+<!-- A city launch on social and Google display. Run: trynearby-ds ad brand/briefs/launch.md -->
 
 ## Goal
-Launch design systems that teams and agents both use.
+Announce that TryNearby is opening in San Francisco.
 
 ## Audience
-Founders and product leads at YC startups.
+Owners of restaurants, cafes and bakeries in San Francisco.
 
 ## Platforms
-LinkedIn, Instagram feed, Instagram story, X, Google display
+Instagram feed, Instagram story, X, Google display
 
 ## Headline
-Design systems for teams and LLMs.
+Your neighbors are your next customers.
 
 ## Supporting line
-Your engineers and agents ship on-brand interfaces from one source.
+Local creators visit, film and post every month.
 
 ## CTA
-Book a call
+Start growing today
 
 ## Label
-New
+Now in San Francisco
 
 ## Look
-dark, minimal, type-led, two-tone statement
+minimal, type-led, two-tone statement
 
 ## Must-haves
 - the CTA

@@ -20,7 +20,7 @@ export const TEXT_CLASSES: Record<TextVariant, string> = {
   h2: 'type-heading-2 text-fg',
   h3: 'type-heading-3 text-fg',
   h4: 'type-heading-4 text-fg',
-  lead: 'type-body-lg text-fg-muted',
+  lead: 'type-body-xl text-fg-muted',
   large: 'type-body-lg text-fg',
   p: 'type-body text-fg',
   ui: 'type-ui text-fg',

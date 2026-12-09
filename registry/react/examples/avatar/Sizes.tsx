@@ -1,6 +1,6 @@
 import { Avatar } from '@/react/components/ui/Avatar'
 // Initials in three sizes, and a restaurant's team stacked with a Black ring between them.
-const members = ['Acme Tacos', 'Acme Product', 'Acme Design', 'Acme Engineering']
+const members = ['Acme Tacos', 'Acme Noodles', 'Acme Cafe', 'Acme Pizza']
 
 export default function Sizes() {
   return (

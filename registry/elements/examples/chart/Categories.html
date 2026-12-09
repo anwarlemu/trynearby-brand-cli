@@ -5,7 +5,7 @@
 </div>
 <script type="module">
   const day = (i) => Date.UTC(2026, 10, 2 + i)
-  const categories = ['Product', 'Brand', 'Coffee', 'Web', 'Mobile']
+  const categories = ['Tacos', 'Noodles', 'Coffee', 'Pizza', 'Bakery']
   const chart = document.getElementById('categories-chart')
   chart.format = (v) => `${Math.round(v)} hours`
   chart.series = categories.map((label, k) => ({

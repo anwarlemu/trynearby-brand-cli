@@ -1,24 +1,24 @@
-# Hiring
+# Creators wanted
 
-<!-- A hiring post. Run: trynearby-ds ad brand/briefs/hiring.md -->
+<!-- A post inviting local creators. Run: trynearby-ds ad brand/briefs/hiring.md -->
 
 ## Goal
-Hire a product designer.
+Bring local food creators in to join free.
 
 ## Platforms
-LinkedIn, Instagram feed, X
+Instagram feed, Instagram story, X
 
 ## Label
-Current openings
+For creators
 
 ## Headline
-Product designer, fully remote.
+Try new spots near you.
 
 ## Supporting line
-Explore in code first, then polish in Figma.
+Free to join, no follower minimum. Invites come by text.
 
 ## CTA
-See the role
+Join free
 
 ## Look
-dark, minimal, type-led
+minimal, type-led

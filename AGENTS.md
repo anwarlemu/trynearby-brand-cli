@@ -40,16 +40,17 @@ trynearby-ds brand --token --ds-color-surface-raised
 trynearby-ds principles --surface website --json
 ```
 
-The canvas is near-black and the ink white; the greys and white tints do the rest, with no accent color. TryNearby Sans
-for every heading, ABC Diatype for everything else, one weight; sizes 12, 13, 14 or a multiple of 4; headings are
-statements in two tones (white lead, mid rest). Square corners, the 4px plate button, color-only hover and press. The
-voice is a partner's: short declarative sentences ending in a period, sentence case, concrete facts.
+The page is cream with ink type; orange is the one loud color (the pin, a headline's second line, the slab under the
+dark button), peach and lavender the quiet fills. Parkinsans at 600 for every heading, button, label and figure (800
+for the home headline), DM Sans for copy; sentence case, nothing in capitals. Controls and cards are drawn: a 2px ink
+outline, a drawn corner and a hard ink shadow; under the pointer they lift a pixel, pressed they drop. The voice is
+neighborly and plain: short sentences ending in a period, concrete facts about neighbors, visits and posts.
 
 ## Components
 
 ```sh
 trynearby-ds list --json
-trynearby-ds view page-head --json
+trynearby-ds view hero --json
 trynearby-ds component emit button --state variant:secondary
 trynearby-ds add button card --dry-run
 ```
@@ -60,9 +61,9 @@ React apps get React; everything else gets web components (`<tn-button>`). Read 
 
 ```sh
 trynearby-ds illustrate --list
-trynearby-ds illustrate signal --seed 2
-trynearby-ds illustrate field --width 1080 --height 1350
-trynearby-ds illustrate rail --image a.jpg --image b.jpg
+trynearby-ds illustrate rings
+trynearby-ds illustrate rings-color --width 1080 --height 1350
+trynearby-ds illustrate street --art shop --art walker --art cafe
 trynearby-ds figma tokens
 trynearby-ds figma push asset imagery/post-statement.svg
 ```
@@ -70,8 +71,9 @@ trynearby-ds figma push asset imagery/post-statement.svg
 `illustrate` follows `brand/illustration.md` (each rule with its source). `figma` never calls Figma: it writes files and
 prints the MCP calls in order; `figma check` flags off-brand values in saved Figma output.
 
-The no-signal static is generated from a seed; never paste it as an image or draw it by hand. Logos are the
-files `brand --section logos` lists; never redraw, recolor or stretch them.
+The chalk rings are generated; never paste them as an image or draw them by hand. Drawings are the files in
+`brand/art` (the `illustration` component names them); never redraw or recolor them, and never put a photo where a
+drawing belongs. Logos are the files `brand --section logos` lists; never redraw, recolor or stretch them.
 
 ## Check
 

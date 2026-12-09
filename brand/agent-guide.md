@@ -63,22 +63,26 @@ Angular needs `schemas: [CUSTOM_ELEMENTS_SCHEMA]` for the elements; Vue and Nuxt
 
 ## Compose
 
-- The look is the TryNearby site's (github.com/anwarlemu/trynearby-website; the house rules in `brand/principles.md`). The canvas is
-  near-black and the ink white. Surfaces: `bg-surface` (the canvas), `bg-surface-raised` (the slat, #141414: tiles and
-  image slots), `bg-surface-subtle` (white at 10%: a quiet fill, the chosen chip), `bg-surface-inset` (the plate,
-  #252525); text: `text-fg` (white), `text-fg-soft` (dim, running copy), `text-fg-muted` (mid, the quieter half),
-  `text-fg-faint` (white at 60%); lines: `border-edge` (white at 10%), `border-edge-strong` (white at 20%). Corners are
-  square (`rounded-container`, 0); only controls take `rounded-control` (4px).
-- One plate per view (`Button variant="primary"`: #252525, white 12px capitals); `secondary` is the quiet button (bare
-  dim capitals); `ghost` for tools in rows. Sizes `xs` (28), `sm` (36), `md` (48, the site's), `lg` (48, wider), `form`.
-- Type: `type-section` is the one display step (TryNearby Sans, 28 then 36 from 640, leading 1.14) for every page head
-  and statement; `type-heading-3` (20) and `type-heading-4` (16) for quotes and row titles; `type-body` (16, running
-  copy), `type-ui` (14, the default), `type-label` (12 capitals, untracked), `type-caption` (12), `type-code`. Sizes are
-  12, 13, 14 or a multiple of 4; color makes the hierarchy, never a bigger or bolder word.
-- Headings are statements in two tones: the lead in `text-fg`, the rest in `text-fg-muted`, one size (`page-head`,
-  `statement`).
-- The no-signal static is the `no-signal` component (generated, not an image); words sit under its band. The work rail
-  is `work-rail` with your pictures. Neither is decoration to sprinkle: one per page at most.
+- The look is the TryNearby site's (github.com/anwarlemu/trynearby-website, branch pages/first-sketches; the house rules in
+  `brand/principles.md`). The page is cream and the type ink. Surfaces: `bg-surface` (cream), `bg-surface-raised`
+  (white: cards, fields, menus), `bg-surface-subtle` (the skeleton fill: a hovered row, an open trigger),
+  `bg-surface-peach` and `bg-surface-lavender` (quiet blocks and cards), `bg-surface-accent` (orange), `bg-surface-inverse`
+  (ink); text: `text-fg` (ink), `text-fg-soft` (soft ink, running copy), `text-fg-accent` (orange, a headline's second
+  line), `text-fg-faint` (placeholders); lines: `border-edge` (ink at 12%), `border-edge-strong` (ink: the drawn
+  outline), `border-edge-surface` (dashed rules).
+- Controls and cards are drawn: `border-2 border-edge-strong`, the drawn corner (`rounded-control` on controls,
+  `rounded-container` on cards, `rounded-field` on fields) and a hard ink shadow (`shadow-ds-control`, `shadow-ds-card`,
+  `shadow-ds-panel`). Never a soft shadow.
+- One dark button per view (`Button variant="primary"`: ink with cream Parkinsans on an orange slab); `accent` (orange)
+  for a form's submit, `lavender` for the second audience, `secondary` (white) for the rest, `ghost` for links in rows.
+  Sizes `xs` (28), `sm` (40, the bar's), `md` (48, the site's), `lg` (48, wider), `form`.
+- Type: `type-display-fluid` for the home headline (Parkinsans 800, 72, 32 on phones), `type-section` for every section
+  head (64, 36 on phones), `type-heading-2` to `type-heading-4` for quotes, card heads and step titles, `type-label`
+  (Parkinsans 16) for buttons and kickers, `type-body` (DM Sans 20, running copy), `type-ui` (16), `type-caption` (13),
+  `type-code`. Sentence case; nothing in capitals.
+- A headline's first line is ink and its second orange (`hero`); a section head can carry a kicker (`section-head`).
+- The chalk rings are the `chalk-rings` component (generated, not an image), faint under words; the drawings are the
+  `illustration` component (names in `lib/art.ts`). One ring scene per page; drawings wherever a picture explains.
 - Data comes through props; components call no API and read no session.
 
 ## Replacing placeholders and moving sections
@@ -106,12 +110,13 @@ Angular needs `schemas: [CUSTOM_ELEMENTS_SCHEMA]` for the elements; Vue and Nuxt
 
 ## Assets
 
-`{{cli}} illustrate signal` writes the no-signal static at any size (`--seed`, `--time`, `--width`, `--height`).
-`{{cli}} image` (posts, ads, banners, avatar, logo backgrounds, Open Graph and story cards, at
-every shared size: og, square, portrait, story, landscape, linkedin, linkedin-square, x-banner, linkedin-banner,
-linkedin-page, youtube, youtube-thumbnail, email, or `--size custom`; carousels with `--input`), `{{cli}} deck`, `{{cli}} video` and `{{cli}} merch` render the site's own compositions (the statement, the rail, the
-static, the bets, the contact head) from the tokens, the fonts and the logo files; `--list` on each names every template, size and slot. `{{cli}} brand --section logos` lists
-every lockup in black and white; use those files as they are.
+`{{cli}} illustrate rings` writes the chalk rings at any size (`--time`, `--width`, `--height`); `illustrate street`
+stands the brand's drawings on one line. `{{cli}} image` (posts, ads, banners, avatar, logo backgrounds, Open Graph and
+story cards, at every shared size: og, square, portrait, story, landscape, linkedin, linkedin-square, x-banner,
+linkedin-banner, linkedin-page, youtube, youtube-thumbnail, email, or `--size custom`; carousels with `--input`),
+`{{cli}} deck`, `{{cli}} video` and `{{cli}} merch` draw on the cream page (the statement, the post feed, the chalk rings,
+the drawn buttons) from the tokens, the fonts, the drawings and the logo files; `--list` on each names every template,
+size and slot. `{{cli}} brand --section logos` lists every lockup in color, ink and cream; use those files as they are.
 
 ## Any layout, never only the templates
 
@@ -173,10 +178,10 @@ it, look at the sheet, and revise the ads they pick.
    | Offer | The offer or price | for an offer, or a pricing card |
    | Supporting line, Label, Plan, Features, Quote, Quote name, Quote role, Stat, Search prompt | More copy, drawn where a layout has room | no |
    | Audience | Who sees them (read, never drawn) | no |
-   | Look | dark or light theme, minimal or bold, picture-led or type-led, no-signal static, work rail, two-tone statement, product UI, pricing card, photo grid | no |
+   | Look | dark or light theme, minimal or bold, picture-led or type-led, chalk rings, post feed, two-tone statement, product UI, pricing card, photo grid | no |
    | Layout | Any arrangement in plain words, one row per line from the top, parts side by side split by commas: `headline top left`, `stat left, quote right`, `three photos in a row`, `pricing card center`, `button bottom right` (parts: headline, supporting line, label, stat, quote, pricing card, features, photos, chart, button, logo; with left, right, center, top, bottom, big, small). The ad drawn from it is ranked first; parts the brief gives that the Layout leaves out still go in, after it | no |
    | Images | One per line: `file.png: what it shows` (screenshots, creatives and photos are told apart by what it shows) | for picture-led |
-   | Must-haves, Don'ts | One per line: "the price", "the CTA", "no static", "no pictures" | no |
+   | Must-haves, Don'ts | One per line: "the price", "the CTA", "no rings", "no pictures" | no |
 
    Use only the person's words. Never write a headline, a price, a quote or a name they did not give: ask for it. Use
    only pictures they gave you (`--image name=file.png` adds one). Customers are Acme, never a real person or company.
@@ -201,10 +206,10 @@ it, look at the sheet, and revise the ads they pick.
 
 ## Illustrations
 
-`{{cli}} illustrate <style>` writes the brand's own imagery as PNG and SVG: `signal` (the 404 page's no-signal static
-with its glitch band), `field` (the static alone) and `rail` (your pictures as the home rail, `--image` up to 8). The
-rules and their sources are `brand/illustration.md`; follow them: monochrome always, words under the band, the static
-used rarely, the rail only ever your own work. `{{cli}} illustrate --list` names every style.
+`{{cli}} illustrate <style>` writes the brand's own imagery as PNG and SVG: `rings` (orange chalk rings on cream),
+`rings-color` (cream rings on orange) and `street` (the drawings standing on one line, `--art` to name them). The rules
+and their sources are `brand/illustration.md`; follow them: drawings never recolored or replaced by photos, rings faint
+under words. `{{cli}} illustrate --list` names every style.
 
 ## Work in Figma
 
@@ -252,7 +257,7 @@ The command for each kind of graphic, document, page or part (`{{cli}} manifest 
 | YouTube thumbnail | template | `{{cli}} image post-feed --headline "..." --image a.png --size youtube-thumbnail` |
 | YouTube channel art, X header, LinkedIn banner and page cover, Facebook cover | template | `{{cli}} image banner-statement --headline "..." --size youtube\|x-banner\|linkedin-banner\|linkedin-page\|facebook-cover` |
 | Profile picture for any platform | template | `{{cli}} image avatar` |
-| Open Graph card (the site's own: the lockup on black) | template | `{{cli}} image og (or og --headline "..." --body "...")` |
+| Open Graph card (the lockup on cream) | template | `{{cli}} image og (or og --headline "..." --body "...")` |
 | Google display ads 300x250, 336x280, 728x90, 300x600, 320x50, 160x600, 970x250 | recipe | `{{cli}} recipe ad-300x250 --set headline.text="..." --set button.text="..."` |
 | Meta feed and story ad, LinkedIn ad | recipe | `{{cli}} recipe meta-feed --size square\|story\|linkedin ...  (or image ad-call, ad-feed, ad-rings)` |
 | Quote, stat, customer story, launch or changelog, feature, comparison, pricing, event or webinar, hiring card | recipe | `{{cli}} recipe quote-card\|stat-card\|customer-story\|launch-card\|feature-card\|comparison\|pricing-card\|event-card\|hiring-card ...` |
@@ -264,10 +269,10 @@ The command for each kind of graphic, document, page or part (`{{cli}} manifest 
 | Email header, email signature | recipe | `{{cli}} recipe email-header\|email-signature ...` |
 | Email templates (newsletter, announcement, receipt, password reset) that survive mail clients | command | `{{cli}} email newsletter\|announcement\|receipt\|password-reset --set headline="..."` |
 | Deck: covers, section, statement, bullets, stat, quote, image, closing, agenda, timeline, team, comparison, image grid, questions | template | `{{cli}} deck --list; deck <slide> --headline "..."; deck --input deck.json` |
-| The static as a loop, a lockup reveal and a tagline sting (MP4, WebM, frames) | command | `{{cli}} video --list; video rings-loop\|rings-still\|logo-reveal\|rise --size square\|vertical\|landscape` |
+| The chalk rings as a loop, a lockup reveal and a tagline sting (MP4, WebM, frames) | command | `{{cli}} video --list; video rings-loop\|rings-still\|logo-reveal\|rise --size square\|vertical\|landscape` |
 | Favicon set, app icons, maskable icon, avatars, web manifest | command | `{{cli}} icons` |
 | Video-call background, desktop and phone wallpaper | recipe | `{{cli}} recipe meeting-background\|desktop-wallpaper\|phone-wallpaper` |
-| The no-signal static or the work rail as a still at any size | command | `{{cli}} illustrate signal\|field --width W --height H; illustrate rail --image a.png` |
+| The chalk rings or a street of drawings as a still at any size | command | `{{cli}} illustrate rings\|rings-color --width W --height H; illustrate street --art shop --art walker` |
 | Merch: cap, tee front and back, hoodie, tote, mug wrap, sticker, sticker sheet, posters (11x17, 18x24, 24x36), socks, A5 notebook cover, lanyard | command | `{{cli}} merch --list; merch <item> --headline "..."` |
 | Any component, section or page for a web app or site | library | `{{cli}} list; add <item> (React or web components); design page compose outline.json --flavor react\|elements\|html` |
 | Restyle an existing app to the brand | command | `{{cli}} apply; check` |
@@ -276,5 +281,5 @@ Not made, and why:
 
 - Other companies' logos, customer names and photos of real people: Never shipped: use Acme and --image with your own pictures.
 - Graded or filtered photo treatments: The principles refuse grading: pictures stay in their posted color.
-- Lower thirds, animated stats and product walkthrough videos: Not built yet: the video command draws the static loops and the two stings; words that move need a type-in rule the site does not set for video.
+- Lower thirds, animated stats and product walkthrough videos: Not built yet: the video command draws the ring loops and the two stings; words that move need a type-in rule the site does not set for video.
 - A chart slide: Not a slide template: compose at the primary size (1920x1080) with the chart block makes one.

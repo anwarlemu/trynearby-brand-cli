@@ -3,7 +3,7 @@ name: switch
 title: Switch
 type: registry:ui
 group: ui
-description: "On or off, with no words: a track in a 2px ink outline, white with an ink thumb when off, orange when on. The thumb slides on the strong ease-out."
+description: "On or off, with no words: a track in a 2px ink outline, white with an ink thumb when off, ink with a cream thumb when on. The thumb slides on the strong ease-out."
 use_for: "A setting that takes effect at once: a digest, an alert, a sharing option. The row beside it says what it turns."
 never:
   - "On and Off written beside it"

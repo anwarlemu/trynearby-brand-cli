@@ -6,7 +6,7 @@ export default function Cuisines() {
     <div className="flex flex-col items-start gap-6">
       <div className="flex flex-col items-start gap-2">
         <p className="type-label text-fg-soft">Cuisines</p>
-        <ToggleGroup label="Cuisines" multiple defaultValue={['Product', 'Brand']} options={['Product', 'Brand', 'Web', { value: 'Sushi', label: 'Sushi', disabled: true }]} />
+        <ToggleGroup label="Cuisines" multiple defaultValue={['Tacos', 'Noodles']} options={['Tacos', 'Noodles', 'Coffee', { value: 'Sushi', label: 'Sushi', disabled: true }]} />
       </div>
       <div className="flex flex-col items-start gap-2">
         <p className="type-label text-fg-soft">Grid</p>

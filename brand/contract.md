@@ -18,13 +18,15 @@
   text-fg, text-fg-muted, border-edge, bg-action-primary, text-action-primary-fg, rounded-control, type-body,
   type-label...); without Tailwind, `var(--ds-*)` in CSS and the `ds-*` classes from kinds.css. `{{cli}} brand --json`
   lists color, type, spacing, radii, motion, fonts, logos and voice; `{{cli}} principles --json` is the guidance.
-- The canvas is near-black and the ink white; the greys (dim, mid) and white tints do the rest. No accent color, no
-  shadows, no bold for emphasis, square corners (4px only on the plate button), sizes 12, 13, 14 or a multiple of 4,
-  spacing on 4 or 6, hover and press change color only, no ease-in, no transition-all, icons never move on hover.
-- Headings are statements in two tones: the lead in white, the rest in mid, one size (`page-head`, `statement`).
-- The no-signal static is generated, never pasted as an image: use the `no-signal` component, or
-  `{{cli}} illustrate signal` for a file. The work rail is the `work-rail` component (your pictures). Brand imagery
-  comes from `{{cli}} illustrate`, following `brand/illustration.md`; social posts,
+- The page is cream and the type ink; orange is the one loud color (the pin, a headline's second line, the slab under
+  the dark button), peach and lavender the quiet fills. Controls and cards are drawn: a 2px ink outline, the drawn
+  corner (`rounded-control`, `rounded-container`) and a hard ink shadow (`shadow-ds-control`, `shadow-ds-card`), never a
+  soft one. Parkinsans for heads, buttons and labels, DM Sans for copy; sentence case, nothing in capitals. Under the
+  pointer a control lifts a pixel; pressed it drops. No ease-in, no transition-all, icons never move on hover.
+- A headline's first line is ink and its second orange (`hero`, `section-head`); a section ends in a way to start.
+- The chalk rings are generated, never pasted as an image: use the `chalk-rings` component, or
+  `{{cli}} illustrate rings` for a file. Drawings come from the `illustration` component (`brand/art`), never photos
+  in their place. Brand imagery comes from `{{cli}} illustrate`, following `brand/illustration.md`; social posts,
   decks, video and merch from `image`, `deck`, `video` and `merch`. Figma work goes through `{{cli}} figma` (tokens,
   push, pull, check): it writes files and prints the Figma MCP calls. Use the logo files from
   `{{cli}} brand --section logos` (or the `logo` component); never redraw, recolor, stretch or outline them.
@@ -32,6 +34,6 @@
   `design revise` until they are happy; never edit the PNG or SVG by hand. Only copy the user wrote is drawn.
 - Nothing is cut off by a hard edge: a box that scrolls takes `fade-y` (down), `fade-x` (across) or `fade-xy` (both
   ways) from brand.css, so its edges fade while there is more past them.
-- Icons are Lucide at a 1.5 stroke.
-- Example and sample data use Acme. Never use another brand's photos or a real person's name.
+- Icons are Lucide at a 2 stroke.
+- Example and sample data use Acme. Never use another brand's photos, a real owner's name or a real creator's handle.
 - Run the project's checks and build, then `{{cli}} check --json`, and fix what it reports.

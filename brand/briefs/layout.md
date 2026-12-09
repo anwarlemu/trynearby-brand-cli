@@ -3,31 +3,31 @@
 <!-- An arrangement no template has, in plain words. Run: trynearby-ds ad brand/briefs/layout.md -->
 
 ## Goal
-A customer story for Acme.
+An owner's story for Acme Tacos.
 
 ## Platforms
 Instagram portrait, Instagram feed, Instagram story
 
 ## Headline
-From first call to launch in six weeks.
+Lines out the door by week three.
 
 ## Stat
-6 weeks | from the first call to launch
+120K | local views in the first month
 
 ## Quote
-Our product finally looks like what it does.
+People came in holding their phones, showing us the video.
 
 ## Quote name
 Alex Rivera
 
 ## Quote role
-Founder, Acme
+Owner, Acme Tacos
 
 ## CTA
-Book a call
+Start growing today
 
 ## Look
-dark, minimal
+minimal
 
 ## Layout
 - headline top left

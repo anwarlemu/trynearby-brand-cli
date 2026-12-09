@@ -7,9 +7,9 @@ import { MenuLabel } from '@/react/components/ui/MenuLabel'
 import { MenuSeparator } from '@/react/components/ui/MenuSeparator'
 // A restaurant's visits: right-click a row, or focus it and press Shift+F10, for what you can do with it.
 const visits = [
-  { id: 'sc_8f2k1', title: 'Signup, second step', format: 'Desktop' },
-  { id: 'sc_3m9q7', title: 'Workspace, empty state', format: 'Mobile' },
-  { id: 'sc_5t0x2', title: 'Settings, billing', format: 'Desktop' },
+  { id: 'sc_8f2k1', title: 'Lunch rush, Acme Tacos', format: 'Reel' },
+  { id: 'sc_3m9q7', title: 'First bite, Acme Noodles', format: 'Story' },
+  { id: 'sc_5t0x2', title: 'Latte art, Acme Cafe', format: 'Reel' },
 ]
 
 export default function Restaurant() {
