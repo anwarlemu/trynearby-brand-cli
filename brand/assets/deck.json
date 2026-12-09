@@ -975,7 +975,7 @@
    "source": "The contact page (app/contact/page.tsx): the two-tone head, the plate button and the email",
    "description": "The two-tone close, the plate button and the address.",
    "slots": {
-    "headline": "Tell us what you're building.",
+    "headline": "Your neighbors are your next customers.",
     "body": "Sign up in a few minutes. We handle the rest.",
     "cta": "Start growing today",
     "url": "{domain}"

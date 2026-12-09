@@ -47,10 +47,7 @@ export function CodeBlock({ tabs = codeTabsExample, label = 'Code', copy = { lab
     const tab = buttons.current[index]
     const list = listRef.current
     if (!tab || !list) return
-    const t = tab.getBoundingClientRect()
-    const l = list.getBoundingClientRect()
-    if (t.left < l.left) list.scrollLeft += t.left - l.left
-    else if (t.right > l.right) list.scrollLeft += t.right - l.right
+    tab.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -66,7 +63,7 @@ export function CodeBlock({ tabs = codeTabsExample, label = 'Code', copy = { lab
   const shown = tabs[active] ?? tabs[0]
 
   return (
-    <div data-ds="code-block" className={cn('min-w-0 rounded-control bg-surface-raised text-fg', className)}>
+    <div data-ds="code-block" className={cn('min-w-0 rounded-container border-2 border-edge-strong bg-surface-raised text-fg shadow-ds-card', className)}>
       <div className="relative flex h-control-lg items-center justify-between gap-2 px-1 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-edge-surface md:px-2">
         <div ref={listRef} role="tablist" aria-label={label} onKeyDown={onKeyDown} className="fade-x relative isolate flex h-full min-w-0 overflow-x-auto [scrollbar-width:none]">
           {line ? <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 z-0 h-0.5 w-25 origin-left bg-fg transition-transform duration-150 ease-loop motion-reduce:transition-none" style={{ transform: `translateX(${line.x}px) scaleX(${line.w / 100})` }} /> : null}

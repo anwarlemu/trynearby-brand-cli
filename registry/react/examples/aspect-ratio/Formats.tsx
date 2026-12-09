@@ -13,7 +13,7 @@ export default function Formats() {
     <div className="grid w-200 max-w-full grid-cols-3 items-end gap-4 max-sm:grid-cols-1">
       {formats.map((f) => (
         <AspectRatio key={f.label} ratio={f.ratio} className="rounded-container border-2 border-edge-strong bg-surface-peach">
-          <Illustration name="shop" className="absolute inset-x-6 bottom-10 mx-auto max-h-[60%] w-auto" />
+          <div className="absolute inset-x-6 top-6 bottom-12 flex items-end justify-center"><Illustration name="shop" eager className="w-2/5" /></div>
           <span className="absolute bottom-3 left-3 type-label text-fg">{f.label}</span>
         </AspectRatio>
       ))}

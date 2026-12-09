@@ -210,11 +210,20 @@ async function capture(url, width, settle = true) {
 async function keyboard(page, steps) {
 	const trail = [];
 	// From the page as it loaded (a dialog that opens with the page keeps focus in it).
+	// A step that navigates (a link, a form) destroys the page's context: wait for the new page and read that one.
+	const settle = async (fn) => {
+		try {
+			return await page.evaluate(fn);
+		} catch {
+			await page.waitForLoadState('networkidle').catch(() => {});
+			return page.evaluate(fn).catch(() => null);
+		}
+	};
 	const record = async (label, shot) => {
-		const entry = { step: label, focus: await page.evaluate(FOCUS), state: await page.evaluate(STATE) };
+		const entry = { step: label, focus: await settle(FOCUS), state: await settle(STATE) };
 		if (shot) {
 			const width = page.viewportSize().width;
-			entry.png = await page.screenshot({ fullPage: true, clip: { x: 0, y: 0, width, height: await page.evaluate(HEIGHT) }, caret: 'hide' });
+			entry.png = await page.screenshot({ fullPage: true, clip: { x: 0, y: 0, width, height: (await settle(HEIGHT)) ?? 600 }, caret: 'hide' });
 		}
 		trail.push(entry);
 	};

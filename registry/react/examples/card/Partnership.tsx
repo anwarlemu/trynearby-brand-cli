@@ -8,7 +8,7 @@ export default function Plan() {
       className="w-150 max-w-full"
       title="Monthly plan"
       description="Ongoing, cancellable at any time"
-      actions={<Button className="w-full">Book a call</Button>}
+      actions={<Button className="w-full">Start growing today</Button>}
     >
       <ul className="flex flex-col gap-2 type-ui text-fg">
         <li>Tacos, branding and strategy</li>

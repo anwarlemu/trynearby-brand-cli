@@ -55,10 +55,7 @@ export class CodeBlock extends DsElement {
 		const tab = this.buttons[index]
 		const list = this.list
 		if (!tab || !list) return
-		const t = tab.getBoundingClientRect()
-		const l = list.getBoundingClientRect()
-		if (t.left < l.left) list.scrollLeft += t.left - l.left
-		else if (t.right > l.right) list.scrollLeft += t.right - l.right
+		this.updateComplete.then(() => tab.scrollIntoView({ block: 'nearest', inline: 'nearest' }))
 	}
 
 	private onKeyDown(e: KeyboardEvent) {
@@ -68,7 +65,7 @@ export class CodeBlock extends DsElement {
 		if (next < 0) return
 		e.preventDefault()
 		this.select(next)
-		this.updateComplete.then(() => this.buttons[next]?.focus())
+		this.buttons[next]?.focus()
 	}
 
 	render() {
@@ -77,7 +74,7 @@ export class CodeBlock extends DsElement {
 		const shown = tabs[this.active] ?? tabs[0]
 		const id = this.blockId
 		const copy = this.copy ?? { label: 'Copy', copiedLabel: 'Copied', name: 'Copy code' }
-		return html`<div data-ds="code-block" class="min-w-0 rounded-control border-2 border-edge-strong bg-surface-peach text-fg"><div class="relative flex h-control-lg items-center justify-between gap-2 px-1 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-edge-surface md:px-2"><div role="tablist" aria-label=${this.label} @keydown=${this.onKeyDown} class="fade-x relative isolate flex h-full min-w-0 overflow-x-auto [scrollbar-width:none]">${this.line ? html`<span aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 z-0 h-0.5 w-25 origin-left bg-fg transition-transform duration-150 ease-loop motion-reduce:transition-none" style=${`transform: translateX(${this.line.x}px) scaleX(${this.line.w / 100})`}></span>` : nothing}${tabs.map((tab, i) => html`<button type="button" role="tab" id=${`${id}-tab-${tab.id}`} aria-selected=${String(i === this.active)} aria-controls=${`${id}-panel-${tab.id}`} tabindex=${i === this.active ? 0 : -1} @click=${() => this.select(i)} class="relative z-1 h-full flex-none cursor-pointer rounded-ds-sm px-3 type-ui-strong text-fg-muted transition-[color] duration-150 ease-out outline-offset-[calc(-1*var(--ds-border-focus))] hover:not-aria-selected:text-fg-soft active:text-fg aria-selected:text-fg md:px-4">${tab.label}</button>`)}</div>${keyed(shown.id, html`<tn-copy-button .text=${shown.code} .label=${copy.label} .copiedLabel=${copy.copiedLabel} .name=${copy.name} select-id=${`${id}-panel-${shown.id}`}></tn-copy-button>`)}</div><div class="grid grid-cols-[minmax(0,1fr)]">${tabs.map((tab, i) => html`<div role="tabpanel" id=${`${id}-panel-${tab.id}`} aria-labelledby=${`${id}-tab-${tab.id}`} tabindex=${i === this.active ? 0 : -1} ?inert=${i !== this.active} class=${`fade-x min-w-0 overflow-x-auto rounded-b-control p-4 outline-offset-[calc(-1*var(--ds-border-focus))] [grid-area:1/1] [scrollbar-color:var(--ds-color-edge-strong)_transparent] [scrollbar-width:thin] md:p-6 ${i === this.active ? 'visible' : 'invisible'}`}><tn-code .source=${tab.code} .language=${tab.language ?? 'shell'}></tn-code></div>`)}</div></div>`
+		return html`<div data-ds="code-block" class="min-w-0 rounded-container border-2 border-edge-strong bg-surface-raised text-fg shadow-ds-card"><div class="relative flex h-control-lg items-center justify-between gap-2 px-1 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-edge-surface md:px-2"><div role="tablist" aria-label=${this.label} @keydown=${this.onKeyDown} class="fade-x relative isolate flex h-full min-w-0 overflow-x-auto [scrollbar-width:none]">${this.line ? html`<span aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 z-0 h-0.5 w-25 origin-left bg-fg transition-transform duration-150 ease-loop motion-reduce:transition-none" style=${`transform: translateX(${this.line.x}px) scaleX(${this.line.w / 100})`}></span>` : nothing}${tabs.map((tab, i) => html`<button type="button" role="tab" id=${`${id}-tab-${tab.id}`} aria-selected=${String(i === this.active)} aria-controls=${`${id}-panel-${tab.id}`} tabindex=${i === this.active ? 0 : -1} @click=${() => this.select(i)} class="relative z-1 h-full flex-none cursor-pointer rounded-ds-sm px-3 type-ui-strong text-fg-muted transition-[color] duration-150 ease-out outline-offset-[calc(-1*var(--ds-border-focus))] hover:not-aria-selected:text-fg-soft active:text-fg aria-selected:text-fg md:px-4">${tab.label}</button>`)}</div>${keyed(shown.id, html`<tn-copy-button .text=${shown.code} .label=${copy.label} .copiedLabel=${copy.copiedLabel} .name=${copy.name} select-id=${`${id}-panel-${shown.id}`}></tn-copy-button>`)}</div><div class="grid grid-cols-[minmax(0,1fr)]">${tabs.map((tab, i) => html`<div role="tabpanel" id=${`${id}-panel-${tab.id}`} aria-labelledby=${`${id}-tab-${tab.id}`} tabindex=${i === this.active ? 0 : -1} ?inert=${i !== this.active} class=${`fade-x min-w-0 overflow-x-auto rounded-b-control p-4 outline-offset-[calc(-1*var(--ds-border-focus))] [grid-area:1/1] [scrollbar-color:var(--ds-color-edge-strong)_transparent] [scrollbar-width:thin] md:p-6 ${i === this.active ? 'visible' : 'invisible'}`}><tn-code .source=${tab.code} .language=${tab.language ?? 'shell'}></tn-code></div>`)}</div></div>`
 	}
 }
 

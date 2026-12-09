@@ -17,11 +17,7 @@
    "required": [
     "headline"
    ],
-   "logoAnchors": [
-    "top-left",
-    "top",
-    "top-right"
-   ],
+   "logoAnchors": ["top-left", "top", "top-right"],
    "aliases": {
     "rest": "body"
    },
@@ -182,13 +178,7 @@
     "quote",
     "name"
    ],
-   "logoAnchors": [
-    "top-left",
-    "top",
-    "top-right",
-    "bottom-left",
-    "bottom-right"
-   ],
+   "logoAnchors": ["top-left", "top", "top-right", "bottom-left"],
    "sizes": [
     "square",
     "portrait",
@@ -258,7 +248,7 @@
    "source": "The contact page (app/contact/page.tsx): the two-tone head and the plate button",
    "description": "The statement and the plate button, the lockup and the address on top.",
    "slots": {
-    "headline": "Tell us what you're building.",
+    "headline": "Your neighbors are your next customers.",
     "body": "TryNearby brings local creators to your restaurant every month.",
     "stat": "",
     "figure": "",
@@ -268,13 +258,7 @@
    "required": [
     "headline"
    ],
-   "logoAnchors": [
-    "top-left",
-    "top",
-    "top-right",
-    "bottom-left",
-    "bottom-right"
-   ],
+   "logoAnchors": ["top-left", "top", "top-right", "bottom-left"],
    "aliases": {
     "rest": "body"
    },
@@ -373,10 +357,7 @@
    "required": [
     "headline"
    ],
-   "logoAnchors": [
-    "top-left",
-    "top-right"
-   ],
+   "logoAnchors": ["top-left", "top-right"],
    "sizes": [
     "portrait",
     "square",
@@ -570,10 +551,7 @@
     "url": "{domain}"
    },
    "required": [],
-   "logoAnchors": [
-    "top-left",
-    "top-right"
-   ],
+   "logoAnchors": ["top-left", "top-right"],
    "aliases": {
     "rest": "body"
    },
@@ -607,7 +585,7 @@
    "description": "The statement and the plate button in the lower safe area; the rail above it when pictures are passed.",
    "photos": 8,
    "slots": {
-    "headline": "Tell us what you're building.",
+    "headline": "Your neighbors are your next customers.",
     "body": "Sign up in a few minutes. We handle the rest.",
     "cta": "Start growing today",
     "url": "{domain}",
@@ -617,10 +595,7 @@
    "required": [
     "headline"
    ],
-   "logoAnchors": [
-    "top-left",
-    "top-right"
-   ],
+   "logoAnchors": ["top-left", "top-right"],
    "aliases": {
     "rest": "body"
    },

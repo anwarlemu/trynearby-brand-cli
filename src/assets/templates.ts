@@ -296,7 +296,9 @@ export function layersOf(t: Template): { id: string; can: DrawnLayer['can'] }[] 
 	for (const size of t.sizes) {
 		const spec = SIZES.find((s) => s.id === size);
 		const zones = spec ? zonesOf(size, spec.width, spec.height) : undefined;
-		const layers = t.layouts ? t.layouts[size]!.layers : LAYOUTS[t.id]!({ W: spec!.width, H: spec!.height, size, has: () => true, pictures: t.photos ?? 0, safe: zones!.safe, avoid: zones!.avoid, floor: zones!.floor }).layers;
+		// With pictures and without: a layout may draw something else (a drawing) where no picture is passed.
+		const counts = [...new Set([t.photos ?? 0, 0])];
+		const layers = t.layouts ? t.layouts[size]!.layers : counts.flatMap((n) => LAYOUTS[t.id]!({ W: spec!.width, H: spec!.height, size, has: () => true, pictures: n, real: n, safe: zones!.safe, avoid: zones!.avoid, floor: zones!.floor }).layers);
 		for (const l of named(layers)) {
 			const id = layerId(l);
 			if (l.type === 'stack') {

@@ -4,9 +4,9 @@ import { Button } from '@/react/components/ui/Button'
 export default function Variants() {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <Button>Book a call</Button>
-      <Button variant="secondary">See the work</Button>
-      <Button variant="ghost">Email us</Button>
+      <Button>Start growing today</Button>
+      <Button variant="secondary">How it works</Button>
+      <Button variant="ghost">Text us</Button>
     </div>
   )
 }

@@ -14,7 +14,7 @@ export default function Plan() {
         onOpenChange={setOpen}
         title="Monthly plan"
         description="Ongoing, cancellable at any time."
-        foot={<><Button variant="secondary" onClick={() => setOpen(false)}>Not now</Button><Button onClick={() => setOpen(false)}>Book a call</Button></>}
+        foot={<><Button variant="secondary" onClick={() => setOpen(false)}>Not now</Button><Button onClick={() => setOpen(false)}>Start growing today</Button></>}
       >
         <ul className="flex list-disc flex-col gap-2 pl-5 type-ui text-fg-soft">
           <li>Tacos, branding and strategy.</li>

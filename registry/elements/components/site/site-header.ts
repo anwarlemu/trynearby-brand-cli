@@ -86,7 +86,7 @@ export class SiteHeader extends DsElement {
 				<div class="ml-auto flex items-center gap-2">
 					${links.map((l, i) => html`<span class="flex items-center gap-2 max-md:hidden">${i > 0 ? html`<span aria-hidden="true" class="h-6 w-px bg-edge-surface"></span>` : nothing}<a href=${l.href} class=${LINK}>${l.label}</a></span>`)}
 					${this.primary ? html`<tn-button href=${this.primary.href} size="sm" class="ml-4 max-md:ml-0">${this.primary.label}</tn-button>` : nothing}
-					${menus.length || links.length ? html`<tn-button variant="ghost" size="sm" icon aria-expanded=${String(this.phone)} aria-label=${this.phone ? 'Close menu' : 'Menu'} @click=${() => (this.phone = !this.phone)} class="md:hidden">${this.phone ? icon(X, 'x', { size: 20, attrs: { 'aria-hidden': 'true' } }) : icon(Menu, 'menu', { size: 20, attrs: { 'aria-hidden': 'true' } })}</tn-button>` : nothing}
+					${menus.length || links.length ? html`<div class="flex md:hidden"><tn-button variant="ghost" size="sm" icon aria-expanded=${String(this.phone)} aria-label=${this.phone ? 'Close menu' : 'Menu'} @click=${() => (this.phone = !this.phone)}>${this.phone ? icon(X, 'x', { size: 20, attrs: { 'aria-hidden': 'true' } }) : icon(Menu, 'menu', { size: 20, attrs: { 'aria-hidden': 'true' } })}</tn-button></div>` : nothing}
 				</div>
 			</div>
 			${this.phone ? html`<nav aria-label="Menu" class="ds-header-panel border-t border-edge bg-surface px-(--ds-layout-gutter) pt-2 pb-6 md:hidden">

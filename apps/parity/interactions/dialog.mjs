@@ -13,6 +13,6 @@ export default [
 	{ example: 'NewProject', click: 'role=button[name="New restaurant"]', wait: 500, label: 'open once more' },
 	{ example: 'NewProject', clickAt: [8, 8], wait: 400, label: 'a click on the scrim closes it' },
 	{ example: 'Plan', click: 'role=button[name="How a plan works"]', wait: 500, shot: true, label: 'the button opens the offer' },
-	{ example: 'Plan', hover: 'role=button[name="Book a call"]', wait: 300, shot: true, label: 'hover lightens the primary' },
+	{ example: 'Plan', hover: 'role=button[name="Start growing today"]', wait: 300, shot: true, label: 'hover lightens the primary' },
 	{ example: 'Plan', key: 'Escape', wait: 400, label: 'Escape closes it' },
 ]

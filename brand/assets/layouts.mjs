@@ -1,28 +1,40 @@
-// The image layouts, as functions of the canvas. Everything comes from the TryNearby site (github.com/anwarlemu/trynearby-website):
-// the near-black canvas, the lockup at the top left as the bar sets it, the two-tone statement (the lead in white
-// running on into the rest in mid, TryNearby Sans at the one display step, leading 1.14: app/page.tsx, page-head.tsx),
-// the stat line over it in Diatype (the homepage's "YC26 startups each batch designed by TryNearby"), 12px capitals for
-// labels and the plate button (#252525, 48 tall, the 4px corner: page-tokens.ts), the home rail of portrait strips of
-// work (globals.css .rail-ssr: 100 by 280, 20 apart, the focused strip at 43% across, the row 41% down), the 404 page's
-// no-signal static (lib/no-signal-engine.ts, rendered by scripts/assets/make-signal.mjs into brand/assets/art), the
-// about page's bets and numbered process rows, and the brand kit's marks (the square, the liquid glass, the 3D chrome).
+// The image layouts, as functions of the canvas, drawn on the cream page as the TryNearby site sets its sections
+// (github.com/anwarlemu/trynearby-website, branch pages/first-sketches): the lockup at the top left as the bar sets it,
+// one of the brand's drawings standing over the words (brand/art), the two-tone statement (the lead in ink running on
+// into the rest in soft ink, Parkinsans), the stat line over it, short labels, the button drawn in the brand's outline
+// and hard shadow (brand/assets/palette.json shape), a post feed of pictures, the chalk rings (registry/lib/rings.ts),
+// the bets and the numbered steps, and the pin. Role names (white, dim, plate...) resolve through palette.json.
 //
-// The site's sizes go onto the 1080 canvas at 1.5 (a post is read on a phone at about 720 site pixels): the 36px
-// display step is 56, 16px copy is 24, the 12px capitals are 18, the 24px gutter is 36, the 48px button is 72.
+// The site's sizes go onto the 1080 canvas at about 1.5 (a post is read on a phone at about 720 site pixels): the head
+// is 56 to 64, copy is 24, labels are 18, the gutter is 36, the 48px button is 72.
 // image.json holds each template's name, source, copy slots and sizes; this file holds only positions.
 //
 // Text tops are the top of the capitals. A stack closes up around the copy that is there and steps down together when it
 // is long. layout(c) gets { W, H, size (the size id), has(slot), pictures (how many, placeholders included), real (how
 // many were passed), safe, avoid, floor } and returns { layers, frame, unit }.
 
+import { readFileSync } from 'node:fs';
+
+const DRAWINGS = JSON.parse(readFileSync(new URL('../art/index.json', import.meta.url), 'utf8'));
+/** One of the brand's drawings (brand/art), fitted into the box at its own proportions, standing on the box's bottom
+ * edge and centered (or aligned) across it. */
+function drawing(name, box, align = 'center', o = {}) {
+	const d = DRAWINGS.find((x) => x.name === name) ?? { width: 1, height: 1 };
+	const s = Math.min(box[2] / d.width, box[3] / d.height);
+	const w = d.width * s;
+	const h = d.height * s;
+	const x = align === 'left' ? box[0] : align === 'right' ? box[0] + box[2] - w : box[0] + (box[2] - w) / 2;
+	return { type: 'art', id: 'drawing', file: name, box: [x, box[1] + box[3] - h, w, h], fit: 'fill', edge: 'hard', ...o };
+}
+
 const P = (index, box, o = {}) => ({ type: 'photo', index, box, ...o });
 const text = (slot, face, size, leading, o = {}) => ({ type: 'text', slot, face, size, leading, ...o });
 const stack = (box, items, o = {}) => ({ type: 'stack', box, items, ...o });
 const art = (file, box, o = {}) => ({ type: 'art', id: 'signal', file, box, fit: 'cover', ...o });
-/** The 404 page's no-signal static over the box, drawn at its size (registry/lib/signal.ts): the seed picks the grain. */
+/** The chalk rings over the box, drawn at its size (registry/lib/rings.ts), faint under words. */
 const signal = (box, o = {}) => ({ type: 'signal', id: 'signal', box, ...o });
 const list = (n) => Array.from({ length: n }, (_, i) => i);
-/** The site's greys: running copy and nav links in dim, the statement's rest in mid. */
+/** The soft tones by role (palette.json): running copy and the statement's rest. */
 const DIM = 'dim';
 const MID = 'mid';
 /** Display sizes on the 4px rule (the site's 36 and 28 at 1.5 are 54 and 42; 56 and 44 here). */
@@ -164,9 +176,14 @@ function statementPost(c) {
 	if (v.shape === 'strip') return stripStatement(c, false);
 	const wide = v.shape === 'wide';
 	const size = wide ? 44 : v.shape === 'square' ? DISPLAY : 64;
+	// A drawing stands over the words (beside them on a wide canvas), as the site sets its sections.
+	const top = v.y + 96 * u;
+	const dh = wide ? v.h - 120 * u : v.h * (v.shape === 'story' ? 0.36 : v.shape === 'portrait' ? 0.34 : 0.3);
+	const words = wide ? [v.x, v.y + 120 * u, v.w * 0.56, v.h - 120 * u] : [v.x, top + dh + 48 * u, Math.min(v.w, 1000 * u), v.h - (top + dh + 48 * u - v.y)];
 	return done(v, [
 		logo(v, 'top-left'), address(v, 'top-right'),
-		stack([v.x, v.y + 120 * u, Math.min(v.w, (wide ? 1040 : 1000) * u), v.h - 120 * u], [stat(v, 0, { w: 900 * u }), statement(v, size, { gap: 36 * u, maxLines: wide ? 4 : 7 })], { valign: 'bottom', grow: v.w }),
+		wide ? drawing('walk-in', [v.x + v.w * 0.6, v.y + 120 * u, v.w * 0.4, dh], 'right') : drawing('walk-in', [v.x, top, v.w, dh]),
+		stack(words, [stat(v, 0, { w: 900 * u }), statement(v, size, { gap: 36 * u, maxLines: wide ? 4 : 5 })], { valign: 'bottom', grow: wide ? v.w * 0.56 : v.w }),
 		c.has('page') && page(v, 'top-right'),
 	]);
 }
@@ -241,21 +258,25 @@ function quotePost(c) {
 	const v = canvas(c, 36);
 	const u = v.u;
 	const wide = v.shape === 'wide' || v.shape === 'strip';
-	const pic = c.pictures > 0;
+	const pic = c.real > 0;
 	const pw = (wide ? 360 : 240) * u;
 	const items = [head(v, wide ? 36 : 44, { slot: 'quote', maxLines: 8 }), text('name', 'body', Math.max(v.f, 24 * u), Math.max(v.f, 24 * u) * 1.5, { gap: 48 * u, color: 'white', maxLines: 1 }), label(v, 'role', 8)];
 	if (wide) {
 		const tx = pic ? v.x + pw + 64 * u : v.x;
+		const tw = pic ? v.r - tx : v.w * 0.6;
 		return done(v, [
-			pic && P(0, [v.x, v.y + 72 * u, pw, (pw * 4) / 3], { id: 'picture' }),
+			pic ? P(0, [v.x, v.y + 72 * u, pw, (pw * 4) / 3], { id: 'picture' }) : drawing('couple', [v.x + v.w * 0.66, v.y + 96 * u, v.w * 0.34, v.h - 96 * u], 'right'),
 			logo(v, 'top-left'), address(v, 'top-right'),
-			stack([tx, v.y + 72 * u, v.r - tx, v.h - 72 * u], items, { valign: 'center' }),
+			stack([tx, v.y + 72 * u, tw, v.h - 72 * u], items, { valign: 'center' }),
 		]);
 	}
+	// Without a portrait, the quote's neighbors stand over it (the home page's owner quote scene).
+	const dh = v.h * (v.shape === 'story' ? 0.3 : 0.26);
+	const below = pic ? 120 * u + (pw * 4) / 3 + 64 * u : 96 * u + dh + 48 * u;
 	return done(v, [
 		logo(v, 'top-left'), address(v, 'top-right'),
-		pic && P(0, [v.x, v.y + 120 * u, pw, (pw * 4) / 3], { id: 'picture' }),
-		stack([v.x, v.y + (pic ? 120 * u + (pw * 4) / 3 + 64 * u : 120 * u), Math.min(v.w, 940 * u), v.h - (pic ? 120 * u + (pw * 4) / 3 + 64 * u : 120 * u)], items, { valign: 'bottom' }),
+		pic ? P(0, [v.x, v.y + 120 * u, pw, (pw * 4) / 3], { id: 'picture' }) : drawing('couple', [v.x, v.y + 96 * u, v.w, dh], 'left'),
+		stack([v.x, v.y + below, Math.min(v.w, 940 * u), v.h - below], items, { valign: 'bottom' }),
 	]);
 }
 
@@ -293,9 +314,13 @@ function callAd(c) {
 	if (v.shape === 'strip') return stripStatement(c, false, true);
 	const wide = v.shape === 'wide';
 	const story = v.shape === 'story';
+	const top = v.y + 96 * u;
+	const dh = wide ? v.h - 120 * u : v.h * (story ? 0.34 : 0.3);
+	const words = wide ? [v.x, v.y + 120 * u, v.w * 0.56, v.h - 120 * u] : [v.x, top + dh + 48 * u, Math.min(v.w, 980 * u), v.h - (top + dh + 48 * u - v.y)];
 	return done(v, [
 		logo(v, 'top-left'),
-		stack([v.x, v.y + 120 * u, Math.min(v.w, 980 * u), v.h - 120 * u], [stat(v, 0, { w: 900 * u }), statement(v, wide ? 44 : story ? 64 : DISPLAY, { gap: 36 * u, maxLines: wide ? 4 : 7 }), key(v, 56)], { valign: wide ? 'center' : 'bottom', grow: v.w }),
+		wide ? drawing('owner-waving', [v.x + v.w * 0.62, v.y + 120 * u, v.w * 0.38, dh], 'right') : drawing('owner-waving', [v.x, top, v.w, dh]),
+		stack(words, [stat(v, 0, { w: 900 * u }), statement(v, wide ? 44 : story ? 64 : DISPLAY, { gap: 36 * u, maxLines: wide ? 4 : 5 }), key(v, 56)], { valign: wide ? 'center' : 'bottom', grow: wide ? v.w * 0.56 : v.w }),
 		address(v, wide ? 'top-right' : 'top-right'),
 	]);
 }
@@ -326,15 +351,19 @@ function planAd(c) {
 	const v = canvas(c, 48);
 	const u = v.u;
 	const wide = v.shape === 'wide' || v.shape === 'strip';
+	// The plan card's taco stand stands beside the offer (the home page's pricing).
+	const dh = wide ? v.h - 96 * u : v.h * 0.28;
+	const words = wide ? [v.x, v.y + 96 * u, v.w * 0.6, v.h - 96 * u] : [v.x, v.y + 96 * u + dh + 40 * u, Math.min(v.w, 900 * u), v.h - 136 * u - dh];
 	return done(v, [
 		logo(v, 'top-left'), address(v, 'top-right'),
-		stack([v.x, v.y + 96 * u, Math.min(v.w, 900 * u), v.h - 96 * u], [
+		wide ? drawing('taco-stand', [v.x + v.w * 0.64, v.y + 96 * u, v.w * 0.36, dh], 'right') : drawing('taco-stand', [v.x, v.y + 96 * u, v.w, dh], 'right'),
+		stack(words, [
 			head(v, wide ? 36 : 44, { maxLines: 3 }),
 			label(v, 'plan', 72),
 			head(v, wide ? 56 : 72, { slot: 'price', gap: 16 * u, maxLines: 1 }),
 			copy(v, 24, { maxLines: 3 }),
 			key(v, 48),
-		], { valign: wide ? 'center' : 'bottom', grow: v.w }),
+		], { valign: wide ? 'center' : 'bottom', grow: wide ? v.w * 0.6 : v.w }),
 	]);
 }
 

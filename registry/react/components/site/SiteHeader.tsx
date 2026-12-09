@@ -108,9 +108,11 @@ export function SiteHeader({ menus = [], links = [], primary, homeHref = '/', ar
           ))}
           {primary && <Button href={primary.href} size="sm" className="ml-4 max-md:ml-0">{primary.label}</Button>}
           {(menus.length > 0 || links.length > 0) && (
-            <Button variant="ghost" size="sm" icon aria-expanded={phone} aria-label={phone ? 'Close menu' : 'Menu'} onClick={() => setPhone(!phone)} className="md:hidden">
-              {phone ? <X aria-hidden="true" size={20} strokeWidth={2} /> : <Menu aria-hidden="true" size={20} strokeWidth={2} />}
-            </Button>
+            <div className="flex md:hidden">
+              <Button variant="ghost" size="sm" icon aria-expanded={phone} aria-label={phone ? 'Close menu' : 'Menu'} onClick={() => setPhone(!phone)}>
+                {phone ? <X aria-hidden="true" size={20} strokeWidth={2} /> : <Menu aria-hidden="true" size={20} strokeWidth={2} />}
+              </Button>
+            </div>
           )}
         </div>
       </div>

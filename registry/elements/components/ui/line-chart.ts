@@ -62,7 +62,7 @@ export class LineChart extends DsElement {
 					<div class="mt-2 flex justify-between type-caption text-fg-muted tabular-nums"><span>${this.formatTime(span.from)}</span><span>${this.formatTime(span.to)}</span></div>
 				</div>
 			</div>`
-		return html`<figure data-ds="line-chart" class=${this.bare ? 'flex min-w-0 flex-col gap-4' : 'flex min-w-0 flex-col gap-4 rounded-container bg-surface-raised p-6 max-sm:p-4'}>
+		return html`<figure data-ds="line-chart" class=${this.bare ? 'flex min-w-0 flex-col gap-4' : 'flex min-w-0 flex-col gap-4 rounded-container border-2 border-edge-strong bg-surface-raised p-6 shadow-ds-card max-sm:p-4'}>
 			<figcaption class="flex min-h-5 flex-wrap items-baseline justify-between gap-x-4 gap-y-2"><span class="type-label text-fg-muted">${this.heading}</span>${legend}</figcaption>
 			${body}
 		</figure>`
