@@ -4,8 +4,8 @@ import { live } from 'lit/directives/live.js'
 import { DsFormElement, define, HostLayoutController } from '@/elements/lib/element'
 import styles from 'virtual:tw'
 
-// Input.tsx as <tn-input>: a text field on black, a hairline (white at 20%) that turns white on focus, ABC Diatype at 14px
-// (16px on phones), a mid (#909090) placeholder and square corners. Sizes sm, md and lg; `invalid` turns the hairline red.
+// Input.tsx as <tn-input>: a text field on cream, a 2px ink outline that takes the focus ring on focus, DM Sans at 14px
+// (16px on phones), a soft ink placeholder and drawn corners. Sizes sm, md and lg; `invalid` turns the ink line red.
 // It is form-associated (its `name` and `value` go with its form) and its value is `value` with the native `input`
 // and `change` events. aria-label, aria-description and aria-describedby's text pass to the inner <input>.
 
@@ -47,7 +47,7 @@ export class Input extends DsFormElement {
 	disabled = false
 	readonly = false
 	required = false
-	/** A red hairline (with the message beside it). */
+	/** A red ink line (with the message beside it). */
 	invalid = false
 	/** The name for assistive tech, passed to the inner input. */
 	label?: string

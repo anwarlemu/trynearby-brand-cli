@@ -40,7 +40,7 @@ export class SiteHeader extends DsElement {
 	homeHref = '/'
 	/** Where the drawings are served. */
 	artBase = '/trynearby-ds/art'
-	/** Pinned to the top of the window, a hairline arriving as the page scrolls under it. */
+	/** Pinned to the top of the window, an ink line arriving as the page scrolls under it. */
 	fixed = false
 	private open: number | null = null
 	private phone = false

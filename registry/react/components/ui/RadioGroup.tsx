@@ -2,9 +2,9 @@
 import { useId } from 'react'
 import { useControllable } from '@/react/hooks/useControllable'
 
-// One of a few, all in view: 16px circles in the hairline (white at 20%) (round, as the lens in the logomark; every other
-// control keeps square corners), the picked one edged in white with a white 8px dot that settles in from 0.6 over
-// 160ms on the strong ease-out (reduced motion fades it). Rows 32px (44px on phones) with an ABC Diatype label and an
+// One of a few, all in view: 16px circles in the 2px ink outline (round, as the lens in the logomark; every other
+// control keeps drawn corners), the picked one edged in ink with an ink 8px dot that settles in from 0.6 over
+// 160ms on the strong ease-out (reduced motion fades it). Rows 32px (44px on phones) with an DM Sans label and an
 // optional muted hint. Arrows move the pick, as native radios do; focus is the white ring. More than five options is a
 // Native Select or a Select; views of one thing are Tabs. `value` with `onValueChange` controls it (or `defaultValue`).
 export interface RadioOption<T extends string> { value: T, label: string, hint?: string, disabled?: boolean }

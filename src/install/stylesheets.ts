@@ -44,7 +44,8 @@ export async function kindsCss(): Promise<string> {
 	// What the recipe replaces and does not set itself is cleared, as Tailwind's restyle drops those classes: an app's
 	// own padding and shadow on .btn would otherwise survive under the library's look.
 	// Form controls take no font from the page without Tailwind's preflight: the recipe's type comes with the text face.
-	const resets = (replace: string[] = [], list = '') => [replace.includes('padding') ? 'p-0' : '', replace.includes('shadow') ? 'shadow-none' : '', replace.includes('bg') && !/(^|\s)bg-/.test(list) ? 'bg-transparent' : '', replace.includes('type') && !/(^|\s)(type-|font-(text|heading|code|brand))/.test(list) ? 'font-text' : '', list].filter(Boolean).join(' ');
+	// The recipes are sized as Tailwind's preflight sizes them (border-box), so a padded field keeps the width it is given.
+	const resets = (replace: string[] = [], list = '') => ['box-border', replace.includes('padding') ? 'p-0' : '', replace.includes('shadow') ? 'shadow-none' : '', replace.includes('bg') && !/(^|\s)bg-/.test(list) ? 'bg-transparent' : '', replace.includes('type') && !/(^|\s)(type-|font-(text|heading|code|brand))/.test(list) ? 'font-text' : '', list].filter(Boolean).join(' ');
 	// Three classes deep: above an app's own class (.btn) and above a component's scoped one too (Angular's
 	// .save[_ngcontent-x], Vue's .save[data-v-x], Svelte's .save.svelte-x), which loads after kinds.css and would win a tie.
 	const x3 = (c: string) => `.${c}.${c}.${c}`;

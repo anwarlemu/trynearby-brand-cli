@@ -2,11 +2,10 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { useControllable } from '@/react/hooks/useControllable'
 
-// shadcn's checkbox in the brand: a yes or no that is part of a form. A 16px box with a square corner in a white at 20%
-// hairline on black that lifts to white at 20% under the pointer; checked, it fills white and a black check draws its stroke
+// shadcn's checkbox in the brand: a yes or no that is part of a form. A 16px box with a drawn corner in a 2px ink outline on white that lifts to ink at 12% under the pointer; checked, it fills ink and a cream check draws its stroke
 // (320ms on the strong ease-out); `indeterminate` shows a bar for a group partly on. Focus is the white ring. The label
-// sits right of it in ABC Diatype 14px, the whole row pressable, 32px tall (44px on phones); `hint` is a muted line under
-// it. `invalid` turns the hairline red. A setting that takes effect at once is a switch. `checked` with
+// sits right of it in DM Sans 14px, the whole row pressable, 32px tall (44px on phones); `hint` is a muted line under
+// it. `invalid` turns the ink line red. A setting that takes effect at once is a switch. `checked` with
 // `onCheckedChange` (or `defaultChecked` alone); the label goes in `label` or `children`.
 export interface CheckboxProps {
   /** The label, when children do not give it. */
@@ -16,7 +15,7 @@ export interface CheckboxProps {
   /** A bar in place of the check, for a group partly on. */
   indeterminate?: boolean
   disabled?: boolean
-  /** A red hairline. */
+  /** A red ink line. */
   invalid?: boolean
   id?: string
   name?: string

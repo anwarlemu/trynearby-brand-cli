@@ -2,8 +2,8 @@ import { html, type PropertyValues } from 'lit'
 import { DsElement, define, tagName } from '@/elements/lib/element'
 import styles from 'virtual:tw'
 
-// Menubar.tsx as <tn-menubar>: menu triggers in a row: a black strip in a hairline with square corners, 32px
-// triggers in ABC Diatype, each opening a panel of rows in the card's #141414 fill (<tn-menubar-menu> with
+// Menubar.tsx as <tn-menubar>: menu triggers in a row: a cream strip in an ink line with drawn corners, 32px
+// triggers in DM Sans, each opening a panel of rows in the card's white fill (<tn-menubar-menu> with
 // <tn-menubar-item>, -label and -separator). One trigger is in the tab order; Left and Right move along the row,
 // Down, Enter or Space open, and with a menu open Left and Right open the next one. While one is open, pointing at
 // another trigger switches to it at once.

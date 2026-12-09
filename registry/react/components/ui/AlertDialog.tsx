@@ -3,8 +3,8 @@ import { useEffect, useId, useRef, type ReactNode, type SyntheticEvent } from 'r
 import { Button } from '@/react/components/ui/Button'
 import { useControllable } from '@/react/hooks/useControllable'
 
-// shadcn's alert dialog in the brand: a question that needs an answer before anything else, on the #141414 overlay
-// surface in a neutral hairline with square corners and no shadow, over a black scrim. A TryNearby Sans title, one
+// shadcn's alert dialog in the brand: a question that needs an answer before anything else, on the white  panel
+// surface in a 2px ink outline with drawn corners and a hard ink shadow, over an ink scrim. A Parkinsans title, one
 // line saying what happens, then Cancel (secondary) and the action: the red fill for what removes something
 // (`danger`, the default), the white primary otherwise. Focus starts on Cancel; the scrim does nothing, so only a
 // choice closes it; Escape cancels and focus returns to what opened it. It comes in over 360ms (a fade and a scale

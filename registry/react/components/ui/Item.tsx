@@ -2,9 +2,9 @@ import { ChevronRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { cn } from '@/react/lib/cn'
 
-// A row: media, a title in ABC Diatype with a muted line under it, and what goes at the end. `variant` default has
-// no fill (rows in a list, split by ItemGroup's hairlines), outline a hairline (white at 20%) box, muted the card's #141414
-// fill; both boxes take square corners. `size` sm is tighter. With `href` the whole row is one link that takes the
+// A row: media, a title in DM Sans with a muted line under it, and what goes at the end. `variant` default has
+// no fill (rows in a list, split by ItemGroup's ink lines), outline a 2px ink outline box, muted the card's white
+// fill; both boxes take drawn corners. `size` sm is tighter. With `href` the whole row is one link that takes the
 // ghost fill under the pointer (160ms), and `arrow` adds a chevron that brightens with it and never moves. A link holds
 // no buttons: `actions` only show on a row without `href`.
 export type ItemVariant = 'default' | 'outline' | 'muted'
@@ -22,7 +22,7 @@ export interface ItemProps {
   title?: string
   /** A muted line under the title (two lines at most). */
   description?: string
-  /** default (no fill), outline (a hairline box) or muted (the card's fill). */
+  /** default (no fill), outline (an ink line box) or muted (the card's fill). */
   variant?: ItemVariant
   /** default or sm (tighter). */
   size?: ItemSize

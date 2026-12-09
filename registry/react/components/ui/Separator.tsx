@@ -1,7 +1,7 @@
 import { cn } from '@/react/lib/cn'
 
-// The hairline as its own part: 1px in the #141414 edge step, across or down. TryNearby separates with a fill or a
-// hairline, never a shadow. Decorative by default (role none); pass `semantic` when it splits content a screen reader
+// The ink line as its own part: 1px in the white edge step, across or down. TryNearby separates with a fill or a
+// ink line, never a shadow. Decorative by default (role none); pass `semantic` when it splits content a screen reader
 // should hear as split.
 export interface SeparatorProps {
   /** Across (horizontal) or down (vertical, it stretches to its row's height). */

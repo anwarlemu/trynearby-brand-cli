@@ -6,7 +6,7 @@ import type { Menubar } from '@/elements/components/ui/menubar'
 import styles from 'virtual:tw'
 
 // MenubarMenu.tsx as <tn-menubar-menu>: one menu of a <tn-menubar>: its trigger and a panel of rows
-// (<tn-menubar-item>, -label, -separator) under it, in the top layer. The open trigger takes the #141414 fill.
+// (<tn-menubar-item>, -label, -separator) under it, in the top layer. The open trigger takes the soft fill.
 
 type Row = HTMLElement & { disabled?: boolean, keepOpen?: boolean }
 

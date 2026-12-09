@@ -4,9 +4,9 @@ import { live } from 'lit/directives/live.js'
 import { DsFormElement, define, HostLayoutController } from '@/elements/lib/element'
 import styles from 'virtual:tw'
 
-// InputGroup.tsx as <tn-input-group>: a field with something at its start or end inside the same hairline: an
+// InputGroup.tsx as <tn-input-group>: a field with something at its start or end inside the same ink line: an
 // icon, a unit or a prefix in the muted gray (slot="start", slot="end"), or a small button. Drawn and sized as the
-// input is (sm 32px, md 40px, lg 48px); the hairline turns white while the field has focus and red when `invalid`.
+// input is (sm 32px, md 40px, lg 48px); the ink line takes the focus ring while the field has focus and red when `invalid`.
 // Form-associated (its `name` and `value` go with its form); the value is `value` with the native `input` and `change`
 // events, and Enter submits its form. aria-label and aria-description pass to the inner input.
 
@@ -17,7 +17,7 @@ const END = { sm: '-mr-1.5', md: '-mr-2', lg: '-mr-3' } as const
 export type InputGroupSize = keyof typeof SIZES
 
 /**
- * @summary A field with an icon, a unit or a button inside its hairline.
+ * @summary A field with an icon, a unit or a button inside its ink line.
  * @slot start - What sits before the text: an icon, a prefix.
  * @slot end - What sits after the text: a unit, a count, a small button.
  * @fires input - On every keystroke (read `value`).
@@ -53,7 +53,7 @@ export class InputGroup extends DsFormElement {
 	disabled = false
 	readonly = false
 	required = false
-	/** A red hairline (with the message beside it). */
+	/** A red ink line (with the message beside it). */
 	invalid = false
 	/** The name for assistive tech, passed to the inner input. */
 	label?: string

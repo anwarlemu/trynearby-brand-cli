@@ -15,7 +15,7 @@ export class Skeleton extends DsElement {
 	static styles = [DsElement.styles, styles]
 	static properties = { circle: { type: Boolean, reflect: true }, src: { reflect: true }, alt: {}, fit: {}, position: {} }
 
-	/** A circle (an avatar or a logo) in place of square corners. */
+	/** A circle (an avatar or a logo) in place of drawn corners. */
 	circle = false
 	/** The picture that arrived. */
 	src?: string

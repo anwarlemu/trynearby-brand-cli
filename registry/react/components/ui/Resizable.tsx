@@ -3,8 +3,8 @@ import { useId, useRef, useState, type KeyboardEvent, type PointerEvent, type Re
 import { useControllable } from '@/react/hooks/useControllable'
 import { cn } from '@/react/lib/cn'
 
-// Two panes and the hairline (white at 20%) between them. The hairline is the handle, with a 12px reach either side (20px
-// on touch); it turns white under the pointer, while dragged and when focused (160ms). `withHandle` adds a small grip
+// Two panes and the 2px ink outline between them. The ink line is the handle, with a 12px reach either side (20px
+// on touch); it takes the focus ring under the pointer, while dragged and when focused (160ms). `withHandle` adds a small grip
 // on it in the card's fill. Drag it, or focus it and use the arrow keys (Shift for bigger steps, Home and End for the
 // limits). The split follows the hand with no easing. The value is the first pane's share in percent, held between
 // `min` and `max` (`value` with `onValueChange`, or `defaultValue` alone). The panes go in `first` and `second`.
@@ -21,7 +21,7 @@ export interface ResizableProps {
   value?: number
   defaultValue?: number
   onValueChange?: (size: number) => void
-  /** A small grip on the hairline. */
+  /** A small grip on the ink line. */
   withHandle?: boolean
   /** The first pane (left, or top when vertical). */
   first?: ReactNode
@@ -101,7 +101,7 @@ const css = `
 .ds-resize-handle { position: relative; display: flex; flex-shrink: 0; align-items: center; justify-content: center; background: var(--ds-color-edge); touch-action: none; transition: background-color var(--ds-duration-micro) var(--ds-easing-standard); }
 .ds-resize-handle[data-direction="horizontal"] { width: var(--ds-border-hairline); cursor: col-resize; }
 .ds-resize-handle[data-direction="vertical"] { height: var(--ds-border-hairline); cursor: row-resize; }
-/* The reach: 12px either side of the hairline, 20px on touch. */
+/* The reach: 12px either side of the ink line, 20px on touch. */
 .ds-resize-handle::before { position: absolute; content: ""; }
 .ds-resize-handle[data-direction="horizontal"]::before { inset: 0 calc(var(--ds-space-md) * -1); }
 .ds-resize-handle[data-direction="vertical"]::before { inset: calc(var(--ds-space-md) * -1) 0; }
@@ -112,7 +112,7 @@ const css = `
 .ds-resize-handle[data-dragging], .ds-resize-handle:focus-visible { background: var(--ds-color-edge-focus); }
 .ds-resize-handle:focus-visible { outline: none; }
 @media (hover: hover) and (pointer: fine) { .ds-resize-handle:hover { background: var(--ds-color-edge-focus); } }
-/* The grip: a small box on the hairline, the card's fill in a hairline (white at 20%) that turns white with it. */
+/* The grip: a small box on the ink line, the card's fill in a 2px ink outline that takes the focus ring with it. */
 .ds-resize-grip { position: relative; z-index: 1; flex-shrink: 0; border: var(--ds-border-hairline) solid var(--ds-color-edge-strong); border-radius: var(--ds-radius-sm); background: var(--ds-color-surface-raised); transition: border-color var(--ds-duration-micro) var(--ds-easing-standard); }
 .ds-resize-handle[data-direction="horizontal"] .ds-resize-grip { width: var(--ds-space-md); height: var(--ds-space-xl); }
 .ds-resize-handle[data-direction="vertical"] .ds-resize-grip { width: var(--ds-space-xl); height: var(--ds-space-md); }

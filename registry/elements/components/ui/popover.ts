@@ -4,7 +4,7 @@ import { firstFocusable, PopoverController, popoverStyles, type Align, type Side
 import styles from 'virtual:tw'
 
 // Popover.tsx as <tn-popover>: a panel for any content (a short form, a few settings, a note), opened from a
-// button: the card's #141414 fill on black with a hairline and square corners. The trigger: a <button
+// button: the card's white fill on cream with an ink line and drawn corners. The trigger: a <button
 // slot="trigger"> you style yourself (React's triggerClass), or other content in the `trigger` slot, drawn as a small
 // secondary button. Opening moves focus to the panel's first control (or the panel); Escape, a press outside or tabbing
 // away closes it, and Escape returns focus to the trigger. It flips to the side with room and stays 8px inside the

@@ -1,5 +1,5 @@
 {
- "$comment": "Merch print files only (no mockups). Each item: trim size and bleed and safe area in inches with its source or convention, the variants it takes (signal: the 404 page’s no-signal static and the white lockup on the near-black canvas, copy in dim; white or black: one color, transparent ground, an approved lockup only), and layouts in inches from the trim. Files are SVG at physical size and PNG at 300 dpi (--dpi) with the bleed included.",
+ "$comment": "Merch print files only (no mockups). Each item: trim size and bleed and safe area in inches with its source or convention, the variants it takes (rings: the chalk rings and the color lockup on the cream page, copy in soft ink; white or black: one color, transparent ground, an approved lockup only), and layouts in inches from the trim. Files are SVG at physical size and PNG at 300 dpi (--dpi) with the bleed included.",
  "dpi": 300,
  "items": [
   {

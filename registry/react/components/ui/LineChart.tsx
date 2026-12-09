@@ -3,10 +3,9 @@ import { useState, type PointerEvent } from 'react'
 import { type LineSeries, PLOT, compactNumber, lineLayout } from '@/lib/chart'
 import { cn } from '@/react/lib/cn'
 
-// Lines over time: one axis from 0 on hairlines (white at 10%), 2px lines in the brand's series order (white, mid
-// (#909090), the subtle grey, dim (#B6B6B6), then the plate; every other one dashed), the first series shading the area
-// under it, a legend when there is more than one, and a crosshair with the values under the pointer on the #141414
-// overlay panel. Five series at most. On a #141414 card by default; `bare` drops the card, for a chart already inside
+// Lines over time: one axis from 0 on ink lines (ink at 12%), 2px lines in the brand's series order (white, mid
+//, the subtle grey, dim, then the plate; every other one dashed), the first series shading the area
+// under it, a legend when there is more than one, and a crosshair with the values under the pointer on the white panel. Five series at most. On a white card by default; `bare` drops the card, for a chart already inside
 // one. `format` writes a value (axis figures use the compact form unless `formatAxis` is given).
 export type { LineSeries }
 

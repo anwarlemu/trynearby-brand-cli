@@ -4,8 +4,7 @@ import { DsElement, define, uid } from '@/elements/lib/element'
 import { CloseOnSelect, menuRows } from '@/elements/lib/menu'
 import styles from 'virtual:tw'
 
-// DropdownMenu.tsx as <tn-dropdown-menu>: a button that opens a short list of actions or choices on the #141414
-// overlay surface, a neutral hairline, square corners, no shadow, 4px inside; rows are <tn-menu-item>, with
+// DropdownMenu.tsx as <tn-dropdown-menu>: a button that opens a short list of actions or choices on the white panel, a 2px ink outline, drawn corners, a hard ink shadow, 4px inside; rows are <tn-menu-item>, with
 // <tn-menu-label> and <tn-menu-separator> between groups. It comes in over 240ms (a 4px drop and a touch
 // of scale from the trigger's edge), leaves at once, and does not animate when opened from the keyboard. Arrows, Home,
 // End, Escape, Tab and a click outside are handled. The trigger: a <button slot="trigger"> you style yourself (React's

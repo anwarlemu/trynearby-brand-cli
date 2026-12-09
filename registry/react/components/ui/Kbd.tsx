@@ -1,8 +1,8 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 import { cn } from '@/react/lib/cn'
 
-// A key: ABC Diatype 12px in the soft neutral, in a 20px the quiet fill box with a hairline (white at 20%) and the small corner. Key
-// names as words or symbols (⌘, Shift, K), never in capitals or mono. Put a shortcut's keys in KbdGroup.
+// A key: DM Sans 12px in the soft neutral, in a 20px the quiet fill box with a 2px ink outline and the small corner. Key
+// names as words or symbols (⌘, Shift, K), never or mono. Put a shortcut's keys in KbdGroup.
 export interface KbdProps extends HTMLAttributes<HTMLElement> {
   children?: ReactNode
 }

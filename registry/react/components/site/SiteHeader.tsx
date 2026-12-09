@@ -5,7 +5,7 @@ import { Logo } from '@/react/components/visuals/Logo'
 import { Button } from '@/react/components/ui/Button'
 import { cn } from '@/react/lib/cn'
 
-// The site's bar (components/sections/Nav.tsx, styles/nav.css): 68px on the cream page, a hairline under it once the
+// The site's bar (components/sections/Nav.tsx, styles/nav.css): 68px on the cream page, an ink line under it once the
 // page scrolls. Left: the 28px lockup, a short divider, then menus (16px, soft ink, a skeleton fill under the pointer
 // and while open) that drop a white panel in a 2px ink outline with the drawn corner and a soft lift: a list of links
 // (a Parkinsans title over a 13px line) beside a peach panel with a drawing. Right: quiet links, a divider, and the small
@@ -36,7 +36,7 @@ export interface SiteHeaderProps {
   homeHref?: string
   /** Where the drawings are served (the brand's asset base). */
   artBase?: string
-  /** Pinned to the top of the window, a hairline arriving as the page scrolls under it. */
+  /** Pinned to the top of the window, an ink line arriving as the page scrolls under it. */
   fixed?: boolean
   className?: string
 }

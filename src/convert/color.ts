@@ -125,6 +125,9 @@ const SHADCN: Record<string, Color> = {
 	destructive: { family: 'danger', l: 0.5, alpha: 1 }, border: { family: 'neutral', l: 0.9, alpha: 1 }, input: { family: 'neutral', l: 0.9, alpha: 1 }, ring: { family: 'neutral', l: 0.6, alpha: 1 },
 };
 
+/** The lightness a shadcn theme name has on a light page (undefined for a name shadcn does not use). */
+export const shadcnLightness = (name: string): number | undefined => SHADCN[name]?.l;
+
 let brandColors: Map<string, Color> | undefined;
 /** A brand color utility's name (surface, fg-muted, action-primary) to its light value, read as a color. */
 export function brandColor(name: string): Color | undefined {
@@ -141,19 +144,22 @@ export function brandColor(name: string): Color | undefined {
 }
 
 // The app's ground (convert/ground.ts), set by apply before it converts. The role tables read lightness as a light
-// page does; on a dark app a neutral's lightness is read mirrored, and its page color (within 0.03 of the ground) is
-// the brand's surface, so the app's ground becomes the brand's.
+// page does; on a dark app a neutral's lightness is read mirrored. On either, its page color (within 0.03 of the
+// ground) is the brand's surface, so the app's ground becomes the brand's.
 let ground: { dark: boolean; l: number } | undefined;
 export function setGround(g: { dark: boolean; l: number } | undefined) {
 	ground = g;
 }
-function asOnLight(c: Color, use: Use): Color {
+/** Whether a background is the app's own page color (within 0.03 of its ground): that is the brand's page. */
+const isGround = (c: Color, use: Use) => !!ground && use === 'bg' && c.family === 'neutral' && Math.abs(c.l - ground.l) < 0.03;
+function asOnLight(c: Color, _use: Use): Color {
 	if (!ground?.dark || c.family !== 'neutral') return c;
-	return { ...c, l: use === 'bg' && Math.abs(c.l - ground.l) < 0.03 ? 1 : 1 - c.l };
+	return { ...c, l: 1 - c.l };
 }
 
 /** The brand role for a color by what it colors. */
 export function roleFor(color: Color, use: Use): string {
+	if (isGround(color, use)) return 'surface';
 	const c = asOnLight(color, use);
 	const table = elements().roles[use][c.family];
 	for (const [min, role] of table) if (c.l >= min) return role;

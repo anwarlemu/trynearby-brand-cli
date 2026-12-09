@@ -2,8 +2,8 @@ import { html, nothing } from 'lit'
 import { DsElement, define, HostLayoutController } from '@/elements/lib/element'
 import styles from 'virtual:tw'
 
-// Empty.tsx as <tn-empty>: what shows where a list has nothing in it yet. A dashed hairline (white at 20%) with the
-// square corner on black, a 20px Lucide icon in a #141414 tile (the `icon` slot), an TryNearby Sans title (`heading`,
+// Empty.tsx as <tn-empty>: what shows where a list has nothing in it yet. A dashed 2px ink outline with the
+// drawn corner on cream, a 20px Lucide icon in a peach tile (the `icon` slot), a Parkinsans title (`heading`,
 // React's `title`), one muted line on what is missing and the actions that fill it (the default slot).
 
 /**

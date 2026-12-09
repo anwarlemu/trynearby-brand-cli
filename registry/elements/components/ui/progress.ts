@@ -4,7 +4,7 @@ import { styleMap } from 'lit/directives/style-map.js'
 import { DsElement, define, HostLayoutController } from '@/elements/lib/element'
 import styles from 'virtual:tw'
 
-// Progress.tsx as <tn-progress>: a white bar on a 6px #141414 track with round ends, sliding to a new value over
+// Progress.tsx as <tn-progress>: a white bar on a 6px white track with round ends, sliding to a new value over
 // 320ms on transform only. Without `value` a short white bar sweeps across at a steady pace (breathing in place with
 // reduced motion). `label` names it for assistive tech.
 

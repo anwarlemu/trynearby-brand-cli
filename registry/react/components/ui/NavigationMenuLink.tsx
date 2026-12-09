@@ -1,8 +1,8 @@
 import type { AnchorHTMLAttributes, ReactNode } from 'react'
 import { cn } from '@/react/lib/cn'
 
-// A link in a NavigationMenuItem's panel: its title in ABC Diatype and a muted line under it, the small corner; the
-// link under the pointer or focus takes the #141414 fill. Other props (onClick) land on the <a>.
+// A link in a NavigationMenuItem's panel: its title in DM Sans and a muted line under it, the small corner; the
+// link under the pointer or focus takes the soft fill. Other props (onClick) land on the <a>.
 export interface NavigationMenuLinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'title'> {
   href?: string
   /** The link's title. */

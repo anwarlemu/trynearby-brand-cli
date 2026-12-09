@@ -1,7 +1,7 @@
 import { Logo } from '@/react/components/visuals/Logo'
 import { cn } from '@/react/lib/cn'
 
-// The site's footer (components/sections/Footer.tsx): a hairline, then the brand on the left (the 32px lockup, a short
+// The site's footer (components/sections/Footer.tsx): an ink line, then the brand on the left (the 32px lockup, a short
 // line about the company in soft ink, the social links and the legal line at 13px) and columns of links on the right,
 // each under a 13px Parkinsans head; a link can carry a peach badge ("Get $500"). Links are soft ink and turn ink under
 // the pointer. Below, a street of drawings stands on the page's bottom edge (the site's noodle bar, taco truck and cafe).

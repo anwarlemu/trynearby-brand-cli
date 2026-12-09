@@ -1,8 +1,8 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 import { cn } from '@/react/lib/cn'
 
-// The site's card: a #141414 fill on black with square corners, no border and no shadow, 24px in. `title` is an TryNearby Sans
-// Display card title (24/28 at 400, as the site's resource cards), `description` a dim (#B6B6B6) line of ABC Diatype under it, the children the body, and `actions` a row at the foot (a full
+// The site's card: a white fill on cream with drawn corners, a 2px ink outline and a hard ink shadow, 24px in. `title` is a Parkinsans
+// Display card title (24/28 at 400, as the site's resource cards), `description` a dim line of DM Sans under it, the children the body, and `actions` a row at the foot (a full
 // width button in the plan card).
 export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   title?: ReactNode

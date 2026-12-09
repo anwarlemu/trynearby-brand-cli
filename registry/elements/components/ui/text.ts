@@ -3,7 +3,7 @@ import { DsElement, define, HostLayoutController } from '@/elements/lib/element'
 import styles from 'virtual:tw'
 
 // Text.tsx as <tn-text>: the brand's type scale as one part, every variant one of the theme's type utilities
-// (TryNearby Sans titles, ABC Diatype text, capital labels, the system mono code). It draws the variant's tag
+// (Parkinsans titles, DM Sans text, capital labels, the system mono code). It draws the variant's tag
 // in its shadow root with the same classes as React; `as` overrides the tag. Layout classes on the element (a margin,
 // a width) land on the tag it draws.
 export type TextVariant = 'display' | 'hero' | 'h1' | 'h2' | 'h3' | 'h4' | 'lead' | 'large' | 'p' | 'ui' | 'small' | 'muted' | 'caption' | 'label' | 'blockquote' | 'code'
@@ -34,7 +34,7 @@ const CLASSES: Record<TextVariant, string> = {
 const ALLOWED = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span', 'div', 'blockquote', 'code', 'strong', 'em', 'small', 'label', 'li', 'figcaption'])
 
 /**
- * @summary The brand's type scale: TryNearby Sans titles, ABC Diatype text, capital labels, the system mono code.
+ * @summary The brand's type scale: Parkinsans titles, DM Sans text, capital labels, the system mono code.
  * @slot - The text.
  */
 export class Text extends DsElement {

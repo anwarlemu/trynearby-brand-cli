@@ -12,7 +12,7 @@ import { cn } from "@/react/lib/cn";
 type Entry = { name: string; title: string };
 type Group = { id: string; label: string; items: Entry[] };
 
-// A rail row: 36px, ABC Diatype 14px, muted until hovered; the current page sits on the card fill. Color changes only.
+// A rail row: 36px, DM Sans 14px, muted until hovered; the current page sits on the card fill. Color changes only.
 const ROW =
   "flex h-9 items-center gap-2.5 rounded-control px-3 type-ui text-fg-muted outline-none transition-[color,background-color] duration-150 ease-standard hover:bg-surface-subtle hover:text-fg aria-[current=page]:bg-surface-raised aria-[current=page]:text-fg";
 

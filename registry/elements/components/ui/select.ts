@@ -8,9 +8,9 @@ import { onMenuRows } from '@/elements/lib/menu'
 import { PopoverController, popoverStyles } from '@/elements/lib/popover'
 import styles from 'virtual:tw'
 
-// Select.tsx as <tn-select>: one choice from a short list, drawn as the field is: a black field with a hairline
-// that turns white while open, the chosen label (or a muted placeholder) and a chevron. The list opens in the card's
-// #141414 panel, as wide as the field, focus on the chosen row, which has a check. Arrow keys, Home, End and the first
+// Select.tsx as <tn-select>: one choice from a short list, drawn as the field is: a white field with an ink line
+// that takes the focus ring while open, the chosen label (or a muted placeholder) and a chevron. The list opens in the card's
+// white panel, as wide as the field, focus on the chosen row, which has a check. Arrow keys, Home, End and the first
 // letter move through it, Enter or Space picks, Escape closes. Opened from the keyboard it shows at once. `options` is
 // a JSON list of { value, label, disabled }; `value` with `input` and `change`; form-associated under `name`.
 export type SelectSize = 'sm' | 'md' | 'lg'
@@ -49,7 +49,7 @@ export class Select extends DsFormElement {
 	label?: string
 	name?: string
 	disabled = false
-	/** A red hairline (with the message beside it). */
+	/** A red ink line (with the message beside it). */
 	invalid = false
 	private listId = uid('select')
 	private typed = { text: '', at: 0 }

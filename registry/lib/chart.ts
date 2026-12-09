@@ -3,7 +3,7 @@
 
 /**
  * The series colors in order, monochrome as the brand is: white, mid (#909090), the subtle grey (#373737), dim
- * (#B6B6B6), then the plate (#252525). Five series at most, told apart by dash too (every other one is dashed), and
+ *, then the plate (ink). Five series at most, told apart by dash too (every other one is dashed), and
  * every series is named in the legend: color is never the only cue.
  */
 export const CHART_COLORS = [

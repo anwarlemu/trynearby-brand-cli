@@ -2,11 +2,11 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { useControllable } from '@/react/hooks/useControllable'
 
-// A one-time code: square cells drawn as the Input is (a hairline (white at 20%) on black, square corners, 48px; 40px on
-// phones), ABC Diatype digits at 18px in tabular figures, the cell being typed into edged in white with a caret, and an
+// A one-time code: square cells drawn as the Input is (a 2px ink outline on cream, drawn corners, 48px; 40px on
+// phones), DM Sans digits at 18px in tabular figures, the cell being typed into edged in ink with a caret, and an
 // optional gap after `split` cells. It is one real input laid over the cells, so paste, the phone's code suggestion
 // (autocomplete="one-time-code"), arrows and delete all work as in any field. Calls `onComplete` when every cell is
-// filled. A red hairline on every cell when invalid. The caret blinks in steps (no fade); reduced motion holds it still.
+// filled. A red ink line on every cell when invalid. The caret blinks in steps (no fade); reduced motion holds it still.
 // `value` with `onValueChange` controls it (or `defaultValue` alone).
 export interface InputOtpProps {
   /** How many cells (6). */
@@ -17,7 +17,7 @@ export interface InputOtpProps {
   label: string
   /** Digits only (false takes letters too). */
   numeric?: boolean
-  /** A red hairline on every cell. */
+  /** A red ink line on every cell. */
   invalid?: boolean
   disabled?: boolean
   name?: string

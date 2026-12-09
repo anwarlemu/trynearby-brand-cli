@@ -1,6 +1,9 @@
 import { scales, tokens } from '../lib/brand.js';
 import { type Change, convertClassList, nearestDuration } from './classes.js';
-import { type Use, classify, cssRole, elements, hoverRole, parseColor, roleFor } from './color.js';
+import { type Use, classify, cssRole, elements, hoverRole, parseColor, roleFor, shadcnLightness } from './color.js';
+
+/** Whether the brand's heading face is a serif (its stack ends in serif, not sans-serif). */
+const serifHeading = (): boolean => /(^|[\s,])serif\s*$/i.test(tokens()['--ds-font-heading']?.value ?? '');
 
 // CSS converted by role, in place: stylesheets, <style> blocks and style attributes. Only values change; selectors,
 // comments, order and formatting are kept.
@@ -29,12 +32,13 @@ function darkPrimitive(role: string) {
 	return prim ? `var(${prim[0]})` : `var(--ds-color-${role})`;
 }
 
-function convertColors(value: string, use: Use, hover: boolean, record: (from: string, to: string) => void) {
+function convertColors(value: string, use: Use, hover: boolean, record: (from: string, to: string) => void, page = false) {
 	return value.replace(COLOR, (m) => {
 		const rgba = parseColor(m);
 		if (!rgba || rgba[3] === 0) return m;
 		const c = classify(rgba);
-		const role = (use === 'bg' && hover && hoverRole(c)) || roleFor(c, use);
+		// The page's own light ground (html, body, :root) is the brand's page, whatever near-white it was.
+		const role = page && use === 'bg' && !hover && c.family === 'neutral' && c.l >= 0.86 ? 'surface' : (use === 'bg' && hover && hoverRole(c)) || roleFor(c, use);
 		const to = cssRole(role, c.alpha);
 		record(m, to);
 		return to;
@@ -70,7 +74,25 @@ export function convertDeclaration(prop: string, value: string, selector: string
 		const name = p.slice(2);
 		if (/^(ds|tw)-/.test(name)) return undefined;
 		const vars = elements().variables;
-		const shadcn = vars[name];
+		let shadcn: string | undefined = vars[name];
+		// A name shadcn uses for something else in this app (its --muted a mid gray for text, where shadcn's is a pale
+		// fill) converts by its value instead.
+		if (shadcn && !shadcn.startsWith('--')) {
+			const rgba = /^\s*(#[0-9a-fA-F]{3,8}|rgba?\(|hsla?\(|oklch\()[^,]*$/.test(value) ? parseColor(value.trim()) : undefined;
+			const expected = shadcnLightness(name);
+			if (rgba && expected !== undefined) {
+				const c = classify(rgba);
+				const want = DARK.test(selector) ? 1 - expected : expected;
+				if (c.family === 'neutral' && Math.abs(c.l - want) > 0.3) shadcn = undefined;
+			}
+		}
+		if (!shadcn && /^\s*(#[0-9a-fA-F]{3,8}|rgba?\(|hsla?\(|oklch\()[^,]*$/.test(value)) {
+			const c = parseColor(value.trim());
+			const l = c ? classify(c).l : 0;
+			const use: Use = l > 0.2 && l < 0.75 ? 'text' : useOfName(name);
+			const next = convertColors(value, use, /hover/.test(name), record);
+			return next === value ? undefined : next;
+		}
 		if (shadcn) {
 			if (shadcn.startsWith('--')) return /^(0|0px)$/.test(value.trim()) ? undefined : `var(${shadcn})`;
 			const to = DARK.test(selector) ? darkPrimitive(shadcn) : `var(--ds-color-${shadcn})`;
@@ -80,7 +102,7 @@ export function convertDeclaration(prop: string, value: string, selector: string
 		}
 		if (/^(font|font-family)(-|$)/.test(name) && !/^font-(size|weight)/.test(name) && /[a-z]/i.test(value) && !/^\d/.test(value.trim())) {
 			// The name says the role first (--font-heading, --font-mono), then the face.
-			const role = /mono|code/.test(name) ? 'code' : /heading|display|serif$|title/.test(name) ? 'heading' : /sans|body|text|base|ui/.test(name) ? 'text' : /mono|code|consol|menlo|courier/i.test(value) ? 'code' : /(^|[\s,"'])serif|georgia|times|playfair|merriweather/i.test(value) && !/sans-serif\s*$/i.test(value.split(',')[0]) ? 'heading' : 'text';
+			const role = /mono|code/.test(name) ? 'code' : /heading|display|serif$|title/.test(name) ? 'heading' : /sans|body|text|base|ui/.test(name) ? 'text' : /mono|code|consol|menlo|courier/i.test(value) ? 'code' : /(^|[\s,"'])serif|georgia|times|playfair|merriweather/i.test(value) && !/sans-serif\s*$/i.test(value.split(',')[0]) && serifHeading() ? 'heading' : 'text';
 			const to = `var(${elements().fonts[role]})`;
 			record(value.trim(), to);
 			return to;
@@ -98,7 +120,7 @@ export function convertDeclaration(prop: string, value: string, selector: string
 	}
 	const use = useOf(p);
 	if (use) {
-		const next = convertColors(value, use, /:hover|:active/.test(selector), record);
+		const next = convertColors(value, use, /:hover|:active/.test(selector), record, /^\s*(html|body|:root)(\s*,\s*(html|body|:root))*\s*$/.test(selector));
 		return next === value ? undefined : next;
 	}
 	if (p === 'filter' && /drop-shadow\(/i.test(value)) {
@@ -115,7 +137,11 @@ export function convertDeclaration(prop: string, value: string, selector: string
 		return to;
 	}
 	if (p === 'font-family') {
-		const role = /mono|code|consol|menlo|courier/i.test(value) ? 'code' : (/(^|[\s,"'])serif/i.test(value) && !/^\s*[^,]*sans-serif/i.test(value)) || /^h[1-6]\b|\sh[1-6]\b/.test(selector) && /serif|georgia|times/i.test(value) ? 'heading' : 'text';
+		// A serif is the heading face only when the brand's headings are serif too; otherwise only on a heading.
+		const serif = /(^|[\s,"'])serif/i.test(value) && !/^\s*[^,]*sans-serif/i.test(value);
+		// A variable says its role by name (var(--font-display), var(--font-heading)).
+		const named = value.match(/^\s*var\(\s*--([\w-]+)/)?.[1] ?? '';
+		const role = /mono|code|consol|menlo|courier/i.test(value) ? 'code' : /heading|display|title|headline/i.test(named) || (serif && serifHeading()) || /^h[1-6]\b|\sh[1-6]\b/.test(selector) && /serif|georgia|times/i.test(value) ? 'heading' : 'text';
 		if (/^(inherit|initial|unset)$/.test(value.trim())) return undefined;
 		const to = `var(${elements().fonts[role]})`;
 		record(value.trim(), to);

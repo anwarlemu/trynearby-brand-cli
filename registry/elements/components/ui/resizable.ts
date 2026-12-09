@@ -4,13 +4,13 @@ import { styleMap } from 'lit/directives/style-map.js'
 import { DsElement, define, uid } from '@/elements/lib/element'
 import styles from 'virtual:tw'
 
-// Resizable.tsx as <tn-resizable>: two panes and the hairline between them. The hairline is the handle (a 12px
+// Resizable.tsx as <tn-resizable>: two panes and the ink line between them. The ink line is the handle (a 12px
 // reach either side), white under the pointer, while dragged and when focused; `with-handle` adds a small grip.
 // Drag it, or use the arrow keys (Shift for bigger steps, Home and End). The host is the split, so a class on the
 // element lands on it. `value` (the first pane's share in percent) with the native `input` and `change` events.
 
 /**
- * @summary Two panes and the hairline between them.
+ * @summary Two panes and the ink line between them.
  * @slot first - The first pane (left, or top when vertical).
  * @slot second - The second pane.
  * @fires input - The split moved (read `value`).
@@ -30,7 +30,7 @@ export class Resizable extends DsElement {
 	max = 80
 	/** The handle's name for assistive tech. */
 	label = 'Resize panes'
-	/** A small grip on the hairline. */
+	/** A small grip on the ink line. */
 	withHandle = false
 	private dragging = false
 	private firstId = uid('pane')

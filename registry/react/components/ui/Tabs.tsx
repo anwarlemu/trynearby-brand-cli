@@ -3,9 +3,9 @@ import { useId, useRef, type KeyboardEvent, type ReactNode } from 'react'
 import { useControllable } from '@/react/hooks/useControllable'
 import { cn } from '@/react/lib/cn'
 
-// Views of one thing, one at a time. `variant` default is a segmented control: a #141414 track with square corners,
-// the current view a white block with a black ABC Diatype label, the rest muted and white under the pointer. `line`
-// is for a page's sections: labels 24px apart over a hairline (white at 20%), the current one white with a 2px white line
+// Views of one thing, one at a time. `variant` default is a segmented control: a white track with drawn corners,
+// the current view an ink block with a cream DM Sans label, the rest soft ink under the pointer. `line`
+// is for a page's sections: labels 24px apart over a 2px ink outline, the current one white with a 2px white line
 // under it. Colors change over 160ms; nothing slides. Arrow keys move between tabs and select (Home and End for the
 // ends); Tab moves into the panel. Pass `panels` (content by value) to draw the current panel under the list. The
 // value is `value` with `onValueChange` (or `defaultValue` alone).
@@ -20,7 +20,7 @@ export interface TabsProps<T extends string> {
   value?: T
   defaultValue?: T
   onValueChange?: (value: T) => void
-  /** default (a segmented control) or line (labels over a hairline). */
+  /** default (a segmented control) or line (labels over an ink line). */
   variant?: TabsVariant
   /** The panel for each tab, by value. */
   panels?: Partial<Record<T, ReactNode>>

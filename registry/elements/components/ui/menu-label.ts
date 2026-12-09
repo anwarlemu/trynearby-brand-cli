@@ -2,7 +2,7 @@ import { html } from 'lit'
 import { DsElement, define } from '@/elements/lib/element'
 import styles from 'virtual:tw'
 
-// MenuLabel.tsx as <tn-menu-label>: a group's name in a dropdown or context menu, an ABC Diatype label in
+// MenuLabel.tsx as <tn-menu-label>: a group's name in a dropdown or context menu, an DM Sans label in
 // capitals, muted.
 
 /**

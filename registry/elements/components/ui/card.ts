@@ -2,12 +2,12 @@ import { html, nothing } from 'lit'
 import { DsElement, define, HostLayoutController } from '@/elements/lib/element'
 import styles from 'virtual:tw'
 
-// Card.tsx as <tn-card>: a #141414 fill on black with square corners, no border, no shadow, 24px in. `heading` is the
-// TryNearby Sans card title (React's `title`; `title` is HTML's tooltip), `description` a line under it, the default
+// Card.tsx as <tn-card>: a white fill on cream with drawn corners, a 2px ink outline, no shadow, 24px in. `heading` is the
+// Parkinsans card title (React's `title`; `title` is HTML's tooltip), `description` a line under it, the default
 // slot the body and the `actions` slot a row at the foot.
 
 /**
- * @summary A card: the brand's #141414 fill, a title, a line and actions.
+ * @summary A card: the brand's white fill, a title, a line and actions.
  * @slot - The body.
  * @slot actions - Buttons or links at the foot.
  */

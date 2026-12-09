@@ -7,16 +7,16 @@ import { SheetController } from '@/elements/controllers/sheet'
 import '@/elements/components/ui/button'
 import styles from 'virtual:tw'
 
-// Drawer.tsx as <tn-drawer>: a panel that slides in from an edge over a black scrim, on the #141414 overlay
-// surface with a neutral hairline on its inner edge. `bottom` (the default) is the screen's width and up to 85% of its
-// height, with square corners on its top edge and a grab handle; `left` and `right` are min(320px, 85vw) and full
-// height. An TryNearby Sans heading, an optional line and a ghost close button head it. It slides in over 360ms on the
+// Drawer.tsx as <tn-drawer>: a panel that slides in from an edge over an ink scrim, on the white  panel
+// surface with an ink line on its inner edge. `bottom` (the default) is the screen's width and up to 85% of its
+// height, with drawn corners on its top edge and a grab handle; `left` and `right` are min(320px, 85vw) and full
+// height. An Parkinsans heading, an optional line and a ghost close button head it. It slides in over 360ms on the
 // drawer curve and out in 240ms. A press on the scrim or Escape (at once) closes it, and focus returns to what opened
 // it. React's `open` with `onOpenChange` is the reflected `open` attribute with an `open-change` event; React's
 // `title` is `heading`; React's `close` (children as a function) is the element's close().
 
 /**
- * @summary A panel that slides in from an edge over a black scrim.
+ * @summary A panel that slides in from an edge over an ink scrim.
  * @slot - The panel's body.
  * @fires open-change - It opened or closed (detail.value; read `open`).
  */

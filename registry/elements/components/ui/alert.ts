@@ -2,8 +2,8 @@ import { html, nothing } from 'lit'
 import { DsElement, define, HostLayoutController } from '@/elements/lib/element'
 import styles from 'virtual:tw'
 
-// Alert.tsx as <tn-alert>: a #141414 box on black with square corners and no border or shadow, a 16px Lucide
-// icon (the `icon` slot), the subject in ABC Diatype (`heading`, React's `title`) and a line of muted ABC Diatype under
+// Alert.tsx as <tn-alert>: a white box on cream with drawn corners, a 2px ink outline and a hard ink shadow, a 16px Lucide
+// icon (the `icon` slot), the subject in DM Sans (`heading`, React's `title`) and a line of muted DM Sans under
 // it (the default slot), and a button at the end (the `action` slot). `variant="destructive"` turns the icon and the
 // subject red. role="alert" so it is read out; `role="status"` for a note that was there from the start.
 export type AlertVariant = 'default' | 'destructive'
@@ -13,7 +13,7 @@ const VARIANTS: Record<AlertVariant, string> = {
 }
 
 /**
- * @summary A note or a problem in a #141414 box: an icon, the subject and a line.
+ * @summary A note or a problem in a white box: an icon, the subject and a line.
  * @slot - The line under the subject.
  * @slot icon - A 16px Lucide icon.
  * @slot action - A button at the end.

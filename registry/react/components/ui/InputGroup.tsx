@@ -1,10 +1,10 @@
 import type { InputHTMLAttributes, ReactNode, Ref } from 'react'
 import { cn } from '@/react/lib/cn'
 
-// A field with something at its start or end inside the same hairline: an icon, a unit or a prefix in the muted gray,
-// or a small button. It is drawn as the Input is (a hairline (white at 20%) on black that turns white while the field has
-// focus, ABC Diatype at 14px, 16px on phones, square corners) and sized as it is: sm 32px, md 40px, lg 48px. A button in
-// `end` sits 4px from the edge (use a ghost or secondary sm button in md, md in lg). `invalid` turns the hairline red.
+// A field with something at its start or end inside the same ink line: an icon, a unit or a prefix in the muted gray,
+// or a small button. It is drawn as the Input is (a 2px ink outline on white that takes the focus ring while the field has
+// focus, DM Sans at 14px, 16px on phones, drawn corners) and sized as it is: sm 32px, md 40px, lg 48px. A button in
+// `end` sits 4px from the edge (use a ghost or secondary sm button in md, md in lg). `invalid` turns the ink line red.
 // `className` lands on the group; every other prop on the <input> (value and onChange as React's own).
 export type InputGroupSize = 'sm' | 'md' | 'lg'
 
@@ -19,7 +19,7 @@ export interface InputGroupProps extends Omit<InputHTMLAttributes<HTMLInputEleme
   end?: ReactNode
   /** sm (32px), md (40px) or lg (48px). */
   size?: InputGroupSize
-  /** A red hairline (with the message beside it). */
+  /** A red ink line (with the message beside it). */
   invalid?: boolean
   ref?: Ref<HTMLInputElement>
 }

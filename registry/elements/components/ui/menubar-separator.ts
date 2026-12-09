@@ -2,10 +2,10 @@ import { html } from 'lit'
 import { DsElement, define } from '@/elements/lib/element'
 import styles from 'virtual:tw'
 
-// MenubarSeparator.tsx as <tn-menubar-separator>: a hairline between groups of rows in a menubar menu.
+// MenubarSeparator.tsx as <tn-menubar-separator>: an ink line between groups of rows in a menubar menu.
 
 /**
- * @summary A hairline between groups of rows.
+ * @summary A ink line between groups of rows.
  */
 export class MenubarSeparator extends DsElement {
 	static styles = [DsElement.styles, styles]

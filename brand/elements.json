@@ -5,15 +5,15 @@
    "neutral": [
     [
      0.995,
-     "surface"
+     "surface-raised"
     ],
     [
      0.94,
-     "surface-subtle"
+     "surface-sunken"
     ],
     [
      0.86,
-     "surface-sunken"
+     "surface-subtle"
     ],
     [
      0.55,

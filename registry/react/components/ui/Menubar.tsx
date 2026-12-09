@@ -1,8 +1,8 @@
 'use client'
 import { createContext, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react'
 
-// Menu triggers in a row (shadcn's menubar): a black strip in a hairline with square corners, 32px triggers in ABC Diatype
-// Medium, each opening a panel of rows in the card's #141414 fill (MenubarMenu with MenubarItem, MenubarLabel and
+// Menu triggers in a row (shadcn's menubar): a cream strip in an ink line with drawn corners, 32px triggers in DM Sans
+// Medium, each opening a panel of rows in the card's white fill (MenubarMenu with MenubarItem, MenubarLabel and
 // MenubarSeparator). One trigger is in the tab order; Left and Right move along the row, Down, Enter or Space open, and
 // with a menu open Left and Right open the next one. While one is open, pointing at another trigger switches to it at
 // once. Menus opened from the keyboard show without motion.

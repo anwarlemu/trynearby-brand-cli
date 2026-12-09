@@ -4,9 +4,9 @@ import { live } from 'lit/directives/live.js'
 import { DsFormElement, define, HostLayoutController } from '@/elements/lib/element'
 import styles from 'virtual:tw'
 
-// Textarea.tsx as <tn-textarea>: several lines of text, drawn as the input is: a hairline (white at 20%) on black that
-// turns white on focus, ABC Diatype at 14px (16px on phones), a mid (#909090) placeholder and square corners. It grows by hand
-// downward only; `invalid` turns the hairline red. Form-associated (its `name` and `value` go with its form); the value
+// Textarea.tsx as <tn-textarea>: several lines of text, drawn as the input is: a 2px ink outline on cream that
+// takes the focus ring on focus, DM Sans at 14px (16px on phones), a soft ink placeholder and drawn corners. It grows by hand
+// downward only; `invalid` turns the ink line red. Form-associated (its `name` and `value` go with its form); the value
 // is `value` with the native `input` and `change` events. aria-label and aria-description pass to the inner textarea.
 
 /**
@@ -42,7 +42,7 @@ export class Textarea extends DsFormElement {
 	disabled = false
 	readonly = false
 	required = false
-	/** A red hairline (with the message under it). */
+	/** A red ink line (with the message under it). */
 	invalid = false
 	/** The name for assistive tech, passed to the inner textarea. */
 	label?: string

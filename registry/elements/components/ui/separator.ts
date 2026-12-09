@@ -2,11 +2,11 @@ import { type PropertyValues } from 'lit'
 import { DsElement, define } from '@/elements/lib/element'
 import styles from 'virtual:tw'
 
-// Separator.tsx as <tn-separator>: the hairline, 1px in the #141414 edge step, across or down. The host is the
+// Separator.tsx as <tn-separator>: the ink line, 1px in the white edge step, across or down. The host is the
 // line (React's root div), so a class on the element (a margin) lands on it. Decorative by default; `semantic` makes it
 // a separator for assistive tech.
 
-/** @summary The hairline, across or down. */
+/** @summary The ink line, across or down. */
 export class Separator extends DsElement {
 	static styles = [DsElement.styles, styles]
 	static properties = { orientation: { reflect: true }, semantic: { type: Boolean } }

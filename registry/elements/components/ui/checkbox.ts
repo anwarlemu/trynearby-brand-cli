@@ -4,10 +4,9 @@ import { live } from 'lit/directives/live.js'
 import { DsFormElement, define, uid } from '@/elements/lib/element'
 import styles from 'virtual:tw'
 
-// Checkbox.tsx as <tn-checkbox>: a yes or no that is part of a form. A 16px box with a square corner in a white at 20%
-// hairline on black that lifts to white at 20% under the pointer; checked, it fills white and a black check draws its
+// Checkbox.tsx as <tn-checkbox>: a yes or no that is part of a form. A 16px box with a drawn corner in a 2px ink outline on white that lifts to ink at 12% under the pointer; checked, it fills ink and a cream check draws its
 // stroke; `indeterminate` shows a bar for a group partly on. Focus is the white ring. The label sits right of it in
-// ABC Diatype 14px, the whole row pressable, 32px tall (44px on phones). The host is the row (React's root label), so a
+// DM Sans 14px, the whole row pressable, 32px tall (44px on phones). The host is the row (React's root label), so a
 // class on the element lands on it. `checked` (the attribute is the starting state, as a native checkbox's) with the
 // native `input` and `change` events and `checked-change`. Form-associated: its `name` goes with the form as `value`
 // (or "on") while checked.

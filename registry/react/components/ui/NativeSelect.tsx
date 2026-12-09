@@ -2,8 +2,8 @@ import type { Ref, SelectHTMLAttributes } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { cn } from '@/react/lib/cn'
 
-// The browser's own select, drawn as the Input is: a hairline (white at 20%) on black that turns white on focus, ABC Diatype at
-// 14px (16px on phones, where the system picker opens), square corners, and its own 16px chevron in the muted gray,
+// The browser's own select, drawn as the Input is: a 2px ink outline on white that takes the focus ring on focus, DM Sans at
+// 14px (16px on phones, where the system picker opens), drawn corners, and its own 16px chevron in the muted gray,
 // the same in every browser. Sizes follow the input's: sm 32px, md 40px, lg 48px. Options go in as <option> children.
 // For a list with search or custom rows, use Select. `className` lands on the wrapper, every other prop on the
 // <select> (value and onChange as React's own).
@@ -15,7 +15,7 @@ const CHEVRON: Record<NativeSelectSize, string> = { sm: 'right-2.5', md: 'right-
 export interface NativeSelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'> {
   /** sm (32px), md (40px) or lg (48px). */
   size?: NativeSelectSize
-  /** A red hairline (with the message beside it). */
+  /** A red ink line (with the message beside it). */
   invalid?: boolean
   ref?: Ref<HTMLSelectElement>
 }

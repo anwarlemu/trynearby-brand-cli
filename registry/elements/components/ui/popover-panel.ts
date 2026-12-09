@@ -4,7 +4,7 @@ import { PopoverController, popoverStyles, type Align, type Side } from '@/eleme
 import styles from 'virtual:tw'
 
 // PopoverPanel.tsx as <tn-popover-panel>: the floating panel every overlay draws, on its own, for overlays of
-// your own: the card's #141414 fill with a hairline and square corners, no shadow, beside the element named by
+// your own: the card's white fill with an ink line and drawn corners, no shadow, beside the element named by
 // `anchor` (an id), flipped to the side with room and kept 8px inside the viewport, in the top layer. It grows from its
 // anchor over 240ms and leaves in 160ms; opened or closed from the keyboard it does neither. `tip` is the tooltip's
 // white fill. Set `open` (or call show() and hide()); a press outside, Escape and focus leaving close it. The library's

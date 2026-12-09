@@ -3,7 +3,7 @@ import { DsElement, define } from '@/elements/lib/element'
 import styles from 'virtual:tw'
 
 // Badge.tsx as <tn-badge>: a short label in 12px capitals, square. default is the quiet fill with a white label,
-// secondary the plate, outline a hairline with a dim label, destructive a red wash. `dot` leads it with a small round
+// secondary the plate, outline an ink line with a dim label, destructive a red wash. `dot` leads it with a small round
 // dot, white (on) or mid (off).
 export type BadgeVariant = 'default' | 'secondary' | 'outline' | 'destructive' | 'ink'
 export type BadgeDot = 'on' | 'off'

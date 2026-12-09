@@ -1,5 +1,5 @@
 {
- "$comment": "Deck slides at 1920 by 1080, drawn as the TryNearby site draws at 4/3 of its pixels: the homepage statement, the work rail and the 404 page's no-signal static as covers, and content slides by the same rules (the two-tone statement, Diatype copy in dim, 16px capitals, square tiles, hairlines, the plate button). A deck is a list of slides: `deck --input deck.json` with { \"slides\": [{ \"type\": \"cover\", \"headline\": \"...\", \"body\": \"...\" }] }.",
+ "$comment": "Deck slides at 1920 by 1080, drawn as the TryNearby site draws at 4/3 of its pixels: the homepage statement, the post feed and the chalk rings as covers, and content slides by the same rules (the two-tone statement, DM Sans copy in dim, 16px capitals, square tiles, hairlines, the plate button). A deck is a list of slides: `deck --input deck.json` with { \"slides\": [{ \"type\": \"cover\", \"headline\": \"...\", \"body\": \"...\" }] }.",
  "templates": [
   {
    "id": "cover",
@@ -264,9 +264,9 @@
   {
    "id": "cover-rings",
    "group": "cover",
-   "name": "Cover, no signal",
-   "source": "The 404 page (components/no-signal-404.tsx): the static with its band, a centered head under it",
-   "description": "The no-signal static behind a centered head under the band.",
+   "name": "Cover, rings",
+   "source": "The home hero's chalk rings: the rings with a centered head among them",
+   "description": "The chalk rings behind a centered head.",
    "slots": {
     "headline": "{tagline}",
     "body": ""
@@ -1075,7 +1075,7 @@
    "group": "content",
    "name": "Agenda",
    "source": "The about page's numbered rows",
-   "description": "A title on the left, the items numbered on the right in TryNearby Sans.",
+   "description": "A title on the left, the items numbered on the right in Parkinsans.",
    "slots": {
     "headline": "Agenda",
     "items": "1  Sign up | 2  Creators visit | 3  Neighbors walk in",
@@ -2018,8 +2018,8 @@
    "id": "qa",
    "group": "content",
    "name": "Questions",
-   "source": "The 404 page's static and centered head",
-   "description": "The questions slide: the no-signal static, a large title, a line and the address.",
+   "source": "The hero's chalk rings and centered head",
+   "description": "The questions slide: the chalk rings, a large title, a line and the address.",
    "slots": {
     "headline": "Questions?",
     "body": "Write to us any time.",

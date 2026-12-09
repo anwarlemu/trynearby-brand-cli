@@ -7,8 +7,7 @@ import { cn } from '@/react/lib/cn'
 import { useControllable } from '@/react/hooks/useControllable'
 import { usePopover } from '@/react/hooks/usePopover'
 
-// shadcn's date picker in the brand: a button drawn as the text field (40px, square corners, a hairline (white at 20%) that
-// turns white while it is open or focused, the placeholder muted) that opens a Calendar on the #141414 overlay panel
+// shadcn's date picker in the brand: a button drawn as the text field (40px, drawn corners, a 2px ink outline that takes the focus ring while it is open or focused, the placeholder muted) that opens a Calendar on the white panel
 // under it. Opening puts focus on the picked day (or today); picking a day closes it and returns focus to the field;
 // Escape closes it unchanged. `value` with `onValueChange` (or `defaultValue` alone).
 export interface DatePickerProps {

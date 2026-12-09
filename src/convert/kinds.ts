@@ -107,6 +107,8 @@ export function kindOfElement(tag: string, attrs: Record<string, string | true>,
 	if (role === 'dialog' || role === 'alertdialog' || t === 'dialog') return { kind: 'dialog' };
 	if (role === 'alert') return { kind: 'alert' };
 	if (role === 'switch') return undefined;
+	// A button drawn as text (an underline, and no padding, fill or edge of its own) reads as a link: "Create one".
+	if (t === 'button' && tokens.some((x) => /(^|:)underline$/.test(x)) && !look.padding && !look.border && !(look.bg && look.bg.alpha > 0.05)) return { kind: 'link' };
 	if (t === 'button' || (t === 'input' && /^(submit|button|reset)$/.test(type))) return { kind: 'button' };
 	if (t === 'input') return /^(checkbox|radio)$/.test(type) ? { kind: 'checkbox' } : /^(file|range|color|hidden|image)$/.test(type) ? undefined : { kind: 'input' };
 	if (t === 'textarea') return { kind: 'textarea' };

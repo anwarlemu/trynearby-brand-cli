@@ -1,5 +1,5 @@
 {
- "$comment": "Compose recipes: ready layouts of the brand's blocks, drawn in the site's materials (its greys, square tiles, the plate button and the 404 page's no-signal static), for the graphics no template covers (display ads, cards, documents, print, email, backgrounds). `recipe <name>` writes a compose design file from one and draws it; the words are yours (--set block.slot=..., or --sample for the sample copy below, Acme only). Every recipe draws clean at its size with its sample copy (test/recipes.test.ts).",
+ "$comment": "Compose recipes: ready layouts of the brand's blocks, drawn in the site's materials (its cream page, drawn tiles, the drawn button and the chalk rings), for the graphics no template covers (display ads, cards, documents, print, email, backgrounds). `recipe <name>` writes a compose design file from one and draws it; the words are yours (--set block.slot=..., or --sample for the sample copy below, Acme only). Every recipe draws clean at its size with its sample copy (test/recipes.test.ts).",
  "recipes": {
   "ad-300x250": {
    "group": "ad",
@@ -415,7 +415,7 @@
   },
   "quote-card": {
    "group": "card",
-   "description": "A quote in TryNearby Sans with the name and role, the static at the foot.",
+   "description": "A quote in Parkinsans with the name and role, the rings at the foot.",
    "size": "square",
    "theme": "black",
    "blocks": [

@@ -7,7 +7,7 @@ import styles from 'virtual:tw'
 // Collapsible.tsx as <tn-collapsible>: a part that opens in place and pushes what follows. The part grows to its
 // content's height over 320ms on the strong ease-out and closes in 160ms; the content fades and settles 4px down; the
 // muted chevron turns half a circle. Toggled from the keyboard it opens at once. The trigger: content in the `trigger`
-// slot, drawn as a quiet ABC Diatype row with the chevron, or a <button slot="trigger"> you style yourself (React's
+// slot, drawn as a quiet DM Sans row with the chevron, or a <button slot="trigger"> you style yourself (React's
 // triggerClass; draw your own chevron in it). `open` (the attribute) with `open-change`.
 
 /**

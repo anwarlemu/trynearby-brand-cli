@@ -2,9 +2,9 @@ import { html } from 'lit'
 import { DsElement, define } from '@/elements/lib/element'
 import styles from 'virtual:tw'
 
-// MenuSeparator.tsx as <tn-menu-separator>: a neutral hairline between a menu's groups, edge to edge.
+// MenuSeparator.tsx as <tn-menu-separator>: an ink line between a menu's groups, edge to edge.
 
-/** @summary A hairline between a menu's groups. */
+/** @summary A ink line between a menu's groups. */
 export class MenuSeparator extends DsElement {
 	static styles = [DsElement.styles, styles]
 	render() {

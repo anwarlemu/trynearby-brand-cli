@@ -113,7 +113,7 @@ function address(v, corner, o = {}) {
 	return { type: 'text', slot: 'url', face: 'label', size, leading: size * 1.34, x, top, w, align: left ? 'left' : right ? 'right' : 'center', maxLines: 1, min: Math.max(v.f, size * 0.8), corner, color: DIM, tracking: 0, ...o };
 }
 const page = (v, corner) => ({ ...address(v, corner), slot: 'page', id: 'page' });
-/** The plate button: #252525, white capitals, 72 tall on the canvas (48 on the site), the 4px corner at 1.5. */
+/** The button: drawn in the brand's outline and hard shadow (palette.json shape), 72 tall on the canvas (48 on the site). */
 const key = (v, gap, o = {}) => ({ type: 'button', slot: 'cta', w: 200 * v.u, h: 72 * v.u, size: Math.max(v.f, 18 * v.u), radius: 6 * v.u, gap: gap * v.u, fill: 'plate', color: 'white', ...o });
 const button = (v, box, corner, o = {}) => {
 	const align = corner?.endsWith('left') ? 'left' : corner?.endsWith('right') ? 'right' : 'center';
@@ -121,16 +121,16 @@ const button = (v, box, corner, o = {}) => {
 	const x = align === 'right' ? box[0] + box[2] - w : align === 'center' ? box[0] + (box[2] - w) / 2 : box[0];
 	return { type: 'button', slot: 'cta', box: [x, box[1], w, 72 * v.u], size: Math.max(v.f, 18 * v.u), radius: 6 * v.u, corner, align, fill: 'plate', color: 'white', ...o };
 };
-/** The statement: the lead in white running on into the rest in mid, TryNearby Sans, leading 1.14. */
+/** The statement: the lead in ink running on into the rest in soft ink, Parkinsans, leading 1.14. */
 const statement = (v, size, o = {}) => text('headline', 'display', size * v.u, size * LEADING * v.u, { gap: 0, rest: 'body', restColor: MID, ...o });
 /** A head alone, in white. */
 const head = (v, size, o = {}) => text(o.slot ?? 'headline', 'display', size * v.u, size * LEADING * v.u, { gap: 0, ...o });
-/** Running copy: Diatype in dim, 24/36 on the canvas (the site's 16, leading-relaxed). */
+/** Running copy: DM Sans in soft ink, 24/36 on the canvas (the site's 16, leading-relaxed). */
 const copy = (v, gap, o = {}) => {
 	const px = Math.max(v.f, 24 * v.u);
 	return text(o.slot ?? 'body', 'body', px, px * 1.5, { gap: gap * v.u, color: DIM, ...o });
 };
-/** The stat line over a statement (the homepage's): Diatype 24 in white, its figure in mid after it. */
+/** The stat line over a statement: DM Sans 24 in ink, its figure in soft ink after it. */
 const stat = (v, gap, o = {}) => {
 	const px = Math.max(v.f, 24 * v.u);
 	return text('stat', 'body', px, px * 1.5, { gap: gap * v.u, color: 'white', rest: 'figure', restColor: MID, maxLines: 2, ...o });
@@ -207,7 +207,7 @@ function railPost(c) {
 	]);
 }
 
-/** The 404 page's composition: the no-signal static behind, a centered head, a line under it in dim. */
+/** The chalk rings behind, a centered head, a line under it in soft ink (the home hero's rings). */
 function signalPost(c) {
 	const v = canvas(c, 36);
 	const u = v.u;
@@ -224,7 +224,7 @@ function signalPost(c) {
 	}
 	const s = wide ? 44 : DISPLAY;
 	const w = Math.min(v.w, (wide ? 900 : 760) * u);
-	// The band crosses the art from 21% to 62% of its height; the copy goes under it, as on the 404 page. On wide frames
+	// The band crosses the art from 21% to 62% of its height; the copy goes under it, so the rings stay clear of it. On wide frames
 	// the art is the whole frame; on taller ones it starts under the lockup's row, so the band never reaches it.
 	const box = wide ? [0, 0, v.W, v.H] : [0, v.y + 80 * u, v.W, v.h * 0.72];
 	const top = box[1] + box[3] * (wide ? 0.64 : 0.66);
@@ -342,7 +342,7 @@ function railAd(c) {
 	]);
 }
 
-/** The no-signal static as an ad: the head and line under the band, a button. */
+/** The chalk rings as an ad: the head and line under the band, a button. */
 const signalAd = (c) => signalPost(c);
 
 /** A partnership as an ad: the plan in capitals, the price at the display step, its terms and a button. Only what is

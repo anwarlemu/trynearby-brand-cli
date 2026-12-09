@@ -3,7 +3,7 @@ import { cn } from '@/react/lib/cn'
 
 // shadcn's aspect ratio: a box that keeps its shape as it grows (CSS aspect-ratio), for a work or a frame that
 // must not reflow: a 1:1 post, a 4:5 story, a 16:9 deck slide. `ratio` is width over height; the content fills it. It
-// draws nothing itself: add rounded-container for square corners, and bg-surface-raised for a ground while a picture
+// draws nothing itself: add rounded-container for drawn corners, and bg-surface-raised for a ground while a picture
 // loads.
 export interface AspectRatioProps extends HTMLAttributes<HTMLDivElement> {
   /** Width over height (1 for a post, 4 / 5 for a story, 16 / 9 for a slide). */

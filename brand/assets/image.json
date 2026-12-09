@@ -1,5 +1,5 @@
 {
- "$comment": "Image templates: the TryNearby site's own compositions (the homepage statement and work rail, the 404 page's no-signal static, the about page's bets and process, the contact head, the testimonials, the brand kit's marks and the share image), drawn as the site draws (layouts.mjs says how). The first size is the template's own frame; the others are the same layout re-flowed. Slots hold sample copy (the site's own words), drawn only with --sample ({domain} and {tagline} come from brand.json); the address (url) is always drawn, and every other slot only when it is passed. `required` slots must be passed. Pictures fill the photo slots in order and repeat when there are fewer. The site's client work, team and testimonials are never shipped: pass your own pictures and names.",
+ "$comment": "Image templates: the TryNearby site's own compositions (the homepage statement and the post feed, the hero's chalk rings, the about page's bets and process, the contact head, the testimonials, the brand kit's marks and the share image), drawn as the site draws (layouts.mjs says how). The first size is the template's own frame; the others are the same layout re-flowed. Slots hold sample copy (the site's own words), drawn only with --sample ({domain} and {tagline} come from brand.json); the address (url) is always drawn, and every other slot only when it is passed. `required` slots must be passed. Pictures fill the photo slots in order and repeat when there are fewer. The site's client work, team and testimonials are never shipped: pass your own pictures and names.",
  "templates": [
   {
    "id": "post-statement",
@@ -86,9 +86,9 @@
   {
    "id": "post-rings",
    "group": "post",
-   "name": "Post, no signal",
-   "source": "The 404 page (components/no-signal-404.tsx, lib/no-signal-engine.ts): the dead-channel static with its glitch band, a centered head and line under it",
-   "description": "The site's no-signal static behind a centered head, a line in dim and a button.",
+   "name": "Post, rings",
+   "source": "The home hero's chalk rings (registry/lib/rings.ts): the rings around a centered head and a line under it",
+   "description": "The chalk rings behind a centered head, a line in soft ink and a button.",
    "slots": {
     "headline": "Page not found.",
     "body": "The content you're looking for doesn't exist or has been moved.",
@@ -312,9 +312,9 @@
   {
    "id": "ad-rings",
    "group": "ad",
-   "name": "Ad, no signal",
-   "source": "The 404 page's static (no-signal-404.tsx)",
-   "description": "The no-signal static, a centered head, a line and the plate button.",
+   "name": "Ad, rings",
+   "source": "The home hero's chalk rings (registry/lib/rings.ts)",
+   "description": "The chalk rings, a centered head, a line and the button.",
    "slots": {
     "headline": "Your neighbors are your next customers.",
     "body": "Word of mouth for local restaurants.",

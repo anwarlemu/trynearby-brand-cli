@@ -5,9 +5,9 @@ import { CopyButton } from '@/react/components/site/CopyButton'
 import { codeTabsExample, type CodeTab } from '@/lib/code'
 import { cn } from '@/react/lib/cn'
 
-// Tabs of code, for docs and install steps (the site has none of its own): a #141414 panel with the 4px corner; a 56px
+// Tabs of code, for docs and install steps (the site has none of its own): a white panel with the 4px corner; a 56px
 // head with the tabs (14/20 Medium in the muted gray, white when chosen, the soft gray under the pointer; a 2px white
-// line under the chosen one that slides to the next) and the copy button for the shown tab, over a hairline; under it
+// line under the chosen one that slides to the next) and the copy button for the shown tab, over an ink line; under it
 // the code, 16px in (24 from 768), scrolling across and fading at its edges. Arrows, Home and End move between tabs.
 export interface CodeBlockProps {
   /** The tabs: { id, label, code, language }. One tab still shows its label. */

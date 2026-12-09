@@ -5,10 +5,10 @@ import { Button } from '@/react/components/ui/Button'
 import { useControllable } from '@/react/hooks/useControllable'
 import { useSheet } from '@/react/hooks/useSheet'
 
-// shadcn's drawer in the brand: a panel that slides in from an edge over a black scrim, on the overlay surface (#141414)
-// with a neutral hairline on its inner edge. `bottom` (the default) is the screen's width and up to 85% of its
-// height, with square corners on its top edge only and a grab handle; `left` and `right` are min(320px, 85vw) and full
-// height. A TryNearby Sans title, an optional line under it and a ghost close button head it; the children are the
+// shadcn's drawer in the brand: a panel that slides in from an edge over an ink scrim, on the white panel
+// with an ink line on its inner edge. `bottom` (the default) is the screen's width and up to 85% of its
+// height, with drawn corners on its top edge only and a grab handle; `left` and `right` are min(320px, 85vw) and full
+// height. A Parkinsans title, an optional line under it and a ghost close button head it; the children are the
 // body. It slides its own size in over 360ms on the drawer curve and out in 240ms; the scrim fades with it. A press on
 // the scrim or Escape (at once, keyboard actions don't animate) closes it, and focus returns to what opened it.
 // Reduced motion fades instead of sliding. `open` with `onOpenChange`; children may be a function of `close`.

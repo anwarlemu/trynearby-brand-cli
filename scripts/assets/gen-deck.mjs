@@ -1,10 +1,10 @@
 // Writes brand/assets/deck.json (run: node scripts/assets/gen-deck.mjs brand/assets/deck.json). Edit here, not the JSON.
 import { writeFileSync } from 'node:fs';
 // Drawn as the TryNearby site draws, at 4/3 of its pixels (a 1920 slide for the site's 1440 page), snapped to its house
-// rules (sizes of 12, 13, 14 or a multiple of 4): TryNearby Sans heads at leading 1.14, the two-tone statement (the lead
-// in white running on into the rest in mid), ABC Diatype copy in dim, 12px capitals (16 here) for labels, square
-// corners, the plate button (#252525, white capitals, the 4px corner), the lockup top left as the bar sets it, the home
-// rail of portrait strips, the 404 page's no-signal static (brand/assets/art/signal.png), and the about page's hairlines.
+// rules (sizes of 12, 13, 14 or a multiple of 4): Parkinsans heads at leading 1.14, the two-tone statement (the lead
+// in ink running on into the rest in soft ink), DM Sans copy, short labels, the button drawn in the brand's outline and
+// hard shadow, the lockup top left as the header sets it, the post feed of pictures, the chalk rings
+// (brand/assets/art/rings.png, scripts/assets/make-rings.mjs), and numbered rows.
 const TAG = '{tagline}';
 const DIM = 'dim';
 const MID = 'mid';
@@ -39,7 +39,7 @@ const slides = [
     required: ['headline'], minPhotos: 1,
     sizes: { slide: { ...D, layers: [...RAIL(836, 180, 6, 448), logo(), label(),
       S([96, 700, 1640, 284], [statement('m', 0, { maxLines: 3 })], { valign: 'bottom' })] } } },
-  { id: 'cover-rings', group: 'cover', name: 'Cover, no signal', source: 'The 404 page (components/no-signal-404.tsx): the static with its band, a centered head under it', description: 'The no-signal static behind a centered head under the band.',
+  { id: 'cover-rings', group: 'cover', name: 'Cover, rings', source: 'The home hero\'s chalk rings: the rings with a centered head among them', description: 'The chalk rings behind a centered head.',
     slots: { headline: TAG, body: '' },
     required: ['headline'],
     sizes: { slide: { ...D, layers: [SIGNAL([0, 0, 1920, 1080]), logo(),
@@ -61,7 +61,7 @@ const slides = [
       S([96, 200, 640, 784], [head('headline', 'h1', 0, { maxLines: 4 })], { prefer: 260 }),
       S([880, 200, 944, 784], [{ type: 'list', slot: 'items', face: 'body', size: T.body[0], leading: T.body[1], w: 944, itemGap: 40, maxLines: 3, min: 20, color: 'white' }], { prefer: 268 })] } } },
   { id: 'stat', group: 'content', name: 'Stat', source: 'The homepage\'s stat line (the YC share, rolled in)', description: 'One figure at the display face and what it means in dim.',
-    slots: { value: '6.06%', body: 'creator visits through TryNearby.', label: 'Pitch deck' },
+    slots: { value: '4,589', body: 'creator visits through TryNearby.', label: 'Pitch deck' },
     required: ['value'],
     sizes: { slide: { ...D, layers: [logo(), label(),
       S([96, 200, 1400, 784], [head('value', 'xl', 0, { maxLines: 1, size: 200, leading: 228 }), text('body', 64, { maxLines: 3, size: 32, leading: 44 })], { valign: 'center' })] } } },
@@ -77,12 +77,12 @@ const slides = [
     sizes: { slide: { ...D, layers: [P(0, [960, 0, 960, 1080], { id: 'picture', bleeds: true }), logo(),
       S([96, 200, 760, 784], [head('headline', 'h1', 0, { maxLines: 4 }), text('body', 32, { maxLines: 6 })], { prefer: 300 })] } } },
   { id: 'closing', group: 'content', name: 'Closing', source: 'The contact page (app/contact/page.tsx): the two-tone head, the plate button and the email', description: 'The two-tone close, the plate button and the address.',
-    slots: { headline: 'Tell us what you\'re building.', body: 'Sign up in a few minutes. We handle the rest.', cta: 'Start growing today', url: '{domain}' },
+    slots: { headline: 'Your neighbors are your next customers.', body: 'Sign up in a few minutes. We handle the rest.', cta: 'Start growing today', url: '{domain}' },
     required: ['headline'],
     sizes: { slide: { ...D, layers: [logo(),
       S([260, 200, 1400, 700], [statement('m', 0, { align: 'center', maxLines: 4 }), { ...BUTTON, gap: 56 }], { align: 'center', valign: 'center' }),
       { type: 'text', slot: 'url', face: 'label', size: T.label[0], leading: T.label[1], x: 560, top: 980, w: 800, align: 'center', maxLines: 1, min: 14, color: DIM, tracking: 0 }] } } },
-  { id: 'agenda', group: 'content', name: 'Agenda', source: 'The about page\'s numbered rows', description: 'A title on the left, the items numbered on the right in TryNearby Sans.',
+  { id: 'agenda', group: 'content', name: 'Agenda', source: 'The about page\'s numbered rows', description: 'A title on the left, the items numbered on the right in Parkinsans.',
     slots: { headline: 'Agenda', items: '1  Sign up | 2  Creators visit | 3  Neighbors walk in', label: 'Pitch deck' },
     required: ['headline', 'items'],
     sizes: { slide: { ...D, layers: [logo(), label(),
@@ -114,7 +114,7 @@ const slides = [
     sizes: { slide: { ...D, layers: [logo(), label(),
       S([96, 190, 1500, 160], [head('headline', 'h1', 0, { maxLines: 1 })], { prefer: 230 }),
       ...[0, 1, 2, 3, 4, 5].map((n) => P(n, [96 + (n % 3) * 584, 380 + Math.floor(n / 3) * 310, 560, 290], { id: `picture-${n + 1}` }))] } } },
-  { id: 'qa', group: 'content', name: 'Questions', source: 'The 404 page\'s static and centered head', description: 'The questions slide: the no-signal static, a large title, a line and the address.',
+  { id: 'qa', group: 'content', name: 'Questions', source: 'The hero\'s chalk rings and centered head', description: 'The questions slide: the chalk rings, a large title, a line and the address.',
     slots: { headline: 'Questions?', body: 'Write to us any time.', url: '{domain}' },
     required: ['headline'],
     sizes: { slide: { ...D, layers: [SIGNAL([0, 0, 1920, 1080]), logo(),
@@ -124,5 +124,5 @@ const slides = [
 // The corners the lockup may move to and keep its clear space at every size (scripts/assets/logo-anchors.mjs found them).
 const LOGO_ANCHORS = {"cover": ["top-left", "top", "top-right"], "cover-feed": ["top-left", "top", "top-right", "bottom-right"], "cover-rings": ["top-left", "top", "top-right", "bottom-left", "bottom", "bottom-right"], "section": ["top-left", "top", "top-right", "bottom-right"], "statement": ["top-left", "top", "top-right", "bottom-left", "bottom", "bottom-right"], "bullets": ["top-left", "top", "top-right", "bottom-left", "bottom", "bottom-right"], "stat": ["top-left", "top", "top-right", "bottom-left", "bottom", "bottom-right"], "quote": ["top-left", "top", "top-right", "bottom-left", "bottom", "bottom-right"], "image": ["top-left", "bottom-left"], "closing": ["top-left", "top", "top-right", "bottom-left", "bottom-right"], "agenda": ["top-left", "top", "top-right", "bottom-left", "bottom", "bottom-right"], "timeline": ["top-left", "top", "top-right", "bottom-left", "bottom", "bottom-right"], "team": ["top-left", "top", "top-right", "bottom-left", "bottom", "bottom-right"], "comparison": ["top-left", "top", "top-right", "bottom-left", "bottom", "bottom-right"], "image-grid": ["top-left", "top", "top-right"], "qa": ["top-left", "top", "top-right", "bottom-left", "bottom-right"]};
 for (const t of slides) if (LOGO_ANCHORS[t.id]) t.logoAnchors = LOGO_ANCHORS[t.id];
-writeFileSync(process.argv[2], JSON.stringify({ $comment: 'Deck slides at 1920 by 1080, drawn as the TryNearby site draws at 4/3 of its pixels: the homepage statement, the work rail and the 404 page\'s no-signal static as covers, and content slides by the same rules (the two-tone statement, Diatype copy in dim, 16px capitals, square tiles, hairlines, the plate button). A deck is a list of slides: `deck --input deck.json` with { "slides": [{ "type": "cover", "headline": "...", "body": "..." }] }.', templates: slides }, null, 1) + '\n');
+writeFileSync(process.argv[2], JSON.stringify({ $comment: 'Deck slides at 1920 by 1080, drawn as the TryNearby site draws at 4/3 of its pixels: the homepage statement, the post feed and the chalk rings as covers, and content slides by the same rules (the two-tone statement, DM Sans copy in dim, 16px capitals, square tiles, hairlines, the plate button). A deck is a list of slides: `deck --input deck.json` with { "slides": [{ "type": "cover", "headline": "...", "body": "..." }] }.', templates: slides }, null, 1) + '\n');
 console.log(slides.length, 'slides');

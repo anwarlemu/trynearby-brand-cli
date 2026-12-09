@@ -6,8 +6,8 @@ const T = (slot, face, size, leading, x, top, w, o = {}) => ({ type: 'text', slo
 // Copy in a stack: it closes up around what is there and steps down together when it is long.
 const I = (slot, face, size, leading, gap = 0, o = {}) => ({ type: 'text', slot, face, size, leading, gap, color: '$ink', ...o });
 const S = (box, items, o = {}) => ({ type: 'stack', box, items, ...o });
-// The signal variant is the site's look on its near-black canvas: the 404 page's no-signal static (brand/assets/art
-// signal.png, the band cropped to cover the box: across, or a quarter turn upright at an edge), the lockup in white.
+// The rings variant is the site's look on its cream page: the chalk rings (brand/assets/art/rings.png, cropped to
+// cover the box: across, or a quarter turn upright at an edge), the lockup in color.
 // The site lays no texture under its pages, so the rest of the ground is plain.
 const A = () => null;
 const L = (_file, box, o = {}) => ({ type: 'art', id: 'signal', file: 'rings', box, fit: 'cover', ...o });
@@ -18,7 +18,7 @@ const CLOSE = (box) => L('rings', box, { at: [0.5, 0.45] });
 /** The site's running-copy grey, for a paragraph on the canvas. */
 const TEXT_2 = { color: 'dim' };
 const one = { white: { ink: 'white', ground: 'none' }, black: { ink: 'black', ground: 'none' } };
-const full = { signal: { ink: 'white', ground: 'black' } };
+const full = { rings: { ink: 'white', ground: 'black' } };
 const CONFIRM = 'Confirm against the print vendor’s template for the exact blank before ordering.';
 const items = [
   { id: 'cap-front', name: 'Cap front panel', size: [4, 1.75], bleed: 0, safe: 0.125, method: 'embroidery',
@@ -54,7 +54,7 @@ const items = [
   { id: 'sticker', name: 'Sticker, die-cut', size: [3, 1.75], bleed: 0.125, safe: 0.125, method: 'die-cut vinyl',
     source: 'Die-cut sticker 3 by 1.75 in, cut along the rounded rectangle (CutContour path in the SVG, a spot line the cutter reads; it is not printed), 0.125 in bleed past the cut and 0.125 in safe inside it. ' + CONFIRM,
     cut: { radius: 0.3 },
-    variants: { 'signal': { ink: 'white', ground: 'black' }, black: { ink: 'white', ground: 'black' }, white: { ink: 'black', ground: 'white' } },
+    variants: { 'rings': { ink: 'white', ground: 'black' }, black: { ink: 'white', ground: 'black' }, white: { ink: 'black', ground: 'white' } },
     layers: { 'rings': [L('corner-br', [0.9, 0.4, 2.1, 1.35]), logo([0.75, 0.5, 1.5, 0.75], 'mark', 'white')],
       default: [logo([0.75, 0.5, 1.5, 0.75], 'mark')] } },
   { id: 'poster', name: 'Poster, 18 by 24 in', size: [18, 24], bleed: 0.125, safe: 0.5, method: 'digital or offset print',
@@ -102,7 +102,7 @@ for (const it of items) {
   else for (const k of Object.keys(it.layers)) it.layers[k] = it.layers[k].filter(Boolean);
 }
 writeFileSync(process.argv[2], JSON.stringify({
-  $comment: 'Merch print files only (no mockups). Each item: trim size and bleed and safe area in inches with its source or convention, the variants it takes (signal: the 404 page\u2019s no-signal static and the white lockup on the near-black canvas, copy in dim; white or black: one color, transparent ground, an approved lockup only), and layouts in inches from the trim. Files are SVG at physical size and PNG at 300 dpi (--dpi) with the bleed included.',
+  $comment: 'Merch print files only (no mockups). Each item: trim size and bleed and safe area in inches with its source or convention, the variants it takes (rings: the chalk rings and the color lockup on the cream page, copy in soft ink; white or black: one color, transparent ground, an approved lockup only), and layouts in inches from the trim. Files are SVG at physical size and PNG at 300 dpi (--dpi) with the bleed included.',
   dpi: 300,
   items,
 }, null, 1) + '\n');

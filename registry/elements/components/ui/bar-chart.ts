@@ -5,9 +5,9 @@ import { DsElement, define } from '@/elements/lib/element'
 import { type DayPoint, compactNumber, dayMarks, formatDay, formatNumber, niceTicks } from '@/lib/chart'
 import styles from 'virtual:tw'
 
-// BarChart.tsx as <tn-bar-chart>: a white bar per day on the black ground. The axis starts at 0 and ends on a
-// round number in about four steps; grid lines are hairline (white at 20%)s; axis figures are ABC Diatype 12px muted in tabular
-// figures. Pointing at a bar names its day and value in the caption and quiets the others to white at 20%. The bars rise
+// BarChart.tsx as <tn-bar-chart>: a white bar per day on the cream page. The axis starts at 0 and ends on a
+// round number in about four steps; grid lines are lines (ink at 12%); axis figures are DM Sans 12px muted in tabular
+// figures. Pointing at a bar names its day and value in the caption and quiets the others to ink at 12%. The bars rise
 // from the axis once, then only their color changes. `focus` (React's `focus`; the property is `lit`, as `focus` is
 // HTMLElement's own method): bars lit from outside; `note`: what the caption says meanwhile. `points` is a property
 // (or a JSON attribute).

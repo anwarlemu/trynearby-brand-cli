@@ -4,10 +4,10 @@ import { live } from 'lit/directives/live.js'
 import { DsFormElement, define } from '@/elements/lib/element'
 import styles from 'virtual:tw'
 
-// InputOtp.tsx as <tn-input-otp>: a one-time code: square cells drawn as the input is (a hairline (white at 20%) on
-// black, square corners, 48px; 40px on phones), ABC Diatype digits at 18px, the cell being typed into edged in white with
+// InputOtp.tsx as <tn-input-otp>: a one-time code: square cells drawn as the input is (a 2px ink outline on
+// white, drawn corners, 48px; 40px on phones), DM Sans digits at 18px, the cell being typed into edged in ink with
 // a caret, and an optional gap after `split` cells. It is one real input laid over the cells, so paste, the phone's code
-// suggestion, arrows and delete all work as in any field. Fires `complete` when every cell is filled. A red hairline on
+// suggestion, arrows and delete all work as in any field. Fires `complete` when every cell is filled. A red ink line on
 // every cell when invalid. Form-associated (its `name` and `value` go with its form); the value is `value` with the
 // native `input` and `change` events.
 

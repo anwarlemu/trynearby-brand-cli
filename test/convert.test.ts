@@ -19,8 +19,9 @@ describe('classes', () => {
 		expect(groupOf('text-[length:var(--ds-text-ui)]')).toBe('type');
 		expect(groupOf('text-fg-muted')).toBe('text-color');
 	});
+	// White is the raised surface on the cream page (cards, fields); the app's own page color becomes the page.
 	it('maps palette colors by role and lightness', () => {
-		expect(convertClassList('bg-white text-gray-900 border-gray-200', {})).toBe('bg-surface text-fg border-edge');
+		expect(convertClassList('bg-white text-gray-900 border-gray-200', {})).toBe('bg-surface-raised text-fg border-edge');
 		expect(convertClassList('bg-gray-900 text-slate-300 hover:text-white', {})).toBe('bg-surface-inverse text-fg-inverse/70 hover:text-fg-inverse');
 		expect(convertClassList('bg-indigo-600 hover:bg-indigo-700', {})).toBe('bg-action-primary hover:bg-action-primary-hover');
 		expect(convertClassList('text-neutral-700', {})).toBe('text-fg-soft');
@@ -30,7 +31,7 @@ describe('classes', () => {
 		expect(groupOf('has-data-[icon=inline-end]:pr-2')).toBe('other');
 	});
 	it('replaces a shadow with a hairline ring, dark on a dark fill', () => {
-		expect(convertClassList('rounded-lg bg-white p-4 shadow-md', {})).toBe('rounded-container bg-surface p-4 ring-1 ring-edge');
+		expect(convertClassList('rounded-lg bg-white p-4 shadow-md', {})).toBe('rounded-container bg-surface-raised p-4 ring-1 ring-edge');
 		expect(convertClassList('bg-slate-900 shadow-lg', {})).toBe('bg-surface-inverse ring-1 ring-fg-soft');
 	});
 	it('writes sizes a class merger keeps when the app merges classes (cn, tailwind-merge)', () => {
@@ -51,7 +52,7 @@ describe('kinds', () => {
 	});
 	it('keeps a tab state string the app toggles (and is idempotent)', () => {
 		const out = twice(vue(`  <div role="tablist" class="flex rounded-lg bg-gray-100 p-1">\n    <button role="tab" class="rounded-md px-4 py-1.5 text-sm" :class="on ? 'bg-white text-gray-900 shadow' : 'text-gray-500'">A</button>\n  </div>`, 'const on = true'), all);
-		expect(out).toContain(":class=\"on ? 'bg-surface text-fg ring-1 ring-edge' : 'text-fg-muted'\"");
+		expect(out).toContain(":class=\"on ? 'bg-surface-raised text-fg ring-1 ring-edge' : 'text-fg-muted'\"");
 	});
 	it('does not add a static class to a root whose look is bound from script (BaseButton)', () => {
 		const src = vue('  <button :class="[base, variants[variant]]"><slot /></button>', "const variant = 'primary'\nconst base = 'rounded-lg px-4 py-2 text-sm font-semibold transition-all'\nconst variants: Record<string, string> = { primary: 'bg-indigo-600 text-white', secondary: 'bg-white border border-gray-300 text-gray-700', danger: 'bg-red-600 text-white', ghost: 'text-indigo-600 hover:bg-indigo-50' }\nconst sizes: Record<string, string> = { sm: 'px-3 py-1.5 text-sm' }");

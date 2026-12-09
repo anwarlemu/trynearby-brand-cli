@@ -1,7 +1,7 @@
 import type { HTMLAttributes } from 'react'
 import { cn } from '@/react/lib/cn'
 
-// Rows of one list, a hairline (white at 20%) between each. Put Item rows in it, one per <li>.
+// Rows of one list, a 2px ink outline between each. Put Item rows in it, one per <li>.
 export type ItemGroupProps = HTMLAttributes<HTMLUListElement>
 
 export function ItemGroup({ className, children, ...rest }: ItemGroupProps) {

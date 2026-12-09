@@ -3,8 +3,8 @@ import { ifDefined } from 'lit/directives/if-defined.js'
 import { DsElement, define, HostLayoutController } from '@/elements/lib/element'
 import styles from 'virtual:tw'
 
-// Toggle.tsx as <tn-toggle>: a button that stays pressed: no fill at rest (or, as `outline`, a white at 20%
-// hairline); pressed it takes the primary white with black text. Sizes sm (32px), md (40px), lg (48px); `icon` makes it
+// Toggle.tsx as <tn-toggle>: a button that stays pressed: no fill at rest (or, as `outline`, a ink at 12%
+// ink line); pressed it takes the primary ink with cream text. Sizes sm (32px), md (40px), lg (48px); `icon` makes it
 // square (put its name in aria-label). colors change over 160ms. `pressed` (an
 // attribute) with `pressed-change`.
 
@@ -37,7 +37,7 @@ export class Toggle extends DsElement {
 
 	pressed = false
 	disabled = false
-	/** default (no fill at rest) or outline (a hairline). */
+	/** default (no fill at rest) or outline (an ink line). */
 	variant: ToggleVariant = 'default'
 	/** sm (32px), md (40px) or lg (48px). */
 	size: ToggleSize = 'md'
