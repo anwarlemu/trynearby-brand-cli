@@ -3,7 +3,7 @@ name: form
 title: Form
 type: registry:ui
 group: ui
-description: "Fields stacked 24px apart, a failure from the server in a peach-washed box with the words in red, and the actions at the end, the main one last. Errors wait until a field is left or the form is sent."
+description: "Form layout with fields, an error message and actions."
 use_for: "Any form with more than one field: a message, inviting a teammate, account settings. useForm holds the values, the rules and the send."
 never:
   - "Errors while the first value is still being typed"

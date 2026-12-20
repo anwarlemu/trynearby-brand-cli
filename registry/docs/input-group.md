@@ -3,7 +3,7 @@ name: input-group
 title: Input Group
 type: registry:ui
 group: ui
-description: "A field with an icon, a prefix, a unit or a small button inside its 2px ink outline, drawn and sized as the input is. Focused, the whole group takes the orange slab."
+description: "A text field with an icon, prefix, unit or button inside it."
 use_for: "Fields that read better with their context attached: a search icon, a link's fixed start, a currency and its period, an invite button beside an email."
 never:
   - "A field that needs no context: use Input"

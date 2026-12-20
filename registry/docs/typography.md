@@ -3,7 +3,7 @@ name: typography
 title: Typography
 type: registry:ui
 group: ui
-description: "The brand's type scale as one part: Parkinsans 800 for the home headline, Parkinsans 600 for heads, labels and figures, DM Sans for copy, the system mono for code. Every variant is a type utility from the tokens."
+description: "The text styles: headings, body, labels and code."
 use_for: "Any text: page and card titles, a lead under a hero, body copy, captions, the capital label over a field or a list, inline code. Pick the step by role, not by look."
 never:
   - "A size, weight or line height outside the scale: every step comes from tokens.css"

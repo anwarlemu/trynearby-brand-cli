@@ -3,7 +3,7 @@ name: offer
 title: Offer
 type: registry:ui
 group: site
-description: "The offer to one audience: a big drawing beside a kicker, the title, the price with a soft note, numbered steps (each number in an orange circle with an ink ring) and the dark button."
+description: "An offer section: illustration, title, price and numbered steps."
 use_for: "The section that tells owners (or creators) what they get and what happens next."
 never:
   - "More than one price, or a price without its terms"

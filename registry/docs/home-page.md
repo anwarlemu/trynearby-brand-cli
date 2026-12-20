@@ -3,7 +3,7 @@ name: home-page
 title: Home page
 type: registry:ui
 group: pages
-description: "The home page as the site lays it out: the bar; the lead with the blinking pin on its rings and the figures; an owner's word; how it works; what you get every month beside a phone; the offer to owners; owners' results; the plan; questions and answers; the contact card; two asks; the footer with its street."
+description: "The home page template."
 use_for: "A complete home page to start from: replace lib/pages/home.ts with your words and figures, keep the order."
 never:
   - "Figures, quotes or results the business cannot stand behind"

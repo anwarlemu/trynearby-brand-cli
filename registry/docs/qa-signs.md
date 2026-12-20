@@ -3,7 +3,7 @@ name: qa-signs
 title: Q&A signs
 type: registry:ui
 group: site
-description: "Questions and answers as hanging signs: each question a little cream board on a string from an orange nail, an orange inner border inside a drawn ink outline and shadow, tipped a degree; the answer sits under it in soft ink."
+description: "Questions and answers styled as hanging signs."
 use_for: "Questions and answers near the end of a page, three across."
 never:
   - "Answers hidden behind a click: they are short and always shown (use Accordion for long ones)"

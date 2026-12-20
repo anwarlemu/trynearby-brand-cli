@@ -3,7 +3,7 @@ name: command
 title: Command
 type: registry:ui
 group: ui
-description: "A box to type in over a list of actions and places, in a white panel with the ink outline and shadow: the field on top over a hairline, groups under a small Parkinsans label, rows with an icon and a shortcut. On the page, or in a window opened with Cmd+K. The list scrolls with fading edges, so no row is cut off."
+description: "A search box over a list of actions and pages, like a command palette."
 use_for: "Jumping anywhere and running anything from the keyboard: restaurants, creators, settings. CommandDialog for the app-wide Cmd+K menu."
 never:
   - "Motion on opening or closing: it opens many times a day"

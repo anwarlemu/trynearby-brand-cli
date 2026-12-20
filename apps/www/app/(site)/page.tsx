@@ -8,37 +8,36 @@ import { CLI, INSTALL_COMMAND, REPO, grouped, items, registryName } from "@www/l
 export default function HomePage() {
   return (
     <>
-      {/* The hero, as the site's lead sets one: the blinking pin on its chalk rings, the headline with its orange line. */}
+      {/* What this is and how to start. */}
       <section className="relative flex flex-col items-center overflow-hidden border-b border-edge px-6 pt-20 pb-16 text-center max-sm:px-4 max-sm:pt-12">
         <ChalkRings rings={5} start={130} gap={70} pin={96} ripples className="w-80 max-w-full" />
-        <p className="mt-6 mb-4 type-ui text-fg-soft">{registryName} design system: {items.length} components</p>
-        <h1 className="flex max-w-250 flex-col type-display-fluid"><span className="text-fg">The brand in one CLI.</span><span className="text-fg-accent">Drawn, not ruled.</span></h1>
-        <p className="mt-6 max-w-160 type-body text-fg-soft">Tokens, the pin, the fonts, the chalk rings and the drawings, and every component in React and as web components, traced to trynearby.com.</p>
+        <h1 className="mt-6 max-w-250 type-display-fluid text-fg">{registryName} design system</h1>
+        <p className="mt-6 max-w-160 type-body text-fg-soft">Colors, fonts, logos, illustrations and {items.length} components (React and web components) for {registryName} projects, with a CLI to install them and keep projects on brand.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <Button href="/components">Browse components</Button>
           <Button href="/theme" variant="lavender">See the theme</Button>
         </div>
       </section>
       <PageBody className="max-w-250">
-        <Section title="Install the CLI" description="Run once from the project root. init adds the brand stylesheet, the Tailwind theme, the fonts and the agent instructions.">
+        <Section title="Install the CLI" description="Run these once in the project folder. init adds the stylesheet, fonts and instructions for coding agents.">
           <div className="grid gap-2">
             <Command command={INSTALL_COMMAND} />
             <Command command={`${CLI} init`} />
           </div>
         </Section>
-        <Section title="Add components" description="React apps get the React files; every other stack gets web components that carry their own styles. Names resolve however they are typed.">
+        <Section title="Add components" description="React projects get React files. Other projects get web components.">
           <div className="grid gap-2">
             <Command command={`${CLI} add button site-header hero`} />
             <Command command={`${CLI} view hero`} />
           </div>
         </Section>
-        <Section title="Draw the brand graphics" description="The chalk rings are generated, never pasted as an image, and the drawings come as files: the same rings and drawings in a page, a component and a post.">
+        <Section title="Make graphics" description="Social posts, ads, slides and illustrations in the brand.">
           <div className="grid gap-2">
             <Command command={`${CLI} illustrate rings --size 1080`} />
             <Command command={`${CLI} image post-statement --headline "..." --body "..."`} />
           </div>
         </Section>
-        <Section title="For agents" description="manifest lists every command, template, size, component, token and rule. A name that is not in it is an error, never a guess.">
+        <Section title="For agents" description="Lists every command, template, component and token as JSON.">
           <Command command={`${CLI} manifest --json`} />
         </Section>
         {grouped.map((g) => (

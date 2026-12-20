@@ -3,7 +3,7 @@ name: popover
 title: Popover
 type: registry:ui
 group: ui
-description: "A panel for any content, opened from a button: white in a 2px ink outline with the drawn corner and an ink shadow. It grows from its trigger and flips to the side with room."
+description: "A small panel that opens from a button."
 use_for: "A short form or a few settings beside the button that opens them: share a restaurant, a filter with two fields. Focus moves into it; Escape closes it and returns focus."
 never:
   - "A list of actions: use Dropdown Menu"

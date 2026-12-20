@@ -3,7 +3,7 @@ name: toggle-group
 title: Toggle Group
 type: registry:ui
 group: ui
-description: "Buttons that stay pressed, side by side on one drawn track. Each pressed one takes the peach fill. On a narrow visit the track scrolls with fading edges."
+description: "A set of buttons where one or more stay pressed."
 use_for: "Options that are on or off together in a filter row: which cuisines to show, a grid size. `multiple` for several at once."
 never:
   - "Views of one thing: use Tabs"

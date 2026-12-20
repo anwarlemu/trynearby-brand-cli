@@ -3,7 +3,7 @@ name: flip-counter
 title: Flip counter
 type: registry:ui
 group: visuals
-description: "A number on split-flap tiles: each digit on a peach tile in a drawn ink outline with a hairline across its middle. When the number changes, the digits that changed flip over; a suffix follows in orange."
+description: "A number that flips digit by digit when it changes."
 use_for: "A live count that grows (creator visits, votes so far), once per page, beside its label."
 never:
   - "Every stat on tiles: the others are plain figures"

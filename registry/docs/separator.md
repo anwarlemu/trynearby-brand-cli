@@ -3,8 +3,8 @@ name: separator
 title: Separator
 type: registry:ui
 group: ui
-description: "The hairline: 1px in ink at 12%, across or down; dashed where the site divides a card."
-use_for: "Splitting a card's head from its body, or links in a row. Decorative by default; mark it semantic when it splits content a visit reader should hear as split."
+description: "A dividing line, horizontal or vertical."
+use_for: "Splitting a card's head from its body, or links in a row. Decorative by default; mark it semantic when it splits content a screen reader should hear as split."
 never:
   - "A soft or blurred shadow: shadows are hard ink offsets"
   - "A rule where spacing already separates"

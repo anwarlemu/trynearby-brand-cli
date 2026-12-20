@@ -3,7 +3,7 @@ name: feature-split
 title: Feature split
 type: registry:ui
 group: site
-description: "A head beside a picture: the title at the section size, a soft line, a list after short orange dashes and the dark button on one side; a phone or a drawing on the other."
+description: "A heading, text and a list beside a picture."
 use_for: "What you get every month; any section that explains one thing with a picture."
 never:
   - "A photo in the media slot without the phone frame around it"

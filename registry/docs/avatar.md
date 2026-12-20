@@ -3,7 +3,7 @@ name: avatar
 title: Avatar
 type: registry:ui
 group: ui
-description: "Who something belongs to, in a circle with a 2px ink ring: a picture cropped round, or the name's initial in Parkinsans on peach. Three sizes."
+description: "A round profile picture, or initials when there is no picture."
 use_for: "A restaurant's team, the account in a header, who left a comment."
 never:
   - "A real person's photo or name in examples: use Acme"

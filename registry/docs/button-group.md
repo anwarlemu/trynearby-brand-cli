@@ -3,7 +3,7 @@ name: button-group
 title: Button group
 type: registry:ui
 group: ui
-description: "Buttons that belong together, joined into one drawn block: the outline and shadow around the whole, the drawn corner on the outer corners only and the ink outline as the seam between them."
+description: "Related buttons joined into one block."
 use_for: "Paging, a pair of views, share with its options, an email field with its Invite button."
 never:
   - "Unrelated actions in one group"

@@ -3,7 +3,7 @@ name: native-select
 title: Native Select
 type: registry:ui
 group: ui
-description: "The browser's own select, drawn as the input: white in a 2px ink outline with an 8px corner and a chevron, cream under the pointer, an orange slab when focused. Phones open the system picker."
+description: "The browser's own dropdown, styled to match the fields."
 use_for: "A pick of one from a short, plain list in a form or a filter row: a platform, a date range, a sort order."
 never:
   - "A list that needs search or custom rows: use Select"

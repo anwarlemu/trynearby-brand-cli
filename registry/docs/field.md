@@ -3,7 +3,7 @@ name: field
 title: Field
 type: registry:ui
 group: ui
-description: "A label over one control, with a description or an error under it. The label is DM Sans 600; the help is soft; an error takes the help's place in red."
+description: "A form field: label, control, and help or error text."
 use_for: "Every labeled control in a form: an email, a restaurant name, a note, a pick from a list. One Field per control."
 never:
   - "A placeholder in place of the label"

@@ -3,7 +3,7 @@ name: chart
 title: Chart
 type: registry:ui
 group: ui
-description: "How a number is drawn: orange bars per day under a total, and lines over time in the brand's series order (orange, deep lavender, ink, peach, lavender; every other one dashed). Five series at most. Axes from 0 on hairlines; pointing reads a value in a drawn tip."
+description: "Bar and line charts in the brand colors."
 use_for: "Views per day, visits booked per week, votes over a quarter. Every chart has a caption; every series is named in the legend."
 never:
   - "Series out of order, or colors outside the series"

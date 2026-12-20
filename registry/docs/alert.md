@@ -3,7 +3,7 @@ name: alert
 title: Alert
 type: registry:ui
 group: ui
-description: "A note or a problem in a white box with a 2px ink outline, the drawn corner and a 4px ink shadow: a Lucide icon, the subject in Parkinsans, a soft line under it and the button that goes with it. Red words for what broke."
+description: "A message box for a note, a warning or an error, with an icon and an optional action."
 use_for: "A review reminder, a failed payment, a build that needs a change: one box per message, with the action that settles it."
 never:
   - "A soft or blurred shadow: shadows are hard ink offsets"

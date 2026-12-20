@@ -3,7 +3,7 @@ name: table
 title: Table
 type: registry:ui
 group: ui
-description: "Rows of one kind of thing: heads in Parkinsans, cells in DM Sans, hairlines between rows and the skeleton fill under the pointer. Framed, it sits in a drawn white box. It scrolls sideways with fading edges inside the frame."
+description: "A table for rows of data."
 use_for: "Restaurants, creators, hours with a few columns to compare. Numbers right-aligned in tabular figures; a total in the footer; a caption under it."
 never:
   - "A table for one record: use Item or a card"

@@ -3,7 +3,7 @@ name: resizable
 title: Resizable
 type: registry:ui
 group: ui
-description: "Two panes and the line between them. The line is the handle: it turns ink under the pointer, while dragged and when focused, and can carry a small grip. Arrow keys move it too. A pane that overflows scrolls with fading edges."
+description: "Two panes with a draggable divider."
 use_for: "A list beside the thing that is open (restaurants and a visit), or results over notes, where people want to choose how much room each gets."
 never:
   - "A thick or colored divider: the line is the handle"

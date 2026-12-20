@@ -3,7 +3,7 @@ name: alert-dialog
 title: Alert dialog
 type: registry:ui
 group: ui
-description: "A question that needs an answer before anything else: a white panel in a 2px ink outline with the drawn corner and a 6px ink shadow over a dimmed page, a Parkinsans title, one line saying what happens, Cancel and the action (red for what removes something)."
+description: "A dialog that asks someone to confirm or cancel before continuing."
 use_for: "Confirming what can't be undone: archiving a restaurant, removing a teammate, ending a plan. Say exactly what goes away."
 never:
   - "Confirming what can be undone: do it and offer undo"

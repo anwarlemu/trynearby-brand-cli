@@ -3,7 +3,7 @@ name: data-table
 title: Data table
 type: registry:ui
 group: ui
-description: "A table people filter, sort and page through: a dropdown per filter, heads that sort, 40px rows on hairlines that take the skeleton fill under the pointer, numbers in tabular figures, Previous and Next under it. It scrolls sideways with fading edges inside its drawn frame."
+description: "A table with filters, sorting and pages."
 use_for: "A city's restaurants, a creator's visits, a month's posts: rows of one kind of thing that people narrow and order."
 never:
   - "A soft or blurred shadow: shadows are hard ink offsets"

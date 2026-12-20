@@ -3,7 +3,7 @@ name: input
 title: Input
 type: registry:ui
 group: ui
-description: "A text field as the site's forms draw it: white in a 2px ink outline with an 8px corner, DM Sans, a soft placeholder; cream under the pointer, and an orange slab drops under it while it has focus. Sizes match the button's."
+description: "A text field."
 use_for: "Free text in forms and filters: an email, a company, a restaurant name. Label every field (a visible label, or aria-label)."
 never:
   - "A placeholder as the only label"

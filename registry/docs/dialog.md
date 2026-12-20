@@ -3,7 +3,7 @@ name: dialog
 title: Dialog
 type: registry:ui
 group: ui
-description: "A modal window: a white panel in a 2px ink outline with the wide drawn corner and a 6px ink shadow over a dimmed page, a Parkinsans title, a line under it, a close button, a short form, and buttons at the foot."
+description: "A modal window with a title, content and actions."
 use_for: "A short task that needs the whole attention for a moment: naming a new restaurant, a plan, a setting with a few fields. Escape, the close button and the scrim close it."
 never:
   - "A long flow or a whole page in a window"

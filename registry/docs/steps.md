@@ -3,7 +3,7 @@ name: steps
 title: Steps
 type: registry:ui
 group: site
-description: "How it works, in drawings: each step a drawing over a Parkinsans title and a short soft line, centered, joined by dotted orange curves that dip and rise in turn; stacked on phones."
+description: "How it works, as numbered steps with illustrations."
 use_for: "Three or four steps of a flow: how a restaurant gets visits, how a creator gets invites, how a referral pays."
 never:
   - "Numbers in place of the drawings (Offer has the numbered list)"

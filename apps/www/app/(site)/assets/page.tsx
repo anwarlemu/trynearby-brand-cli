@@ -106,9 +106,9 @@ export default function AssetsPage() {
   }
   return (
     <>
-      <PageHead eyebrow="Brand" title="Assets" description="Posts, ads, banners, decks, loops and merch print files, drawn by the CLI in the site's own compositions. The previews below are its output with the default copy." />
+      <PageHead eyebrow="Brand" title="Assets" description="Social posts, ads, banners, slides, short videos and merch files made with the CLI. Previews use sample text." />
       <PageBody className="max-w-250">
-        <Section id="commands" title="Make them" description="Text goes in by slot, pictures by --image, and --seed varies the rings. Unknown names exit 1 with the closest match; manifest --json lists everything. The brand imagery on its own is on Illustrations; taking any of it into Figma is on Figma.">
+        <Section id="commands" title="Make them" description="Pass text with flags and pictures with --image. --list shows the templates.">
           <div className="grid gap-2">
             <Command command={`${CLI} image post-statement --headline "Product design thinking and implementation." --body "..."`} />
             <Command command={`${CLI} image post-feed --image a.jpg --image b.jpg --headline "..."`} />
@@ -120,7 +120,7 @@ export default function AssetsPage() {
           </div>
         </Section>
 
-        <Section id="ads" title="Ads from a brief" description="Write the brief in plain sections, run one command, look at the contact sheet, then revise the ads you pick. Each size gets 2 to 4 ads that look different, every one checked against the brand (whole words, contrast, the logo's clear space, the platform's safe areas) and skipped for another layout where it stops reading. Missing copy fails and names the field; the same brief writes the same bytes.">
+        <Section id="ads" title="Ads from a brief" description="Write a short brief, run one command, and get 2 to 4 ad options per size, each checked against the brand. Then revise the ones you like.">
           <div className="grid gap-2">
             <Command command={`${CLI} ad brief.md`} />
             <Command command={`${CLI} ad brief.md --image screenshot=shot.png --variants 4 --format png,jpg,webp`} />
@@ -179,7 +179,7 @@ export default function AssetsPage() {
           );
         })}
 
-        <Section id="deck" title="Pitch deck" description="1920 by 1080 slides: the three covers from the brand assets and seven content slides derived from their rules. One PNG per slide and one PDF.">
+        <Section id="deck" title="Pitch deck" description="1920x1080 slides as PNGs and one PDF.">
           <div className="grid gap-4 sm:grid-cols-2">
             {doc.slides.map((s) => <Tile key={s.name} shot={s} caption={s.name} detail={s.title} />)}
           </div>
@@ -198,7 +198,7 @@ export default function AssetsPage() {
         </Section>
 
         {doc.coverage && (
-          <Section id="coverage" title="I need X" description="The command for each kind of graphic, document, page or part. manifest --json carries the same table as coverage.">
+          <Section id="coverage" title="I need X" description="Which command makes each kind of graphic or document.">
             <div className="overflow-hidden rounded-container border-2 border-edge-strong bg-surface-raised shadow-ds-card">
               <div className="overflow-x-auto fade-x">
                 <table className="w-full border-collapse type-ui">
@@ -226,7 +226,7 @@ export default function AssetsPage() {
         )}
 
         {doc.recipes && (
-          <Section id="recipes" title="Recipes" description="Ready compose layouts for what no template covers: display ads, cards, print, email and backgrounds. Shown with their sample copy; the words are always yours.">
+          <Section id="recipes" title="Recipes" description="Ready layouts for display ads, cards, print, email and backgrounds. Shown with sample text.">
             <Command command={`${CLI} recipe quote-card --set quote.text="..." --set quote.name="..."`} />
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
               {doc.recipes.map((r) => <Tile key={r.name} shot={r} caption={r.name} detail={`${r.size}: ${r.description}`} />)}
@@ -234,7 +234,7 @@ export default function AssetsPage() {
           </Section>
         )}
 
-        <Section id="merch" title="Merch print files" description="Print files only, no mockups: SVG at physical size and PNG at 300 dpi with the bleed. The rings variant lays the chalk rings and the lockup on the cream page; one-color files are the lockup alone on a clear ground.">
+        <Section id="merch" title="Merch print files" description="Print-ready files: SVG at actual size and PNG at 300 dpi, with bleed.">
           <div className="overflow-hidden rounded-container border-2 border-edge-strong bg-surface-raised shadow-ds-card">
             <div className="overflow-x-auto fade-x">
               <table className="w-full border-collapse type-ui">

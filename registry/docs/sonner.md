@@ -3,7 +3,7 @@ name: sonner
 title: Sonner
 type: registry:ui
 group: ui
-description: "The corner where notes from toast() show: the newest in front, two more peeking out above, each a drawn white card. Pointing at the stack spreads it out and holds their time. A note rises in from below and leaves faster."
+description: "Where toast notifications stack up."
 use_for: "Saying something just happened, for a moment: a restaurant shared, a message sent, a link copied. Mount one Toaster per app and call toast(title, { description, action }) from anywhere."
 never:
   - "Errors that need an answer: keep them where they happened"

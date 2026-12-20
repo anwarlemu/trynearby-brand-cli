@@ -3,7 +3,7 @@ name: direction
 title: Direction
 type: registry:ui
 group: ui
-description: "Sets the reading direction for what is inside it, so logical spacing and the components follow right-to-left text. Code stays left to right."
+description: "Sets left-to-right or right-to-left text direction for its content."
 use_for: "An interface in Arabic or Hebrew, or one block of right-to-left text inside a left-to-right page."
 never:
   - "Mirroring the logo"

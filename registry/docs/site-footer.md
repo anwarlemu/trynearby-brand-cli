@@ -3,7 +3,7 @@ name: site-footer
 title: Site footer
 type: registry:ui
 group: site
-description: "The site's footer: the lockup, a line about the company, social and legal links on the left; columns of links under small Parkinsans heads on the right (a link can carry a peach badge); a street of drawings standing on the bottom edge."
+description: "The site footer with links, social links and legal text."
 use_for: "The foot of every marketing page."
 never:
   - "Third-party logos for the social links: their names are the links"

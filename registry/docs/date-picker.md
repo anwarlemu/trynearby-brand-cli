@@ -3,7 +3,7 @@ name: date-picker
 title: Date picker
 type: registry:ui
 group: ui
-description: "A date in a field: a button drawn as the text field that opens the calendar in a white panel with the ink outline and shadow. Opening puts focus on the picked day, picking closes it and returns focus, Escape closes it unchanged."
+description: "A date field that opens a calendar."
 use_for: "A single date in a form: when a restaurant starts, when a review is due. The field reads the day in words."
 never:
   - "A soft or blurred shadow: shadows are hard ink offsets"

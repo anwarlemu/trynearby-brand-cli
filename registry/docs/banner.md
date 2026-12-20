@@ -3,7 +3,7 @@ name: banner
 title: Banner
 type: registry:ui
 group: site
-description: "A one-line ask in a peach or lavender card with a drawn ink outline and shadow: a drawing, a Parkinsans title over a soft line, and two small buttons (the dark one with an arrow, then a white one)."
+description: "A one-line call to action in a colored card, with an illustration and two buttons."
 use_for: "Refer an owner, join as a creator: short asks at the foot of a page, one or two in a stack."
 never:
   - "More than two buttons"

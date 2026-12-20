@@ -1,11 +1,9 @@
 # trynearby-ds
 
-The TryNearby brand system in one CLI: design tokens, the pin and its lockup, the self-hosted fonts, the brand's
-drawings, the chalk rings as a generator, a component library in React and as web components (the site's own sections
-and page templates on top of the 68 shadcn components), assets drawn on the cream page, and checks that keep pages,
-interfaces and assets on brand. How it looks traces to trynearby.com (its source, github.com/anwarlemu/trynearby-website,
-branch pages/first-sketches: styles/tokens.css, controls.css, forms.css and public/illustrations);
-`brand/site-coverage.md` maps every part to its source. Anything else is an error, never a guess.
+The TryNearby design system: colors, fonts, logos, illustrations, 85 components (React and web components), templates
+for posts, ads and slides, and checks that keep projects on brand. Values come from trynearby.com
+(github.com/anwarlemu/trynearby-website, branch pages/first-sketches). `brand/site-coverage.md` lists where each part
+comes from.
 
 Library site: https://trynearby-ds.agencidev.com (the `apps/www` Next.js app in this repository).
 

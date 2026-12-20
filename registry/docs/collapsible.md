@@ -3,7 +3,7 @@ name: collapsible
 title: Collapsible
 type: registry:ui
 group: ui
-description: "A part that opens in place and pushes what follows: a quiet trigger with a chevron that turns, and content that grows to its height and settles in."
+description: "A section that opens and closes in place."
 use_for: "More filters under a search, the rest of a list, details a person asks for. Several questions in a stack are an accordion."
 never:
   - "Hiding what most people need"

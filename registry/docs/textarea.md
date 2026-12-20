@@ -3,7 +3,7 @@ name: textarea
 title: Textarea
 type: registry:ui
 group: ui
-description: "Several lines of text, drawn as the input is: white in a 2px ink outline with an 8px corner, cream under the pointer, an orange slab while focused. It grows by hand downward."
+description: "A multi-line text field."
 use_for: "Text longer than a line: a restaurant brief, a note on a visit, feedback. Label it, and say under it what the text is for."
 never:
   - "A one-line answer: use Input"

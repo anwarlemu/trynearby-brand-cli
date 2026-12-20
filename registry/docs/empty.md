@@ -3,7 +3,7 @@ name: empty
 title: Empty
 type: registry:ui
 group: ui
-description: "What shows where a list has nothing in it yet: a dashed outline with the drawn corner, a Lucide icon on a peach tile, a Parkinsans title, one soft line and the actions that fill it."
+description: "What to show when a list has nothing in it yet."
 use_for: "A new restaurant, a search with no results, a list before the first item."
 never:
   - "Big drawings inside it: a small one in the panel's art space at most"

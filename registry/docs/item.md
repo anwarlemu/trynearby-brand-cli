@@ -3,7 +3,7 @@ name: item
 title: Item
 type: registry:ui
 group: ui
-description: "A row: media, a Parkinsans title with a soft line under it, and actions at the end. Bare, or in a drawn white card. ItemGroup puts a hairline between rows."
+description: "A list row with media, a title, a description and actions."
 use_for: "A restaurant, a creator, a setting or a notification as one row; a list of them in a card. With href the whole row is a link."
 never:
   - "Buttons inside a row that is a link"

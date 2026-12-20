@@ -3,7 +3,7 @@ name: comment-bubble
 title: Comment bubble
 type: registry:ui
 group: site
-description: "A neighbor's comment in a peach speech bubble with a drawn ink outline: the words, the handle and where it was said, and the likes; bubbles float over a drawn scene."
+description: "A social comment in a speech bubble, with a handle and likes."
 use_for: "Then the neighborhood talks: showing what locals say under the videos, over a street of drawings."
 never:
   - "A real person's handle or words without their consent: examples use Acme"

@@ -3,7 +3,7 @@ name: radio-group
 title: Radio Group
 type: registry:ui
 group: ui
-description: "One of a few, all in view: round marks in a 2px ink ring, the picked one with an ink dot. Arrows move the pick."
+description: "A set of options where only one can be picked."
 use_for: "A pick of one from two to five choices that each need a word of explanation: who can see a restaurant, how often to send a digest."
 never:
   - "More than five options: use Native Select or Select"

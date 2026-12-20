@@ -13,7 +13,7 @@ const ACTIONS = [
 export default function FigmaPage() {
   return (
     <>
-      <PageHead eyebrow="Brand" title="Figma" description="The CLI prepares Figma work for an agent with the Figma MCP tools. It never calls Figma itself: each action writes files and prints the tool calls to make, in order." />
+      <PageHead eyebrow="Brand" title="Figma" description="Move tokens and designs between the brand and Figma. The CLI prepares the files; a coding agent with Figma access does the rest." />
       <PageBody className="max-w-250">
         <Section id="actions" title="Actions" description={<>Files go to <InlineCode>figma/</InlineCode> (<InlineCode>--out</InlineCode> changes it). <InlineCode>--file &lt;key&gt;</InlineCode> works in an existing file and skips the create-file steps. Add <InlineCode>--json</InlineCode> for the steps as data.</>}>
           <div className="divide-y divide-edge rounded-control border border-edge px-5">
@@ -27,7 +27,7 @@ export default function FigmaPage() {
           </div>
         </Section>
 
-        <Section id="workflow" title="A round trip" description="From the brand into a Figma file and back, with the checks in between.">
+        <Section id="workflow" title="A round trip" description="Into Figma and back, with a brand check.">
           <ol className="m-0 grid list-decimal gap-3 pl-5 type-ui text-fg-soft">
             <li><InlineCode>{`${CLI} figma tokens`}</InlineCode>, then run its scripts with use_figma: the file has the brand variables.</li>
             <li><InlineCode>{`${CLI} image --template post-offer --format svg --out post.svg`}</InlineCode> and <InlineCode>{`${CLI} figma push asset post.svg`}</InlineCode>: the post arrives as editable layers.</li>

@@ -3,7 +3,7 @@ name: navigation-menu
 title: Navigation Menu
 type: registry:ui
 group: ui
-description: "A site's top navigation: soft links and triggers that take the skeleton fill, each trigger opening a white panel of links in the ink outline with a soft lift. It opens under a resting pointer, switches at once between triggers, and opens at once from the keyboard."
+description: "Top navigation with dropdown panels of links."
 use_for: "The website's header: for restaurants, for creators, cities and refer. A few entries, each panel a handful of links with a line each."
 never:
   - "App navigation: use the Sidebar"

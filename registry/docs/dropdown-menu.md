@@ -3,8 +3,8 @@ name: dropdown-menu
 title: Dropdown menu
 type: registry:ui
 group: ui
-description: "A button that opens a short list of actions or choices: a white panel in a 2px ink outline with the drawn corner and an ink shadow, rows with an 8px corner that take the skeleton fill under the pointer. Arrows, Home, End, Escape and Tab are handled."
-use_for: "A restaurant's actions, a sort order, account actions: a handful of choices that don't need to stay on visit. Radio rows for one choice from a few."
+description: "A button that opens a list of actions or options."
+use_for: "A restaurant's actions, a sort order, account actions: a handful of choices that don't need to stay on screen. Radio rows for one choice from a few."
 never:
   - "Writing your own outside-click or arrow handling"
   - "A soft or blurred shadow: shadows are hard ink offsets"

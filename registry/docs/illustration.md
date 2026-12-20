@@ -3,7 +3,7 @@ name: illustration
 title: Illustration
 type: registry:ui
 group: visuals
-description: "The brand's drawings: shops, stands, trucks and houses, the neighbors who walk, film and eat, and the things they carry, in a thick ink line over the palette. Served as files; each keeps its own proportions."
+description: "The site's illustrations: places, people and objects."
 use_for: "Beside a heading or a step, in a card or a banner, along the footer, in a menu panel, on posts and decks. One drawing per idea; a scene is several standing on one line."
 never:
   - "Recoloring, outlining or cropping a drawing"

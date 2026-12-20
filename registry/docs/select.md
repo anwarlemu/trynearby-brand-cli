@@ -3,7 +3,7 @@ name: select
 title: Select
 type: registry:ui
 group: ui
-description: "One choice from a short list, drawn as the field is: white in a 2px ink outline, a chevron, the orange slab while open. The list opens in a white panel with the ink outline and shadow, the chosen row checked. A long list scrolls with fading edges."
+description: "A dropdown for picking one option."
 use_for: "Picking one of a few known values in a form or a filter: a cuisine, an order, a stage. Label it as any field."
 never:
   - "A list that needs a filter: use Combobox"

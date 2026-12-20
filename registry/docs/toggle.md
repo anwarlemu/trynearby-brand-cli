@@ -3,7 +3,7 @@ name: toggle
 title: Toggle
 type: registry:ui
 group: ui
-description: "A button that stays pressed: bare or drawn in a white outline at rest, peach while it is on. Sizes match the button's."
+description: "A button that stays pressed when on."
 use_for: "One option that is on or off in a row of filters or tools: product only, saved only, show comments."
 never:
   - "A setting saved at once: use Switch"

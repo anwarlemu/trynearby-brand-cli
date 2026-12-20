@@ -3,7 +3,7 @@ name: progress
 title: Progress
 type: registry:ui
 group: ui
-description: "How far a task has got: an orange bar on a peach track in a 2px ink outline with round ends, sliding to each new value. Without a value, a short bar sweeps across at a steady pace."
+description: "A progress bar."
 use_for: "An import, an upload or a scan that can be counted, with the number in text beside it; a long build with no known end."
 never:
   - "Percentages with no label or number beside the bar"

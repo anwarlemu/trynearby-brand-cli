@@ -3,7 +3,7 @@ name: tooltip
 title: Tooltip
 type: registry:ui
 group: ui
-description: "A control's name, for icon buttons: an ink fill with cream caption text and the small corner. It waits 300ms under the pointer, shows at once on keyboard focus, and the next one in a row shows at once."
+description: "A short label that appears on hover, for icon buttons."
 use_for: "Naming icon buttons in a row of tools: share, copy link, download. The button still carries its aria-label."
 never:
   - "Anything someone needs to read or act on: put it on the page"

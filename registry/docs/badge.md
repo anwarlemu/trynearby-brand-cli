@@ -3,7 +3,7 @@ name: badge
 title: Badge
 type: registry:ui
 group: ui
-description: "A short label as the site's pills: Parkinsans in a 2px ink outline with round ends and a small ink shadow, in peach, lavender, white or a red wash; a solid ink pill for a saving. A dot in an ink ring can lead it, orange when live."
+description: "A short label in a pill, in peach, lavender, white or ink."
 use_for: "A filter's chosen option, a role's department, a state beside a title."
 never:
   - "A fill outside the palette: peach, lavender, white, the red wash or ink"

@@ -3,7 +3,7 @@ name: creators-page
 title: Creators page
 type: registry:ui
 group: pages
-description: "The page for creators: a lead beside a creator at a table with a lavender call, how it works in four drawings, the join form, what you get beside the food truck, questions as hanging signs, and a lavender closing card with the open sign."
+description: "The creators page template."
 use_for: "A page for a second audience (creators, partners): change lib/pages/creators.ts and wire onJoin."
 never:
   - "The dark button as the main call: this audience's call is lavender"

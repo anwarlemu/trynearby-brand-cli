@@ -3,7 +3,7 @@ name: site-header
 title: Site header
 type: registry:ui
 group: site
-description: "The site's bar: the lockup, a divider and menus that drop a white panel in a drawn ink outline (links over a peach drawing), quiet links and the small dark button; a hairline under it once the page scrolls, and one list behind a toggle on phones."
+description: "The site header with the logo, menus, links and a button."
 use_for: "The top of every marketing page."
 never:
   - "A second dark button: one loud call, the rest quiet"

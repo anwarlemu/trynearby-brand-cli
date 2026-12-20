@@ -3,7 +3,7 @@ name: label
 title: Label
 type: registry:ui
 group: ui
-description: "A field's label: DM Sans 600 in ink over the control it names. A soft hint can follow it."
+description: "A label for a form control."
 use_for: "Naming a field or a control when Field's layout does not fit: a label beside a switch, over a slider, over a group of radios."
 never:
   - "A placeholder in place of a label"

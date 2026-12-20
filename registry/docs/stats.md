@@ -3,7 +3,7 @@ name: stats
 title: Stats
 type: registry:ui
 group: site
-description: "A row of figures in Parkinsans over soft labels, in equal centered columns; one can be live on the flip counter's tiles."
+description: "A row of numbers with labels."
 use_for: "Under the hero, or wherever three numbers make the case."
 never:
   - "More than one live figure"

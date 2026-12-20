@@ -3,7 +3,7 @@ name: card
 title: Card
 type: registry:ui
 group: ui
-description: "The brand's card: white in a 2px ink outline with the wide drawn corner and a 4px ink shadow, a Parkinsans title, a soft line and the body, with actions at the foot."
+description: "A white card with a title, a description, content and actions."
 use_for: "A plan, a stat or a group of settings set apart from the cream page."
 never:
   - "A soft or blurred shadow: shadows are hard ink offsets"

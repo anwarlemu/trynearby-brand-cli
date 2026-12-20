@@ -3,7 +3,7 @@ name: input-otp
 title: Input OTP
 type: registry:ui
 group: ui
-description: "A one-time code, one cell per character, each cell drawn as the input. It is one real field, so paste and the phone's code suggestion work."
+description: "A field for one-time codes, one box per character."
 use_for: "Sign-in and verification codes sent by email or text. Say under it where the code went."
 never:
   - "Passwords or keys"

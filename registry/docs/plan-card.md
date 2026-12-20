@@ -3,7 +3,7 @@ name: plan-card
 title: Plan card
 type: registry:ui
 group: site
-description: "The pricing card: a billing switch with a sliding orange thumb and an ink badge on its corner, the price large with its unit and a note, a dashed rule, what is included after short orange dashes, and the dark button; a drawing can stand beside it."
+description: "A pricing card with a monthly or yearly switch."
 use_for: "The one plan, near the end of the home page, under a closing head."
 never:
   - "More than one card side by side: the brand sells one plan"

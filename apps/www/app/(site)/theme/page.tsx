@@ -73,9 +73,9 @@ export default function ThemePage() {
   const pick = (prefix: string) => all.filter(([k]) => k.startsWith(prefix)).map(([k, v]) => [k, v.value] as [string, string]);
   return (
     <>
-      <PageHead eyebrow="Brand" title="Theme" description="Every token, the logo set, the chalk rings, the drawings and the moving pieces. Components already use these; use the same names for anything new." />
+      <PageHead eyebrow="Brand" title="Theme" description="Colors, fonts, logos, spacing, corners, shadows and motion. Components already use these. Use the same names in new work." />
       <PageBody className="max-w-250">
-        <Section id="logo" title="Logo" description="The pin with its ripples, alone or with the lettering, from the site's own paths: an orange pin and lettering with a peach ripple, the same on cream and on ink. One color in ink or cream where color cannot go. The pin blinks.">
+        <Section id="logo" title="Logo" description="The mark and the full logo, in color, ink and cream. Use color where you can, and ink or cream where only one color works.">
           <div className="grid gap-3 md:grid-cols-2">
             <div className="grid content-start gap-8 rounded-container border-2 border-edge-strong bg-surface-raised p-8 shadow-ds-card max-sm:p-5">
               {LOCKUPS.map(([v, h]) => <Logo key={v} variant={v} height={h} blink={v === "mark"} label={`TryNearby ${v}`} />)}
@@ -87,7 +87,7 @@ export default function ThemePage() {
           <p className="type-ui text-fg-muted">Files: <span className="type-code text-fg-soft">{assetBase}/logo/&lt;lockup&gt;-color.svg</span>, <span className="type-code text-fg-soft">-ink.svg</span> and <span className="type-code text-fg-soft">-cream.svg</span> for mark and horizontal, plus favicon.svg and the avatars. <span className="type-code text-fg-soft">{CLI} brand --section logos</span> lists them.</p>
         </Section>
 
-        <Section id="color" title="Color" description="A warm cream page, ink type and outlines, orange for the pin, the accent words and the dark button's slab, peach and lavender for cards and blocks. The drawings add a leaf green and a lamp yellow; controls never do.">
+        <Section id="color" title="Color" description="Cream backgrounds, ink text and borders, orange for accents, peach and lavender for cards and sections. Green and yellow appear only in illustrations.">
           <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-9">{BASE.map((n) => <Swatch key={n} name={n} big />)}</div>
           <div className="grid gap-2">
             <p className="type-label text-fg-muted">Roles (cream, the default)</p>
@@ -95,7 +95,7 @@ export default function ThemePage() {
           </div>
         </Section>
 
-        <Section id="type" title="Type" description="Two families: Parkinsans at 600 sets every heading, button, label and figure (the home headline at 800); DM Sans sets the copy. Sentence case everywhere; headings tracked in.">
+        <Section id="type" title="Type" description="Parkinsans for headings, buttons, labels and numbers. DM Sans for body text. Sentence case.">
           <div className="divide-y divide-edge rounded-control border border-edge px-5">
             {TYPE.map(([cls, note]) => (
               <div key={cls} className="grid items-baseline gap-2 py-5 md:grid-cols-[14rem_1fr]">
@@ -106,25 +106,25 @@ export default function ThemePage() {
           </div>
         </Section>
 
-        <Section id="rings" title="The chalk rings" description="Concentric rings in broken chalk dashes, each fainter than the last, turning slowly around the blinking pin. A click on bare page sends chalk ripples out from the pointer.">
+        <Section id="rings" title="Rings" description="The dashed rings around the logo mark, as used in the site's hero. Clicking the page sends out a ripple.">
           <div className="flex justify-center overflow-hidden rounded-container border-2 border-edge-strong bg-surface-raised p-6 shadow-ds-card"><ChalkRings rings={5} start={130} gap={70} pin={88} className="w-full max-w-md" /></div>
           <Command command={`${CLI} illustrate rings --size 1080`} />
         </Section>
 
-        <Section id="drawings" title="The drawings" description="Shops, stands and trucks, the neighbors who walk, film and eat, and what they carry, in a thick ink line over the palette. Each keeps its proportions; a scene is several standing on one line.">
+        <Section id="drawings" title="Illustrations" description="The site's illustrations: places, people and objects. Don't stretch them. Line several up to make a scene.">
           <div className="flex flex-wrap items-end justify-center gap-6 rounded-container border-2 border-edge-strong bg-surface-raised p-8 shadow-ds-card">
             {(["shop", "walker", "taco-stand", "couple", "food-truck", "phone", "owner-waving"] as const).map((n) => <Illustration key={n} name={n} className="h-32 w-auto" />)}
           </div>
         </Section>
 
-        <Section id="moving" title="What moves" description="The pin blinks, the rings turn, a live count flips over, and the windows of the neighborhood light up one after another. Everything else holds still; a button lifts a pixel under the pointer and drops when pressed.">
+        <Section id="moving" title="Animations" description="The logo mark blinks, the rings turn, counters flip and house windows light up. Buttons lift slightly on hover. Nothing else animates.">
           <div className="grid items-center gap-6 rounded-container border-2 border-edge-strong bg-surface-raised p-8 shadow-ds-card md:grid-cols-2">
             <div className="flex justify-center"><FlipCounter value={4589} /></div>
             <Neighborhood />
           </div>
         </Section>
 
-        <Section id="shape" title="Space, size, corners and borders" description="Drawn corners: every corner of a control or card a slightly different radius, so outlines read as drawn. A 2px ink outline and a hard ink shadow (3px on controls, 4 on cards, 6 on panels) set things on the page like cut paper.">
+        <Section id="shape" title="Space, size, corners and borders" description="Corners use slightly uneven radii. Controls and cards have a 2px ink border and a solid offset shadow: 3px on controls, 4px on cards, 6px on panels.">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             {pick("--ds-radius-").map(([n, v]) => (
               <div key={n} className="grid gap-2"><div className="h-16 border-2 border-edge-strong bg-surface-raised shadow-ds-control" style={{ borderRadius: `var(${n})` }} /><p className="type-code text-fg">{n.replace("--ds-radius-", "radius-")} <span className="text-fg-muted">{v}</span></p></div>
@@ -133,15 +133,15 @@ export default function ThemePage() {
           <Table rows={[...pick("--ds-shadow-"), ...pick("--ds-space-"), ...pick("--ds-size-"), ...pick("--ds-layout-"), ...pick("--ds-border-")]} />
         </Section>
 
-        <Section id="motion" title="Motion" description="One strong ease-out. A control lifts a pixel in 150ms under the pointer and drops on the first frame of a press; a menu opens in 200ms; the switch's thumb slides in 220ms; a section rises 14px in 700ms. Icons never move on hover.">
+        <Section id="motion" title="Motion" description="One ease-out curve. Hover 150ms, menus 200ms, switches 220ms, sections fading in 700ms. Presses are instant. Icons don't move on hover.">
           <Table rows={[...pick("--ds-duration-"), ...pick("--ds-easing-")]} />
         </Section>
 
-        <Section id="canvas" title="The 1080 canvas" description="Posts 1080x1080, ads 1080x1350, stories 1080x1920, decks 1920x1080: the site's sizes at 1.5 (a post is read on a phone at about 720 site pixels), on the 4px grid.">
+        <Section id="canvas" title="Graphic sizes" description="Posts 1080x1080, ads 1080x1350, stories 1080x1920, slides 1920x1080.">
           <Table rows={pick("--ds-asset-")} />
         </Section>
 
-        <Section id="import" title="Import the theme" description="init writes the brand stylesheet and the Tailwind theme beside the app's main stylesheet and imports them.">
+        <Section id="import" title="Import the theme" description="init adds these imports to the project's main stylesheet.">
           <Command command={`${CLI} init`} />
           <Code title="app/globals.css" code={`@import "tailwindcss";\n@import "./trynearby-ds/brand.css";\n@import "./trynearby-ds/theme.css";`} />
         </Section>

@@ -3,7 +3,7 @@ name: hover-card
 title: Hover Card
 type: registry:ui
 group: ui
-description: "More about a link while the pointer rests on it: a white card with the ink outline, the drawn corner and an ink shadow. The pointer can cross into it; on touch the link just works."
+description: "A card that appears when hovering over a link."
 use_for: "A preview of a creator, a person or a restaurant named in text, with a few numbers. The link must lead to the same thing on its own."
 never:
   - "The only way to reach what it shows: the link must work on its own"

@@ -3,7 +3,7 @@ name: breadcrumb
 title: Breadcrumb
 type: registry:ui
 group: ui
-description: "Where you are: each step back a soft link that turns ink under the pointer, a small chevron between, the page itself in ink."
+description: "Shows where the current page sits, with links back to the pages above it."
 use_for: "A visit inside a restaurant, a setting inside a section: two or more levels deep."
 never:
   - "A breadcrumb on a page one level deep"

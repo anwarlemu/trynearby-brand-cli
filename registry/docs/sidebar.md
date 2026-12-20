@@ -3,7 +3,7 @@ name: sidebar
 title: Sidebar
 type: registry:ui
 group: ui
-description: "The app's rail: cream with a hairline at its edge, the logo at the top, groups under small Parkinsans labels, the page you are on in ink with cream type, the account at the foot. It folds to icons with one button. Its body scrolls with fading edges."
+description: "App navigation down the side of the screen."
 use_for: "The main navigation of the product: search, work, creators, restaurants and settings. One per app, at the left."
 never:
   - "A second level of rows: a page's own sections go in Tabs"

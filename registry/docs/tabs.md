@@ -3,7 +3,7 @@ name: tabs
 title: Tabs
 type: registry:ui
 group: ui
-description: "Views of one thing, one at a time. The default is the site's switch: a white track in a 2px ink outline with the drawn corner and an ink shadow, the current view in ink with cream type. Line tabs sit over a hairline with a 2px orange line under the current one."
+description: "Tabs for switching between views."
 use_for: "Two to six views of the same thing: kinds of work, a restaurant's sections. Arrow keys move between tabs; the panel follows."
 never:
   - "Actions: use Button"

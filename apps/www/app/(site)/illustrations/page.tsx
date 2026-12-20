@@ -43,7 +43,7 @@ export default function IllustrationsPage() {
   const of = (style: string) => shots.filter((s) => s.style === style);
   return (
     <>
-      <PageHead eyebrow="Brand" title="Illustrations" description="The brand's own imagery as files: the chalk rings on cream and on orange, and a street of the brand's drawings. PNG and SVG from illustrate; the same inputs write the same bytes. The previews below are its output." />
+      <PageHead eyebrow="Brand" title="Illustrations" description="Rings on cream or orange, and scenes made from the site's illustrations. PNG and SVG." />
       <PageBody className="max-w-250">
         <Section id="commands" title="Make them" description={<>One style per call, with <InlineCode>--art</InlineCode> to name a street's drawings. <InlineCode>--list</InlineCode> names every style; unknown names exit 1 with the closest match. The rules and their sources are in <InlineCode>brand/illustration.md</InlineCode>.</>}>
           <div className="grid gap-2">

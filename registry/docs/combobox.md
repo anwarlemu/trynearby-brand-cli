@@ -3,7 +3,7 @@ name: combobox
 title: Combobox
 type: registry:ui
 group: ui
-description: "A trigger drawn as the field that opens a list to pick one option from, with a filter over it, in a white panel with the ink outline and shadow: the menus' rows, the skeleton fill on the row the arrows or the pointer are on, the pick checked at the end. The list scrolls with fading edges."
+description: "A dropdown with a search box for picking one option."
 use_for: "One choice from a list long enough to filter: a cuisine, a creator, a restaurant. With the filter off it is a plain listbox for a handful of options."
 never:
   - "Many picks at once: it holds one value"

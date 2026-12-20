@@ -3,7 +3,7 @@ name: sheet
 title: Sheet
 type: registry:ui
 group: ui
-description: "A modal panel at an edge of the visit: white with a 2px ink line on its inner edge, a Parkinsans title, the body scrolling on its own and buttons at the foot. It slides in on the drawer curve; Escape closes it at once. The body's edges fade while there is more to scroll."
+description: "A side panel that opens over the page."
 use_for: "Details, filters or settings beside what someone is doing: a list's filters, a creator's details. Right is the default; left, top and bottom when the layout asks for it."
 never:
   - "A short question or a confirmation: use Dialog or Alert Dialog"

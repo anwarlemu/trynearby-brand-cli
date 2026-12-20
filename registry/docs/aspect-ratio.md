@@ -3,7 +3,7 @@ name: aspect-ratio
 title: Aspect ratio
 type: registry:ui
 group: ui
-description: "A box that keeps its shape as it grows: a 1:1 post, a 4:5 story, a 16:9 slide. It draws nothing itself; the drawn outline and a fill are classes on it."
+description: "Keeps its content at a fixed shape, such as 1:1, 4:5 or 16:9."
 use_for: "Work in a grid, previews of posts and stories, a video or a slide that must not reflow while it loads."
 never:
   - "Stretching or cropping a logo to fit the box"

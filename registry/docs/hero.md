@@ -3,7 +3,7 @@ name: hero
 title: Hero
 type: registry:ui
 group: site
-description: "The home page's lead: a small line, the headline in Parkinsans 800 with its second line in orange, a soft lead line, the dark button beside a lavender one, and the blinking pin standing on chalk rings flattened into the ground; the figures go under it."
+description: "The home page's top section: headline, text, buttons and the logo rings."
 use_for: "The top of the home page and of a landing page with one audience."
 never:
   - "A photo behind the headline"

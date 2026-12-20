@@ -3,7 +3,7 @@ name: button
 title: Button
 type: registry:ui
 group: ui
-description: "The site's button: Parkinsans in a 2.5px ink outline with the drawn corner and a hard ink shadow. Ink with cream type on an orange slab for the one main action, orange for a form's submit, lavender for the second audience, white for the rest, and a bare ghost for links in rows. It lifts a pixel under the pointer and drops when pressed."
+description: "Buttons in five styles (primary, accent, lavender, secondary, ghost) and four sizes."
 use_for: "Any action: start growing, join free, refer a restaurant, send a message. One dark button per view or asset; the rest white, lavender or ghost. 48px tall, as the site sets it (40px in the bar)."
 never:
   - "Two primary buttons in one view"

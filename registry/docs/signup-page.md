@@ -3,7 +3,7 @@ name: signup-page
 title: Sign-up page
 type: registry:ui
 group: pages
-description: "The sign-up page in two halves: the lockup, the title with its second line in orange, a white provider button, an or rule, email and a password with an eye, the dark submit, the log-in and terms lines; beside it a peach half with a short head, three lines after orange dashes and the owner waving from his door."
+description: "The sign-up page template."
 use_for: "Sign-up and log-in for owners or creators: change lib/pages/signup.ts and wire onSubmit."
 never:
   - "A third-party logo on the provider button: its name is the label"

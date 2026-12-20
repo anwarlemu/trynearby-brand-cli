@@ -3,7 +3,7 @@ name: section-head
 title: Section head
 type: registry:ui
 group: site
-description: "A section's head: a Parkinsans title at the section size, tracked in, with an intro line in soft ink under it; centered, or left beside a picture, with an optional kicker (an orange dot and a label)."
+description: "A section title with an intro line."
 use_for: "The top of every home page section: how it works, what you get, stories, questions."
 never:
   - "A title in capitals or in bold DM Sans"

@@ -3,7 +3,7 @@ name: skeleton
 title: Skeleton
 type: registry:ui
 group: ui
-description: "A placeholder in the shape of what is loading: a block in the skeleton fill with the drawn corner, or a circle, that breathes between full and half opacity. Never a shimmer; still with reduced motion."
+description: "Placeholder shapes shown while content loads."
 use_for: "Holding the place of a restaurant card, a row or a chart while it loads, sized to the part it stands for so nothing moves when it lands."
 never:
   - "A shimmer, a gradient sweep or a colors"

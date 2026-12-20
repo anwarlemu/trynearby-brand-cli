@@ -3,7 +3,7 @@ name: chalk-rings
 title: Chalk rings
 type: registry:ui
 group: visuals
-description: "The brand's signature: concentric rings in broken chalk dashes, each fainter than the last, in orange on cream or cream on a color, turning slowly around the blinking pin. With ripples on, a click on bare page sends two chalk rings out from the pointer."
+description: "The dashed rings around the logo mark from the site's hero, with an optional click ripple."
 use_for: "The hero, behind the pin; a colored block that needs a ground; posts, banners and the share image (the CLI draws the same rings)."
 never:
   - "Solid or evenly dashed circles: the dashes are broken, the edge chalky"
