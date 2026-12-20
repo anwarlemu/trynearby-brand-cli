@@ -1,0 +1,387 @@
+/*
+ * TryNearby design tokens: the single source of every value the library, the CLI and the asset templates use.
+ *
+ * Source of truth: the TryNearby website as deployed at trynearby-hero-preview.vercel.app (its compiled stylesheet,
+ * measured as computed styles at 1440 and 390), with the markup and drawings of its repository
+ * (github.com/anwarlemu/trynearby-website, read only): styles/tokens.css, controls.css, forms.css, home.css.
+ * brand/site-coverage.md lists where each value comes from.
+ *
+ * The look: a warm cream page with a little grain, ink type, and things drawn by hand. Controls and cards wear a 2px ink
+ * outline, an irregular "drawn" corner (each corner a slightly different radius) and a hard offset shadow in ink, so
+ * they sit on the page like cut paper. Orange is the brand's one loud color (the pin, the accent words, the primary
+ * fill under a dark button); peach and lavender are the quiet fills for cards and blocks.
+ *
+ * Two scales live here:
+ *   --ds-asset-*    the 1080px canvas for posts, ads, decks, banners and merch: the site's sizes at 1.5x (a 1080 post
+ *                   is read on a phone as 720 site pixels), on the 4px grid.
+ *   everything else the site's own scale for interfaces and web pages.
+ *
+ * Cream is the default (the site has no dark page). [data-theme="dark"] is the ink block the site uses under a dark
+ * button and for inverse panels. scripts/build-brand.mjs turns this file into build/. Edit values here only.
+ */
+
+:root {
+  /* The palette (styles/tokens.css :root). */
+  --ds-color-orange: #FF8A3A; /* the pin, the accent words, the primary fill */
+  --ds-color-orange-hover: #FF9A52;
+  --ds-color-orange-soft: #FFCEAB; /* peach: story cards, the share banner, the counter tiles, pills */
+  --ds-color-orange-text: #A83E12; /* orange that reads as text on cream (4.5:1+) */
+  --ds-color-lavender: #CECDFC; /* the ask card, the creator button, drawn awnings */
+  --ds-color-lavender-hover: #DAD9FD;
+  --ds-color-lavender-soft: #E8E7FE; /* a quiet lavender card */
+  --ds-color-lavender-deep: #A7A3F3; /* map dots, bars */
+  --ds-color-cream: #FFFBF5; /* the page */
+  --ds-color-white: #FFFFFF; /* cards, fields, popovers */
+  --ds-color-ink: #191919; /* type, outlines, shadows, the dark button */
+  --ds-color-ink-soft: #4A4642; /* running copy, nav links, captions */
+  --ds-color-ink-raised: #2E2B28; /* the dark button under the pointer */
+  --ds-color-skeleton: #ECE7DF; /* a hovered menu row, a loading block */
+  --ds-color-line: rgba(25, 25, 25, 0.12); /* hairlines: the bar's edge, the footer rule */
+  --ds-color-line-strong: rgba(25, 25, 25, 0.35); /* dashed rules, the nav divider */
+  --ds-color-on-ink-soft: rgba(255, 251, 245, 0.68); /* soft type on ink */
+  --ds-color-line-on-ink: rgba(255, 251, 245, 0.14);
+  --ds-color-scrim-ink: rgba(25, 25, 25, 0.48); /* the pill over a video */
+  --ds-color-on-ink-solid: #B4B0AB; /* soft type on ink, as a solid (cream at 68% over ink) for the renderers */
+  --ds-color-green: #C5E24A; /* the drawings' leaf green; art only, never a control */
+  --ds-color-yellow: #FFD23F; /* the drawings' lamp yellow; art only */
+
+  /* Neutrals as solids, for places an alpha cannot go (renderers, borders on fills). */
+  --ds-color-neutral-1: #FFFFFF;
+  --ds-color-neutral-2: #FFFBF5; /* cream */
+  --ds-color-neutral-3: #ECE7DF; /* skeleton */
+  --ds-color-neutral-4: #E3DED6; /* line over cream */
+  --ds-color-neutral-5: #B9B4AD; /* line-strong over cream */
+  --ds-color-neutral-6: #8C8782;
+  --ds-color-neutral-7: #4A4642; /* ink-soft */
+  --ds-color-neutral-8: #2E2B28; /* ink-raised */
+  --ds-color-neutral-9: #191919; /* ink */
+
+  /* An error, paired with words. The site marks a bad field with a peach wash and its words in deep orange. */
+  --ds-color-red: #C8361B;
+
+  /* Semantic roles (cream, the default). */
+  --ds-color-surface: var(--ds-color-cream);
+  --ds-color-surface-raised: var(--ds-color-white); /* cards, fields, popovers */
+  --ds-color-surface-subtle: var(--ds-color-skeleton); /* a hovered row, the open nav trigger, a quiet chip */
+  --ds-color-surface-sunken: #F7F1E8; /* a well inside a card */
+  --ds-color-surface-inset: var(--ds-color-orange-soft); /* a selected chip, the counter tile */
+  --ds-color-surface-hover: var(--ds-color-cream); /* a white field or button under the pointer */
+  --ds-color-surface-inverse: var(--ds-color-ink);
+  --ds-color-surface-accent: var(--ds-color-orange);
+  --ds-color-surface-peach: var(--ds-color-orange-soft);
+  --ds-color-surface-lavender: var(--ds-color-lavender);
+  --ds-color-surface-lavender-soft: var(--ds-color-lavender-soft);
+  --ds-color-surface-danger: #FCE6DA; /* peach at 40% over white: an invalid field */
+  --ds-color-fg: var(--ds-color-ink);
+  --ds-color-fg-soft: var(--ds-color-ink-soft);
+  --ds-color-fg-muted: var(--ds-color-ink-soft);
+  --ds-color-fg-faint: rgba(74, 70, 66, 0.6); /* placeholders (ink-soft at 60%) */
+  --ds-color-fg-inverse: var(--ds-color-cream);
+  --ds-color-fg-on-accent: var(--ds-color-ink); /* ink on orange */
+  --ds-color-fg-accent: var(--ds-color-orange); /* the accent words of a headline, at display size */
+  --ds-color-fg-accent-text: var(--ds-color-orange-text); /* orange at text size */
+  --ds-color-fg-danger: var(--ds-color-red);
+  --ds-color-edge: var(--ds-color-line); /* hairlines */
+  --ds-color-edge-strong: var(--ds-color-ink); /* the drawn outline of every control and card */
+  --ds-color-edge-surface: var(--ds-color-line-strong); /* dashed rules, dividers */
+  --ds-color-edge-focus: var(--ds-color-ink);
+  --ds-color-edge-accent: var(--ds-color-orange);
+  /* The dark button (controls.css .btn-ink): ink with cream type, an orange slab under its ink shadow. */
+  --ds-color-action-primary: var(--ds-color-ink);
+  --ds-color-action-primary-hover: var(--ds-color-ink-raised);
+  --ds-color-action-primary-press: var(--ds-color-ink);
+  --ds-color-action-primary-fg: var(--ds-color-cream);
+  --ds-color-action-primary-fg-hover: var(--ds-color-cream);
+  /* The white button (.btn-ghost): white with ink type, cream under the pointer. */
+  --ds-color-action-secondary: var(--ds-color-white);
+  --ds-color-action-secondary-hover: var(--ds-color-cream);
+  --ds-color-action-secondary-fg: var(--ds-color-ink);
+  --ds-color-action-secondary-fg-hover: var(--ds-color-ink);
+  --ds-color-action-secondary-edge: var(--ds-color-ink);
+  --ds-color-action-secondary-edge-hover: var(--ds-color-ink);
+  /* The orange button (.btn-accent, the form's submit) and the lavender one (.btn-lavender, "Are you a creator?"). */
+  --ds-color-action-accent: var(--ds-color-orange);
+  --ds-color-action-accent-hover: var(--ds-color-orange-hover);
+  --ds-color-action-lavender: var(--ds-color-lavender);
+  --ds-color-action-lavender-hover: var(--ds-color-lavender-hover);
+  --ds-color-action-press-ink: var(--ds-color-ink);
+  --ds-color-action-ghost-hover: var(--ds-color-skeleton); /* a bare nav link or trigger under the pointer */
+  --ds-color-action-danger: var(--ds-color-red);
+  --ds-color-action-danger-hover: #B02E15;
+  --ds-color-action-disabled: var(--ds-color-skeleton);
+  --ds-color-action-disabled-fg: var(--ds-color-neutral-6);
+  --ds-color-status-working: var(--ds-color-orange-soft);
+  --ds-color-status-working-fg: var(--ds-color-ink);
+  --ds-color-status-failed: var(--ds-color-surface-danger);
+  --ds-color-status-failed-fg: var(--ds-color-red);
+  --ds-color-code: var(--ds-color-ink);
+  --ds-color-code-fg: var(--ds-color-cream);
+  --ds-color-code-muted: var(--ds-color-on-ink-soft);
+  /* Series: orange, lavender, ink, peach, then the deep lavender (cities page bars and map dots). */
+  --ds-color-data-1: var(--ds-color-orange);
+  --ds-color-data-2: var(--ds-color-lavender-deep);
+  --ds-color-data-3: var(--ds-color-ink);
+  --ds-color-data-4: var(--ds-color-orange-soft);
+  --ds-color-data-5: var(--ds-color-lavender);
+  --ds-color-data-grid: var(--ds-color-line);
+  --ds-color-scrim: rgba(25, 25, 25, 0.48);
+  --ds-color-selection: var(--ds-color-orange-soft);
+  --ds-color-selection-fg: var(--ds-color-ink);
+
+  /* Type: two families (the site's layout). Parkinsans sets every heading, button, label and figure at 600 (the hero's
+     headline at 800); DM Sans sets the copy at 400, with 600 for names and small emphasis. Code uses the system mono. */
+  --ds-font-heading: "Parkinsans", system-ui, sans-serif;
+  --ds-font-text: "DM Sans", system-ui, sans-serif;
+  --ds-font-code: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ds-font-weight-regular: 400;
+  --ds-font-weight-medium: 600;
+  --ds-font-weight-heading: 600;
+  --ds-font-weight-display: 800;
+
+  /* Type steps, from the site's scale (--text-sm 16, --text-md 20, --text-lg 36 to 64) and its measured parts. */
+  --ds-text-label: 16px; /* buttons, kickers, pills: Parkinsans 600 */
+  --ds-text-label-leading: 1.25;
+  --ds-text-caption: 13px; /* the footer's legal line, a nav item's line, column heads */
+  --ds-text-caption-leading: 1.5385;
+  --ds-text-small: 12px; /* a comment bubble, a badge */
+  --ds-text-small-leading: 1.3333;
+  --ds-text-ui: 16px; /* nav links, field labels, most of the interface */
+  --ds-text-ui-leading: 1.5;
+  --ds-text-body: 20px; /* running copy (--text-md, leading 1.6) */
+  --ds-text-body-leading: 1.6;
+  --ds-text-input: 16px;
+  --ds-text-input-leading: 1.5;
+  --ds-text-body-lg: 20px;
+  --ds-text-body-lg-leading: 1.6;
+  --ds-text-body-xl: 24px;
+  --ds-text-body-xl-leading: 1.4;
+  --ds-text-heading-4: 20px; /* a step's title, the share banner's title (h3) */
+  --ds-text-heading-4-leading: 1.2;
+  --ds-text-heading-3: 32px; /* a story's result, the plan card's head; 20 on phones */
+  --ds-text-heading-3-leading: 1.125;
+  --ds-text-heading-2: 40px; /* the owner's quote; 24 on phones */
+  --ds-text-heading-2-leading: 1.2;
+  --ds-text-figure: 32px; /* a stat (Parkinsans 600); 24 on phones */
+  --ds-text-figure-leading: 1.5;
+  --ds-text-heading-1: 64px; /* every section head (--text-lg); 36 on phones */
+  --ds-text-heading-1-leading: 1.0625;
+  --ds-text-hero: 72px; /* the home headline, Parkinsans 800; 32 on phones */
+  --ds-text-hero-leading: 1.0556;
+  --ds-text-display: 64px; /* the plan's price */
+  --ds-text-display-leading: 1;
+  --ds-text-display-s: 36px;
+  --ds-text-display-s-leading: 1.1111;
+  --ds-text-display-m: 64px;
+  --ds-text-display-m-leading: 1.0625;
+  --ds-text-display-xl: 72px;
+  --ds-text-display-xl-leading: 1.0556;
+  --ds-text-display-phone: 36px;
+  --ds-text-display-phone-leading: 1.1111;
+  --ds-tracking-label: 0em; /* the site's labels are not tracked, and it sets no capitals */
+  --ds-tracking-tight: -0.025em; /* every heading (base.css h1, h2, h3) */
+  --ds-tracking-display: -0.03em; /* the hero's lines and the price */
+
+  /* Space: the site's gaps and paddings (4, 8, 12, 16, 20, 24, 28, 32, 40, 56, 104). */
+  --ds-space-2xs: 2px;
+  --ds-space-xs: 4px;
+  --ds-space-sm: 8px;
+  --ds-space-md: 12px;
+  --ds-space-lg: 16px;
+  --ds-space-xl: 24px;
+  --ds-space-2xl: 32px;
+  --ds-space-3xl: 40px; /* the page gutter at 1440 (--gutter: 16 to 40) */
+  --ds-space-4xl: 56px; /* a section's space on phones; the ask card's padding */
+  --ds-space-5xl: 80px;
+  --ds-space-6xl: 104px; /* a section's space at 1440 (--section-space: 56 to 104) */
+  --ds-space-7xl: 160px;
+
+  /* Sizes. */
+  --ds-size-control-xs: 28px;
+  --ds-size-control-sm: 40px; /* the small button (.btn-sm), nav links and triggers */
+  --ds-size-control-md: 48px; /* the button (.btn), fields */
+  --ds-size-control-form: 48px;
+  --ds-size-control-lg: 48px;
+  --ds-size-control-field: 48px;
+  --ds-size-control-touch: 44px;
+  --ds-size-row: 40px;
+  --ds-size-icon-sm: 16px;
+  --ds-size-icon-md: 20px;
+  --ds-size-mark-nav: 28px; /* the lockup in the bar is 28px tall */
+  --ds-size-header: 68px; /* the bar (--nav-h) */
+  --ds-layout-rail: 256px;
+  --ds-layout-page: 1180px; /* the content column (--wrap), gutters inside */
+  --ds-layout-page-wide: 1440px;
+  --ds-layout-content: 1100px; /* the column inside the gutters at 1440 */
+  --ds-layout-measure: 600px; /* a lead paragraph */
+  --ds-layout-measure-wide: 720px; /* a section's intro */
+  --ds-layout-measure-sm: 360px;
+  --ds-layout-gutter: 40px; /* --gutter at 1440; 16 on phones */
+  --ds-layout-section: 104px; /* --section-space at 1440; 56 on phones */
+
+  /* Radius: drawn corners. Each corner takes a slightly different radius so an outline reads as drawn, not ruled
+     (styles/tokens.css --drawn, --drawn-wide, --drawn-small, --drawn-bubble). Fields stay a true 8px (--radius). */
+  --ds-radius-control: 10px 12px 9px 13px / 12px 9px 13px 10px; /* buttons, signs, the switch (--drawn) */
+  --ds-radius-container: 12px 15px 11px 16px / 15px 11px 16px 12px; /* cards, banners, panels (--drawn-wide) */
+  --ds-radius-sm: 8px 4px 8px 8px / 4px 8px 4px 8px; /* a counter tile, a chip (--drawn-small) */
+  --ds-radius-panel: 12px 15px 11px 16px / 15px 11px 16px 12px;
+  --ds-radius-lg: 20px 24px 20px 16px / 24px 16px 24px 20px; /* a comment bubble (--drawn-bubble) */
+  --ds-radius-field: 8px; /* inputs, textareas, menu rows (--radius) */
+  --ds-radius-thumb: 8px 10px 7px 11px / 10px 7px 11px 8px; /* the toggle's thumb */
+  --ds-radius-phone: 44px; /* the phone frame's body (.phone-body) */
+  --ds-radius-phone-screen: 32px; /* its screen */
+  --ds-radius-full: 9999px;
+
+  /* Borders: the drawn outline is ink at 2px (2.5px on the big button and the switch). */
+  --ds-border-hairline: 1px;
+  --ds-border-ink: 2px;
+  --ds-border-ink-strong: 2.5px;
+  --ds-border-focus: 2px;
+
+  /* Shadows: hard offsets in ink, never blurred, except the floating menu's soft lift (--shadow). The dark button
+     carries an orange slab inside its ink shadow. Under the pointer a control lifts 1px up and left and its shadow
+     grows by 1px; pressed, it drops 2px down and right onto a 1px shadow. */
+  --ds-shadow-control: 3px 3px 0 0 var(--ds-color-ink);
+  --ds-shadow-control-hover: 4px 4px 0 0 var(--ds-color-ink);
+  --ds-shadow-control-press: 1px 1px 0 0 var(--ds-color-ink);
+  --ds-shadow-control-sm: 2.5px 2.5px 0 0 var(--ds-color-ink);
+  --ds-shadow-primary: 3px 3px 0 0 var(--ds-color-orange), 3px 3px 0 2px var(--ds-color-ink);
+  --ds-shadow-primary-hover: 4px 4px 0 0 var(--ds-color-orange), 4px 4px 0 2px var(--ds-color-ink);
+  --ds-shadow-primary-press: 1px 1px 0 0 var(--ds-color-orange), 1px 1px 0 2px var(--ds-color-ink);
+  --ds-shadow-primary-sm: 2.5px 2.5px 0 0 var(--ds-color-orange), 2.5px 2.5px 0 2px var(--ds-color-ink);
+  --ds-shadow-tile: 2px 2px 0 0 var(--ds-color-ink);
+  --ds-shadow-card: 4px 4px 0 0 var(--ds-color-ink);
+  --ds-shadow-panel: 6px 6px 0 0 var(--ds-color-ink);
+  --ds-shadow-field-focus: 4px 4px 0 0 var(--ds-color-orange); /* a focused field's orange slab */
+  --ds-shadow-float: 0 2px 4px rgba(25, 25, 25, 0.06), 0 20px 48px rgba(25, 25, 25, 0.14); /* the nav's menu */
+  --ds-lift: -1px; /* how far a control rises under the pointer */
+  --ds-drop: 2px; /* how far it sinks when pressed */
+
+  /* Motion (styles/tokens.css --ease-out, --ease-in-out). Color changes in 150ms; a control lifts in 150ms and drops
+     on the first frame of a press; a menu opens in 200ms; the toggle's thumb slides in 220ms; a section rises 14px in
+     700ms, 60ms apart. */
+  --ds-duration-instant: 0ms;
+  --ds-duration-micro: 150ms;
+  --ds-duration-press: 0ms;
+  --ds-duration-exit: 150ms;
+  --ds-duration-enter: 200ms;
+  --ds-duration-glide: 220ms;
+  --ds-duration-entrance: 260ms;
+  --ds-duration-land: 380ms; /* a counter's flap landing, with its overshoot */
+  --ds-duration-close: 200ms;
+  --ds-duration-slow: 700ms;
+  --ds-duration-stagger: 60ms;
+  --ds-easing-standard: cubic-bezier(0.23, 1, 0.32, 1);
+  --ds-easing-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ds-easing-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ds-easing-drawer: cubic-bezier(0.23, 1, 0.32, 1);
+  --ds-easing-swap: cubic-bezier(0.77, 0, 0.175, 1);
+  --ds-easing-loop: linear;
+  --ds-rise: 14px;
+
+  /* The page's grain (base.css body): fractal noise blended soft-light over the cream. */
+  --ds-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 0 0.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* The 1080px canvas (posts 1080x1080, ads 1080x1350, stories 1080x1920; decks 1920x1080; the share image 1200x630).
+     The site's sizes at 1.5x, on the 4px grid. */
+  --ds-asset-radius: 16px; /* the drawn corner, simplified for the renderers */
+  --ds-asset-radius-container: 20px;
+  --ds-asset-border: 4px; /* the 2.5px outline at 1.5x */
+  --ds-asset-shadow: 6px; /* the 3px button shadow at 1.5x, and the card's at 8 */
+  --ds-asset-button-height: 72px; /* the 48px button */
+  --ds-asset-button-label: 24px; /* its 16px label */
+  --ds-asset-card-padding: 48px;
+  --ds-asset-margin-ad: 72px;
+  --ds-asset-margin-post: 64px;
+  --ds-asset-margin-deck: 96px;
+  --ds-asset-text-body: 32px; /* 20px copy */
+  --ds-asset-text-body-leading: 1.5;
+  --ds-asset-text-caption: 24px;
+  --ds-asset-text-caption-leading: 1.4;
+  --ds-asset-text-label: 24px;
+  --ds-asset-text-card-title: 48px;
+  --ds-asset-text-display: 80px; /* the head on a post: the 64px section head at 1.25x, so a long line still fits a story */
+  --ds-asset-text-display-leading: 1.0625;
+  --ds-asset-lockup-height: 44px; /* the 28px lockup at 1.5x, on the grid */
+}
+
+/* Phones (the site's clamps bottom out by 390). */
+@media (max-width: 639px) {
+  :root {
+    --ds-text-hero: 32px;
+    --ds-text-hero-leading: 1.125;
+    --ds-text-heading-1: 36px;
+    --ds-text-heading-1-leading: 1.1111;
+    --ds-text-heading-2: 24px;
+    --ds-text-heading-2-leading: 1.1667;
+    --ds-text-heading-3: 20px;
+    --ds-text-heading-3-leading: 1.2;
+    --ds-text-figure: 24px;
+    --ds-text-figure-leading: 1.3333;
+    --ds-text-display: 36px;
+    --ds-layout-gutter: 16px;
+    --ds-layout-section: 56px;
+  }
+}
+
+/* The cream page, for a light block inside an ink one. */
+[data-theme="light"] {
+  --ds-color-surface: var(--ds-color-cream);
+  --ds-color-surface-raised: var(--ds-color-white);
+  --ds-color-surface-subtle: var(--ds-color-skeleton);
+  --ds-color-surface-sunken: #F7F1E8;
+  --ds-color-surface-inset: var(--ds-color-orange-soft);
+  --ds-color-surface-hover: var(--ds-color-cream);
+  --ds-color-surface-inverse: var(--ds-color-ink);
+  --ds-color-fg: var(--ds-color-ink);
+  --ds-color-fg-soft: var(--ds-color-ink-soft);
+  --ds-color-fg-muted: var(--ds-color-ink-soft);
+  --ds-color-fg-faint: rgba(74, 70, 66, 0.6);
+  --ds-color-fg-inverse: var(--ds-color-cream);
+  --ds-color-edge: var(--ds-color-line);
+  --ds-color-edge-strong: var(--ds-color-ink);
+  --ds-color-edge-surface: var(--ds-color-line-strong);
+  --ds-color-edge-focus: var(--ds-color-ink);
+  --ds-color-action-primary: var(--ds-color-ink);
+  --ds-color-action-primary-hover: var(--ds-color-ink-raised);
+  --ds-color-action-primary-fg: var(--ds-color-cream);
+  --ds-color-action-primary-fg-hover: var(--ds-color-cream);
+  --ds-color-action-ghost-hover: var(--ds-color-skeleton);
+  --ds-color-code: var(--ds-color-ink);
+  --ds-color-code-fg: var(--ds-color-cream);
+  --ds-color-data-3: var(--ds-color-ink);
+  --ds-color-data-grid: var(--ds-color-line);
+  --ds-color-selection: var(--ds-color-orange-soft);
+  --ds-color-selection-fg: var(--ds-color-ink);
+}
+
+/* The ink block: cream type on ink, hairlines in cream at 14%. Controls keep their ink outlines; on ink the white and
+   orange buttons carry them, and the dark button turns cream. */
+[data-theme="dark"] {
+  --ds-color-surface: var(--ds-color-ink);
+  --ds-color-surface-raised: var(--ds-color-ink-raised);
+  --ds-color-surface-subtle: var(--ds-color-ink-raised);
+  --ds-color-surface-sunken: #111111;
+  --ds-color-surface-inset: var(--ds-color-ink-raised);
+  --ds-color-surface-hover: var(--ds-color-ink-raised);
+  --ds-color-surface-inverse: var(--ds-color-cream);
+  --ds-color-fg: var(--ds-color-cream);
+  --ds-color-fg-soft: var(--ds-color-on-ink-soft);
+  --ds-color-fg-muted: var(--ds-color-on-ink-soft);
+  --ds-color-fg-faint: rgba(255, 251, 245, 0.5);
+  --ds-color-fg-inverse: var(--ds-color-ink);
+  --ds-color-edge: var(--ds-color-line-on-ink);
+  --ds-color-edge-strong: var(--ds-color-ink);
+  --ds-color-edge-surface: var(--ds-color-line-on-ink);
+  --ds-color-edge-focus: var(--ds-color-cream);
+  --ds-color-action-primary: var(--ds-color-cream);
+  --ds-color-action-primary-hover: var(--ds-color-white);
+  --ds-color-action-primary-fg: var(--ds-color-ink);
+  --ds-color-action-primary-fg-hover: var(--ds-color-ink);
+  --ds-color-action-ghost-hover: var(--ds-color-ink-raised);
+  --ds-color-code: #111111;
+  --ds-color-code-fg: var(--ds-color-cream);
+  --ds-color-data-3: var(--ds-color-cream);
+  --ds-color-data-grid: var(--ds-color-line-on-ink);
+  --ds-color-selection: var(--ds-color-orange);
+  --ds-color-selection-fg: var(--ds-color-ink);
+}

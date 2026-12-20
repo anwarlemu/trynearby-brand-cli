@@ -1,0 +1,653 @@
+[
+ {
+  "name": "shop",
+  "group": "places",
+  "width": 281,
+  "height": 201,
+  "marks": false
+ },
+ {
+  "name": "walk-in",
+  "group": "places",
+  "width": 1216,
+  "height": 895,
+  "marks": false
+ },
+ {
+  "name": "taco-stand",
+  "group": "places",
+  "width": 1051,
+  "height": 1032,
+  "marks": false
+ },
+ {
+  "name": "food-truck",
+  "group": "places",
+  "width": 1010,
+  "height": 693,
+  "marks": false
+ },
+ {
+  "name": "taco-truck",
+  "group": "places",
+  "width": 1881,
+  "height": 1046,
+  "marks": false
+ },
+ {
+  "name": "cafe",
+  "group": "places",
+  "width": 1650,
+  "height": 1982,
+  "marks": false
+ },
+ {
+  "name": "cafe-marks",
+  "group": "places",
+  "width": 1650,
+  "height": 1982,
+  "marks": true
+ },
+ {
+  "name": "chicken-shop",
+  "group": "places",
+  "width": 1557,
+  "height": 1830,
+  "marks": false
+ },
+ {
+  "name": "chicken-shop-marks",
+  "group": "places",
+  "width": 1557,
+  "height": 1830,
+  "marks": true
+ },
+ {
+  "name": "noodle-bar",
+  "group": "places",
+  "width": 1632,
+  "height": 1962,
+  "marks": false
+ },
+ {
+  "name": "noodle-bar-marks",
+  "group": "places",
+  "width": 1632,
+  "height": 1962,
+  "marks": true
+ },
+ {
+  "name": "taco-shop",
+  "group": "places",
+  "width": 1685,
+  "height": 1917,
+  "marks": false
+ },
+ {
+  "name": "taco-shop-sign-marks",
+  "group": "places",
+  "width": 1685,
+  "height": 1917,
+  "marks": true
+ },
+ {
+  "name": "taco-shop-owner-marks",
+  "group": "places",
+  "width": 1685,
+  "height": 1917,
+  "marks": true
+ },
+ {
+  "name": "taco-shop-hand",
+  "group": "places",
+  "width": 1685,
+  "height": 1917,
+  "marks": true
+ },
+ {
+  "name": "owner-waving",
+  "group": "places",
+  "width": 1026,
+  "height": 1084,
+  "marks": false
+ },
+ {
+  "name": "house-left",
+  "group": "places",
+  "width": 76,
+  "height": 80,
+  "marks": false
+ },
+ {
+  "name": "house-right",
+  "group": "places",
+  "width": 82,
+  "height": 80,
+  "marks": false
+ },
+ {
+  "name": "house-tall",
+  "group": "places",
+  "width": 82,
+  "height": 119,
+  "marks": false
+ },
+ {
+  "name": "houses",
+  "group": "places",
+  "width": 221,
+  "height": 120,
+  "marks": false
+ },
+ {
+  "name": "house-left-lit",
+  "group": "places",
+  "width": 76,
+  "height": 80,
+  "marks": false
+ },
+ {
+  "name": "house-right-lit",
+  "group": "places",
+  "width": 82,
+  "height": 80,
+  "marks": false
+ },
+ {
+  "name": "house-tall-lit",
+  "group": "places",
+  "width": 82,
+  "height": 119,
+  "marks": false
+ },
+ {
+  "name": "houses-lit",
+  "group": "places",
+  "width": 221,
+  "height": 120,
+  "marks": false
+ },
+ {
+  "name": "couple",
+  "group": "people",
+  "width": 1509,
+  "height": 1862,
+  "marks": false
+ },
+ {
+  "name": "pointer",
+  "group": "people",
+  "width": 978,
+  "height": 1740,
+  "marks": false
+ },
+ {
+  "name": "filmer",
+  "group": "people",
+  "width": 1019,
+  "height": 1922,
+  "marks": false
+ },
+ {
+  "name": "filmer-marks",
+  "group": "people",
+  "width": 1019,
+  "height": 1922,
+  "marks": true
+ },
+ {
+  "name": "walker",
+  "group": "people",
+  "width": 1046,
+  "height": 1603,
+  "marks": false
+ },
+ {
+  "name": "runner",
+  "group": "people",
+  "width": 1410,
+  "height": 1756,
+  "marks": false
+ },
+ {
+  "name": "runner-lines",
+  "group": "people",
+  "width": 1410,
+  "height": 1756,
+  "marks": true
+ },
+ {
+  "name": "runner-marks",
+  "group": "people",
+  "width": 1410,
+  "height": 1756,
+  "marks": true
+ },
+ {
+  "name": "sipper",
+  "group": "people",
+  "width": 1158,
+  "height": 1660,
+  "marks": false
+ },
+ {
+  "name": "diners",
+  "group": "people",
+  "width": 1793,
+  "height": 1788,
+  "marks": false
+ },
+ {
+  "name": "diners-marks",
+  "group": "people",
+  "width": 1793,
+  "height": 1788,
+  "marks": true
+ },
+ {
+  "name": "creator",
+  "group": "people",
+  "width": 738,
+  "height": 1877,
+  "marks": false
+ },
+ {
+  "name": "creator-marks",
+  "group": "people",
+  "width": 738,
+  "height": 1877,
+  "marks": true
+ },
+ {
+  "name": "creator-table",
+  "group": "people",
+  "width": 898,
+  "height": 1147,
+  "marks": false
+ },
+ {
+  "name": "long-table",
+  "group": "people",
+  "width": 2140,
+  "height": 696,
+  "marks": false
+ },
+ {
+  "name": "long-table-marks",
+  "group": "people",
+  "width": 2140,
+  "height": 696,
+  "marks": true
+ },
+ {
+  "name": "dog",
+  "group": "people",
+  "width": 1330,
+  "height": 1304,
+  "marks": false
+ },
+ {
+  "name": "dog-marks",
+  "group": "people",
+  "width": 1330,
+  "height": 1304,
+  "marks": true
+ },
+ {
+  "name": "phone",
+  "group": "things",
+  "width": 157,
+  "height": 121,
+  "marks": false
+ },
+ {
+  "name": "hand-filming",
+  "group": "things",
+  "width": 1143,
+  "height": 1043,
+  "marks": false
+ },
+ {
+  "name": "open-sign",
+  "group": "things",
+  "width": 1283,
+  "height": 1002,
+  "marks": false
+ },
+ {
+  "name": "tripod",
+  "group": "things",
+  "width": 119,
+  "height": 153,
+  "marks": false
+ },
+ {
+  "name": "burger",
+  "group": "things",
+  "width": 474,
+  "height": 410,
+  "marks": false
+ },
+ {
+  "name": "taco",
+  "group": "things",
+  "width": 502,
+  "height": 421,
+  "marks": false
+ },
+ {
+  "name": "pizza",
+  "group": "things",
+  "width": 500,
+  "height": 413,
+  "marks": false
+ },
+ {
+  "name": "coffee",
+  "group": "things",
+  "width": 468,
+  "height": 452,
+  "marks": false
+ },
+ {
+  "name": "churros",
+  "group": "things",
+  "width": 794,
+  "height": 1024,
+  "marks": false
+ },
+ {
+  "name": "horchata",
+  "group": "things",
+  "width": 645,
+  "height": 1024,
+  "marks": false
+ },
+ {
+  "name": "lantern-1",
+  "group": "things",
+  "width": 1632,
+  "height": 1962,
+  "marks": false
+ },
+ {
+  "name": "lantern-2",
+  "group": "things",
+  "width": 1632,
+  "height": 1962,
+  "marks": false
+ },
+ {
+  "name": "lantern-3",
+  "group": "things",
+  "width": 1632,
+  "height": 1962,
+  "marks": false
+ },
+ {
+  "name": "lantern-4",
+  "group": "things",
+  "width": 1632,
+  "height": 1962,
+  "marks": false
+ },
+ {
+  "name": "steam-1",
+  "group": "things",
+  "width": 2140,
+  "height": 696,
+  "marks": false
+ },
+ {
+  "name": "steam-2",
+  "group": "things",
+  "width": 2140,
+  "height": 696,
+  "marks": false
+ },
+ {
+  "name": "flash",
+  "group": "things",
+  "width": 100,
+  "height": 100,
+  "marks": false
+ },
+ {
+  "name": "mission",
+  "group": "places",
+  "width": 355,
+  "height": 442,
+  "marks": false
+ },
+ {
+  "name": "craftsman-house",
+  "group": "places",
+  "width": 393,
+  "height": 400,
+  "marks": false
+ },
+ {
+  "name": "burger-stand",
+  "group": "places",
+  "width": 441,
+  "height": 388,
+  "marks": false
+ },
+ {
+  "name": "spanish-house",
+  "group": "places",
+  "width": 392,
+  "height": 415,
+  "marks": false
+ },
+ {
+  "name": "tower",
+  "group": "places",
+  "width": 310,
+  "height": 496,
+  "marks": false
+ },
+ {
+  "name": "bungalow",
+  "group": "places",
+  "width": 405,
+  "height": 322,
+  "marks": false
+ },
+ {
+  "name": "pier-shop",
+  "group": "places",
+  "width": 357,
+  "height": 299,
+  "marks": false
+ },
+ {
+  "name": "mission-bells",
+  "group": "places",
+  "width": 362,
+  "height": 300,
+  "marks": false
+ },
+ {
+  "name": "barn",
+  "group": "places",
+  "width": 416,
+  "height": 273,
+  "marks": false
+ },
+ {
+  "name": "church",
+  "group": "places",
+  "width": 332,
+  "height": 508,
+  "marks": false
+ },
+ {
+  "name": "corner-shops",
+  "group": "places",
+  "width": 383,
+  "height": 398,
+  "marks": false
+ },
+ {
+  "name": "lifeguard-tower",
+  "group": "places",
+  "width": 362,
+  "height": 252,
+  "marks": false
+ },
+ {
+  "name": "row-houses",
+  "group": "places",
+  "width": 392,
+  "height": 452,
+  "marks": false
+ },
+ {
+  "name": "cable-car",
+  "group": "places",
+  "width": 372,
+  "height": 378,
+  "marks": false
+ },
+ {
+  "name": "bridge",
+  "group": "places",
+  "width": 364,
+  "height": 482,
+  "marks": false
+ },
+ {
+  "name": "burger-patio",
+  "group": "places",
+  "width": 1966,
+  "height": 1869,
+  "marks": false
+ },
+ {
+  "name": "salad-patio",
+  "group": "places",
+  "width": 1925,
+  "height": 1818,
+  "marks": false
+ },
+ {
+  "name": "noodle-patio",
+  "group": "places",
+  "width": 1849,
+  "height": 1842,
+  "marks": false
+ },
+ {
+  "name": "sushi-patio",
+  "group": "places",
+  "width": 1856,
+  "height": 1787,
+  "marks": false
+ },
+ {
+  "name": "lamp",
+  "group": "places",
+  "width": 507,
+  "height": 1163,
+  "marks": false
+ },
+ {
+  "name": "lamp-marks",
+  "group": "places",
+  "width": 507,
+  "height": 1163,
+  "marks": true
+ },
+ {
+  "name": "tree",
+  "group": "places",
+  "width": 683,
+  "height": 1212,
+  "marks": false
+ },
+ {
+  "name": "creator-table-marks",
+  "group": "people",
+  "width": 898,
+  "height": 1147,
+  "marks": true
+ },
+ {
+  "name": "rider",
+  "group": "people",
+  "width": 1019,
+  "height": 1181,
+  "marks": false
+ },
+ {
+  "name": "rider-filming",
+  "group": "people",
+  "width": 1019,
+  "height": 1181,
+  "marks": false
+ },
+ {
+  "name": "rider-marks",
+  "group": "people",
+  "width": 1019,
+  "height": 1181,
+  "marks": true
+ },
+ {
+  "name": "chili",
+  "group": "things",
+  "width": 955,
+  "height": 1024,
+  "marks": false
+ },
+ {
+  "name": "elote",
+  "group": "things",
+  "width": 657,
+  "height": 1024,
+  "marks": false
+ },
+ {
+  "name": "guacamole",
+  "group": "things",
+  "width": 902,
+  "height": 1024,
+  "marks": false
+ },
+ {
+  "name": "cap",
+  "group": "things",
+  "width": 1024,
+  "height": 805,
+  "marks": false
+ },
+ {
+  "name": "gift-card",
+  "group": "things",
+  "width": 1024,
+  "height": 783,
+  "marks": false
+ },
+ {
+  "name": "trophy",
+  "group": "things",
+  "width": 1024,
+  "height": 862,
+  "marks": false
+ },
+ {
+  "name": "wheel-back",
+  "group": "things",
+  "width": 244,
+  "height": 244,
+  "marks": false
+ },
+ {
+  "name": "wheel-front",
+  "group": "things",
+  "width": 257,
+  "height": 257,
+  "marks": false
+ }
+]

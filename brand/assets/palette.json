@@ -1,0 +1,30 @@
+{
+  "$comment": "The asset templates name colors by role from the engine's two grounds (a dark one and a light one). TryNearby's default ground is cream with ink type, so the dark-ground roles map to the cream page and the light-ground roles to the ink block. Any other name is a token (--ds-color-<name>).",
+  "colors": {
+    "black": "cream",
+    "pure-black": "cream",
+    "white": "ink",
+    "dim": "ink-soft",
+    "mid": "ink-soft",
+    "muted": "ink-soft",
+    "plate": "orange",
+    "slat": "skeleton",
+    "paper-raised": "ink-raised",
+    "paper-inset": "ink-raised",
+    "ink-muted": "on-ink-solid",
+    "faint": "neutral-4",
+    "subtle": "neutral-5"
+  },
+  "logo": {
+    "white": "color",
+    "black": "color"
+  },
+  "shape": {
+    "$comment": "How buttons and cards are drawn on the 1080 canvas (multiplied by the canvas unit): the site's 2.5px ink outline, its 3px hard shadow (6 on cards) and the drawn corner, at 1.5x.",
+    "outline": "ink",
+    "outlineWidth": 4,
+    "shadow": 5,
+    "cardShadow": 8,
+    "radius": 16
+  }
+}

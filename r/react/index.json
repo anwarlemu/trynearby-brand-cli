@@ -1,0 +1,1949 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "trynearby-react",
+  "homepage": "https://trynearby-ds.agencidev.com",
+  "items": [
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Rows of questions that open to show their answers.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Accordion.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/AccordionItem.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useAccordion.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert dialog",
+      "description": "A dialog that asks someone to confirm or cancel before continuing.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/AlertDialog.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A message box for a note, a warning or an error, with an icon and an optional action.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Alert.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "ask-card",
+      "type": "registry:ui",
+      "title": "Ask card",
+      "description": "A contact card with a title, a short line and a small form.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json",
+        "https://trynearby-ds.agencidev.com/r/react/illustration.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/AskCard.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect ratio",
+      "description": "Keeps its content at a fixed shape, such as 1:1, 4:5 or 16:9.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/AspectRatio.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A round profile picture, or initials when there is no picture.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Avatar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A short label in a pill, in peach, lavender, white or ink.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Badge.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "A one-line call to action in a colored card, with an illustration and two buttons.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json",
+        "https://trynearby-ds.agencidev.com/r/react/illustration.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/Banner.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Shows where the current page sits, with links back to the pages above it.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Breadcrumb.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button group",
+      "description": "Related buttons joined into one block.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/ButtonGroup.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Buttons in five styles (primary, accent, lavender, secondary, ghost) and four sizes.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month view for picking a date or a range.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Calendar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A white card with a title, a description, content and actions.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "A row of slides with previous and next buttons.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chalk-rings",
+      "type": "registry:ui",
+      "title": "Chalk rings",
+      "description": "The dashed rings around the logo mark from the site's hero, with an optional click ripple.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/logo.json"
+      ],
+      "files": [
+        {
+          "path": "components/visuals/ChalkRings.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/rings.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Bar and line charts in the brand colors.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/BarChart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/LineChart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/chart.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A checkbox with a label and an optional hint.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Checkbox.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code block",
+      "description": "Code in tabs with a copy button.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/site/CodeBlock.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/site/Code.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/site/CopyButton.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/code.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "A section that opens and closes in place.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Collapsible.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A dropdown with a search box for picking one option.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Combobox.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A search box over a list of actions and pages, like a command palette.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Command.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/CommandDialog.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "comment-bubble",
+      "type": "registry:ui",
+      "title": "Comment bubble",
+      "description": "A social comment in a speech bubble, with a handle and likes.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/site/CommentBubble.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context menu",
+      "description": "A menu that opens on right-click.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/dropdown-menu.json",
+        "https://trynearby-ds.agencidev.com/r/react/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/ContextMenu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "creators-page",
+      "type": "registry:ui",
+      "title": "Creators page",
+      "description": "The creators page template.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json",
+        "https://trynearby-ds.agencidev.com/r/react/illustration.json",
+        "https://trynearby-ds.agencidev.com/r/react/qa-signs.json",
+        "https://trynearby-ds.agencidev.com/r/react/section-head.json",
+        "https://trynearby-ds.agencidev.com/r/react/site-footer.json",
+        "https://trynearby-ds.agencidev.com/r/react/site-header.json",
+        "https://trynearby-ds.agencidev.com/r/react/steps.json"
+      ],
+      "files": [
+        {
+          "path": "components/pages/CreatorsPage.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/pages/creators.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data table",
+      "description": "A table with filters, sorting and pages.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json",
+        "https://trynearby-ds.agencidev.com/r/react/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/DataTable.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "A date field that opens a calendar.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/calendar.json",
+        "https://trynearby-ds.agencidev.com/r/react/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/DatePicker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A modal window with a title, content and actions.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Dialog.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "direction",
+      "type": "registry:ui",
+      "title": "Direction",
+      "description": "Sets left-to-right or right-to-left text direction for its content.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Direction.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useDirection.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel that slides in from the edge of the screen.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json",
+        "https://trynearby-ds.agencidev.com/r/react/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Drawer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "hooks/useSheet.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown menu",
+      "description": "A button that opens a list of actions or options.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/DropdownMenu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/MenuItem.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/MenuLabel.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/MenuSeparator.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useMenu.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "What to show when a list has nothing in it yet.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Empty.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "feature-split",
+      "type": "registry:ui",
+      "title": "Feature split",
+      "description": "A heading, text and a list beside a picture.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/FeatureSplit.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "A form field: label, control, and help or error text.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Field.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "flip-counter",
+      "type": "registry:ui",
+      "title": "Flip counter",
+      "description": "A number that flips digit by digit when it changes.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/visuals/FlipCounter.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "Form layout with fields, an error message and actions.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Form.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useForm.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hero",
+      "type": "registry:ui",
+      "title": "Hero",
+      "description": "The home page's top section: headline, text, buttons and the logo rings.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json",
+        "https://trynearby-ds.agencidev.com/r/react/chalk-rings.json",
+        "https://trynearby-ds.agencidev.com/r/react/logo.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/Hero.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "home-page",
+      "type": "registry:ui",
+      "title": "Home page",
+      "description": "The home page template.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/ask-card.json",
+        "https://trynearby-ds.agencidev.com/r/react/banner.json",
+        "https://trynearby-ds.agencidev.com/r/react/feature-split.json",
+        "https://trynearby-ds.agencidev.com/r/react/hero.json",
+        "https://trynearby-ds.agencidev.com/r/react/offer.json",
+        "https://trynearby-ds.agencidev.com/r/react/phone-frame.json",
+        "https://trynearby-ds.agencidev.com/r/react/plan-card.json",
+        "https://trynearby-ds.agencidev.com/r/react/qa-signs.json",
+        "https://trynearby-ds.agencidev.com/r/react/quote.json",
+        "https://trynearby-ds.agencidev.com/r/react/section-head.json",
+        "https://trynearby-ds.agencidev.com/r/react/site-footer.json",
+        "https://trynearby-ds.agencidev.com/r/react/site-header.json",
+        "https://trynearby-ds.agencidev.com/r/react/stats.json",
+        "https://trynearby-ds.agencidev.com/r/react/steps.json",
+        "https://trynearby-ds.agencidev.com/r/react/story-cards.json"
+      ],
+      "files": [
+        {
+          "path": "components/pages/HomePage.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/pages/home.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "A card that appears when hovering over a link.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/HoverCard.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "illustration",
+      "type": "registry:ui",
+      "title": "Illustration",
+      "description": "The site's illustrations: places, people and objects.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/visuals/Illustration.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/art.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "A text field with an icon, prefix, unit or button inside it.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/InputGroup.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "A field for one-time codes, one box per character.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/InputOtp.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A text field.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "A list row with media, a title, a description and actions.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Item.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/ItemGroup.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Shows a keyboard key or shortcut.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Kbd.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/KbdGroup.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "A label for a form control.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Label.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "logo",
+      "type": "registry:ui",
+      "title": "Logo",
+      "description": "The logo, as the mark alone or with the name, in color, ink or cream.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/visuals/Logo.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/logos.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "A row of menus, like an app menu bar.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Menubar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/MenubarMenu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/MenubarItem.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/MenubarLabel.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/MenubarSeparator.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native Select",
+      "description": "The browser's own dropdown, styled to match the fields.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/NativeSelect.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "Top navigation with dropdown panels of links.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/NavigationMenu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/NavigationMenuItem.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/NavigationMenuLink.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "neighborhood",
+      "type": "registry:ui",
+      "title": "Neighborhood",
+      "description": "A row of illustrated houses whose windows light up one by one.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/illustration.json"
+      ],
+      "files": [
+        {
+          "path": "components/visuals/Neighborhood.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "offer",
+      "type": "registry:ui",
+      "title": "Offer",
+      "description": "An offer section: illustration, title, price and numbered steps.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json",
+        "https://trynearby-ds.agencidev.com/r/react/illustration.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/Offer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Previous, next and page number links.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Pagination.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "phone-frame",
+      "type": "registry:ui",
+      "title": "Phone frame",
+      "description": "A phone mockup that plays a video.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/skeleton.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/PhoneFrame.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "plan-card",
+      "type": "registry:ui",
+      "title": "Plan card",
+      "description": "A pricing card with a monthly or yearly switch.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json",
+        "https://trynearby-ds.agencidev.com/r/react/illustration.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/PlanCard.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A small panel that opens from a button.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Popover.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/PopoverPanel.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/usePopover.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "lib/transition.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "A progress bar.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Progress.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "qa-signs",
+      "type": "registry:ui",
+      "title": "Q&A signs",
+      "description": "Questions and answers styled as hanging signs.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/site/QaSigns.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "quote",
+      "type": "registry:ui",
+      "title": "Quote",
+      "description": "A large customer quote with the person's name, role and an illustration.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/illustration.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/Quote.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "A set of options where only one can be picked.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/RadioGroup.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Two panes with a draggable divider.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Resizable.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "A scrollable region with thin scrollbars.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/ScrollArea.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "section-head",
+      "type": "registry:ui",
+      "title": "Section head",
+      "description": "A section title with an intro line.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/site/SectionHead.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A dropdown for picking one option.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Select.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A dividing line, horizontal or vertical.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Separator.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A side panel that opens over the page.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Sheet.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "hooks/useSheet.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "App navigation down the side of the screen.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Sidebar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/SidebarLabel.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/SidebarLink.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "signup-page",
+      "type": "registry:ui",
+      "title": "Sign-up page",
+      "description": "The sign-up page template.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json",
+        "https://trynearby-ds.agencidev.com/r/react/illustration.json",
+        "https://trynearby-ds.agencidev.com/r/react/logo.json"
+      ],
+      "files": [
+        {
+          "path": "components/pages/SignupPage.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/pages/signup.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "site-footer",
+      "type": "registry:ui",
+      "title": "Site footer",
+      "description": "The site footer with links, social links and legal text.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/logo.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/SiteFooter.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "site-header",
+      "type": "registry:ui",
+      "title": "Site header",
+      "description": "The site header with the logo, menus, links and a button.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json",
+        "https://trynearby-ds.agencidev.com/r/react/logo.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/SiteHeader.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/pages/chrome.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Placeholder shapes shown while content loads.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Skeleton.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/image.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "A slider for picking a value in a range.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Slider.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sonner",
+      "type": "registry:ui",
+      "title": "Sonner",
+      "description": "Where toast notifications stack up.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/toast.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Sonner.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/sonner.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "A loading spinner.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Spinner.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "stats",
+      "type": "registry:ui",
+      "title": "Stats",
+      "description": "A row of numbers with labels.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/flip-counter.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/Stats.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "description": "How it works, as numbered steps with illustrations.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/illustration.json"
+      ],
+      "files": [
+        {
+          "path": "components/site/Steps.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "story-cards",
+      "type": "registry:ui",
+      "title": "Story cards",
+      "description": "Customer result cards with a photo, name, quote and numbers.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/site/StoryCards.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "An on/off switch.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Switch.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "A table for rows of data.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Table.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Tabs for switching between views.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Tabs.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A multi-line text field.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Textarea.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "A short notification that appears and goes away.",
+      "dependencies": [
+        "lucide-react@0.479.0"
+      ],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Toast.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "A set of buttons where one or more stay pressed.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/ToggleGroup.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays pressed when on.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Toggle.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "hooks/useControllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A short label that appears on hover, for icon buttons.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/react/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "typography",
+      "type": "registry:ui",
+      "title": "Typography",
+      "description": "The text styles: headings, body, labels and code.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/Text.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    }
+  ]
+}

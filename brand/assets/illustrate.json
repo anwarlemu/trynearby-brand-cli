@@ -1,0 +1,27 @@
+{
+ "$comment": "illustrate: the brand's own imagery as files. Styles, each with its source. brand/illustration.md holds the rules.",
+ "styles": {
+  "rings": {
+   "name": "Chalk rings",
+   "from": "The hero's ground ripples (components/Rings.tsx, lib/chalk.ts): broken chalk rings, each fainter than the last",
+   "description": "Orange chalk rings on the cream page, centered. A ground for announcements, behind the pin or a headline.",
+   "size": [1920, 1080],
+   "image": false
+  },
+  "rings-color": {
+   "name": "Rings on orange",
+   "from": "Rings.tsx onColor: cream rings, stronger far out",
+   "description": "Cream chalk rings on orange. A loud ground for a single line or the logo.",
+   "size": [1920, 1080],
+   "image": false
+  },
+  "street": {
+   "name": "Street",
+   "from": "The footer's street (components/sections/Footer.tsx): the brand's drawings standing on one line",
+   "description": "A row of the brand's drawings standing on the bottom edge of the cream page; --art names them, left to right.",
+   "size": [1920, 1080],
+   "image": false
+  }
+ },
+ "street": ["noodle-bar", "taco-truck", "creator", "cafe"]
+}

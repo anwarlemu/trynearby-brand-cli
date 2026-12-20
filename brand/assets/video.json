@@ -1,0 +1,60 @@
+{
+ "$comment": "Loops and stings drawn from the site: the chalk rings around the pin (registry/lib/rings.ts) with chalk waves running out from the center, two to a loop, each fading in and out so the last frame meets the first; and the sections' entrance. Motion follows the site and the animation rules: nothing else moves. Stings are not loops: logo-reveal runs one wave out while the lockup fades in; rise brings the tagline in line by line as .rise does (14px, 700ms, 60ms apart, the strong ease-out). --still writes the first frame alone for reduced motion.",
+ "fps": 30,
+ "seconds": 6,
+ "sizes": {
+  "square": [
+   1080,
+   1080
+  ],
+  "vertical": [
+   1080,
+   1920
+  ],
+  "landscape": [
+   1920,
+   1080
+  ]
+ },
+ "templates": [
+  {
+   "id": "rings-loop",
+   "name": "Chalk rings",
+   "from": "The hero's pin scene (components/Rings.tsx, ClickRipples.tsx)",
+   "description": "Chalk rings on cream with waves running out from the center, the lockup and the address.",
+   "signal": "band",
+   "logo": true,
+   "url": true
+  },
+  {
+   "id": "rings-still",
+   "name": "Still rings",
+   "from": "The hero's rings, held still",
+   "description": "The chalk rings alone, turned a little through the loop; a quiet ground behind the lockup.",
+   "signal": "field",
+   "logo": true,
+   "url": true
+  },
+  {
+   "id": "logo-reveal",
+   "name": "Lockup reveal",
+   "from": "The hero's pin scene and the lockup",
+   "description": "A sting: a chalk wave runs out while the lockup fades in at the middle.",
+   "signal": "band",
+   "logo": true,
+   "logoAt": "center",
+   "url": false,
+   "sting": "reveal"
+  },
+  {
+   "id": "rise",
+   "name": "Tagline rise",
+   "from": "The sections' entrance (styles/base.css .rise)",
+   "description": "A sting: the tagline rises in line by line on cream, as the site's sections do, under the lockup.",
+   "signal": "none",
+   "logo": true,
+   "url": true,
+   "sting": "rise"
+  }
+ ]
+}

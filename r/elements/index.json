@@ -1,0 +1,4360 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "trynearby-elements",
+  "homepage": "https://trynearby-ds.agencidev.com",
+  "items": [
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "accordion",
+      "type": "registry:item",
+      "title": "Accordion",
+      "description": "Rows of questions that open to show their answers.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/accordion.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/accordion.js"
+        },
+        {
+          "path": "elements/accordion.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/accordion.d.ts"
+        },
+        {
+          "path": "elements/accordion-item.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/accordion-item.js"
+        },
+        {
+          "path": "elements/accordion-item.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/accordion-item.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-accordion",
+        "tags": [
+          "tn-accordion",
+          "tn-accordion-item"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/accordion.js",
+          "elements/accordion-item.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "alert-dialog",
+      "type": "registry:item",
+      "title": "Alert dialog",
+      "description": "A dialog that asks someone to confirm or cancel before continuing.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/elements/button.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/alert-dialog.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/alert-dialog.js"
+        },
+        {
+          "path": "elements/alert-dialog.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/alert-dialog.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-alert-dialog",
+        "tags": [
+          "tn-alert-dialog"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/alert-dialog.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "alert",
+      "type": "registry:item",
+      "title": "Alert",
+      "description": "A message box for a note, a warning or an error, with an icon and an optional action.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/alert.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/alert.js"
+        },
+        {
+          "path": "elements/alert.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/alert.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-alert",
+        "tags": [
+          "tn-alert"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/alert.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "ask-card",
+      "type": "registry:item",
+      "title": "Ask card",
+      "description": "A contact card with a title, a short line and a small form.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/elements/button.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/ask-card.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/ask-card.js"
+        },
+        {
+          "path": "elements/ask-card.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/ask-card.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-ask-card",
+        "tags": [
+          "tn-ask-card"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/ask-card.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "aspect-ratio",
+      "type": "registry:item",
+      "title": "Aspect ratio",
+      "description": "Keeps its content at a fixed shape, such as 1:1, 4:5 or 16:9.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/aspect-ratio.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/aspect-ratio.js"
+        },
+        {
+          "path": "elements/aspect-ratio.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/aspect-ratio.d.ts"
+        },
+        {
+          "path": "elements/illustration.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/illustration.js"
+        },
+        {
+          "path": "elements/illustration.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/illustration.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-aspect-ratio",
+        "tags": [
+          "tn-aspect-ratio"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/aspect-ratio.js",
+          "elements/illustration.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "avatar",
+      "type": "registry:item",
+      "title": "Avatar",
+      "description": "A round profile picture, or initials when there is no picture.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/avatar.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/avatar.js"
+        },
+        {
+          "path": "elements/avatar.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/avatar.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-avatar",
+        "tags": [
+          "tn-avatar"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/avatar.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "badge",
+      "type": "registry:item",
+      "title": "Badge",
+      "description": "A short label in a pill, in peach, lavender, white or ink.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/badge.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/badge.js"
+        },
+        {
+          "path": "elements/badge.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/badge.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-badge",
+        "tags": [
+          "tn-badge"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/badge.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "banner",
+      "type": "registry:item",
+      "title": "Banner",
+      "description": "A one-line call to action in a colored card, with an illustration and two buttons.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/elements/button.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/banner.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/banner.js"
+        },
+        {
+          "path": "elements/banner.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/banner.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-banner",
+        "tags": [
+          "tn-banner"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/banner.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "breadcrumb",
+      "type": "registry:item",
+      "title": "Breadcrumb",
+      "description": "Shows where the current page sits, with links back to the pages above it.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/breadcrumb.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/breadcrumb.js"
+        },
+        {
+          "path": "elements/breadcrumb.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/breadcrumb.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-breadcrumb",
+        "tags": [
+          "tn-breadcrumb"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/breadcrumb.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "button-group",
+      "type": "registry:item",
+      "title": "Button group",
+      "description": "Related buttons joined into one block.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/button-group.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button-group.js"
+        },
+        {
+          "path": "elements/button-group.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button-group.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/input.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/input.js"
+        },
+        {
+          "path": "elements/input.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/input.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-button-group",
+        "tags": [
+          "tn-button-group"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/button-group.js",
+          "elements/button.js",
+          "elements/input.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "button",
+      "type": "registry:item",
+      "title": "Button",
+      "description": "Buttons in five styles (primary, accent, lavender, secondary, ghost) and four sizes.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-button",
+        "tags": [
+          "tn-button"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "calendar",
+      "type": "registry:item",
+      "title": "Calendar",
+      "description": "A month view for picking a date or a range.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/elements/button.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/calendar.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/calendar.js"
+        },
+        {
+          "path": "elements/calendar.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/calendar.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-calendar",
+        "tags": [
+          "tn-calendar"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/calendar.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "card",
+      "type": "registry:item",
+      "title": "Card",
+      "description": "A white card with a title, a description, content and actions.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/card.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/card.js"
+        },
+        {
+          "path": "elements/card.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/card.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-card",
+        "tags": [
+          "tn-card"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/card.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "carousel",
+      "type": "registry:item",
+      "title": "Carousel",
+      "description": "A row of slides with previous and next buttons.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/elements/button.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/carousel.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/carousel.js"
+        },
+        {
+          "path": "elements/carousel.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/carousel.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-carousel",
+        "tags": [
+          "tn-carousel"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/carousel.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chalk-rings",
+      "type": "registry:item",
+      "title": "Chalk rings",
+      "description": "The dashed rings around the logo mark from the site's hero, with an optional click ripple.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/elements/logo.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/chalk-rings.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/chalk-rings.js"
+        },
+        {
+          "path": "elements/chalk-rings.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/chalk-rings.d.ts"
+        },
+        {
+          "path": "elements/logo.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/logo.js"
+        },
+        {
+          "path": "elements/logo.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/logo.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-chalk-rings",
+        "tags": [
+          "tn-chalk-rings"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/chalk-rings.js",
+          "elements/logo.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chart",
+      "type": "registry:item",
+      "title": "Chart",
+      "description": "Bar and line charts in the brand colors.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/bar-chart.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/bar-chart.js"
+        },
+        {
+          "path": "elements/bar-chart.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/bar-chart.d.ts"
+        },
+        {
+          "path": "elements/line-chart.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/line-chart.js"
+        },
+        {
+          "path": "elements/line-chart.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/line-chart.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-bar-chart",
+        "tags": [
+          "tn-bar-chart",
+          "tn-line-chart"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/bar-chart.js",
+          "elements/line-chart.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "checkbox",
+      "type": "registry:item",
+      "title": "Checkbox",
+      "description": "A checkbox with a label and an optional hint.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/checkbox.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/checkbox.js"
+        },
+        {
+          "path": "elements/checkbox.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/checkbox.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-checkbox",
+        "tags": [
+          "tn-checkbox"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/checkbox.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "code-block",
+      "type": "registry:item",
+      "title": "Code block",
+      "description": "Code in tabs with a copy button.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/code-block.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/code-block.js"
+        },
+        {
+          "path": "elements/code-block.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/code-block.d.ts"
+        },
+        {
+          "path": "elements/code.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/code.js"
+        },
+        {
+          "path": "elements/code.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/code.d.ts"
+        },
+        {
+          "path": "elements/copy-button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/copy-button.js"
+        },
+        {
+          "path": "elements/copy-button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/copy-button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-code-block",
+        "tags": [
+          "tn-code-block",
+          "tn-code",
+          "tn-copy-button"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/code-block.js",
+          "elements/code.js",
+          "elements/copy-button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "collapsible",
+      "type": "registry:item",
+      "title": "Collapsible",
+      "description": "A section that opens and closes in place.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/collapsible.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/collapsible.js"
+        },
+        {
+          "path": "elements/collapsible.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/collapsible.d.ts"
+        },
+        {
+          "path": "elements/checkbox.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/checkbox.js"
+        },
+        {
+          "path": "elements/checkbox.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/checkbox.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-collapsible",
+        "tags": [
+          "tn-collapsible"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/collapsible.js",
+          "elements/checkbox.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "combobox",
+      "type": "registry:item",
+      "title": "Combobox",
+      "description": "A dropdown with a search box for picking one option.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/combobox.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/combobox.js"
+        },
+        {
+          "path": "elements/combobox.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/combobox.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-combobox",
+        "tags": [
+          "tn-combobox"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/combobox.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "command",
+      "type": "registry:item",
+      "title": "Command",
+      "description": "A search box over a list of actions and pages, like a command palette.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/command.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/command.js"
+        },
+        {
+          "path": "elements/command.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/command.d.ts"
+        },
+        {
+          "path": "elements/command-dialog.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/command-dialog.js"
+        },
+        {
+          "path": "elements/command-dialog.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/command-dialog.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-command",
+        "tags": [
+          "tn-command",
+          "tn-command-dialog"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/command.js",
+          "elements/command-dialog.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "comment-bubble",
+      "type": "registry:item",
+      "title": "Comment bubble",
+      "description": "A social comment in a speech bubble, with a handle and likes.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/comment-bubble.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/comment-bubble.js"
+        },
+        {
+          "path": "elements/comment-bubble.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/comment-bubble.d.ts"
+        },
+        {
+          "path": "elements/illustration.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/illustration.js"
+        },
+        {
+          "path": "elements/illustration.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/illustration.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-comment-bubble",
+        "tags": [
+          "tn-comment-bubble"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/comment-bubble.js",
+          "elements/illustration.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "context-menu",
+      "type": "registry:item",
+      "title": "Context menu",
+      "description": "A menu that opens on right-click.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/context-menu.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/context-menu.js"
+        },
+        {
+          "path": "elements/context-menu.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/context-menu.d.ts"
+        },
+        {
+          "path": "elements/menu-label.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menu-label.js"
+        },
+        {
+          "path": "elements/menu-label.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menu-label.d.ts"
+        },
+        {
+          "path": "elements/menu-item.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menu-item.js"
+        },
+        {
+          "path": "elements/menu-item.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menu-item.d.ts"
+        },
+        {
+          "path": "elements/menu-separator.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menu-separator.js"
+        },
+        {
+          "path": "elements/menu-separator.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menu-separator.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-context-menu",
+        "tags": [
+          "tn-context-menu"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/context-menu.js",
+          "elements/menu-label.js",
+          "elements/menu-item.js",
+          "elements/menu-separator.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "creators-page",
+      "type": "registry:item",
+      "title": "Creators page",
+      "description": "The creators page template.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/elements/button.json",
+        "https://trynearby-ds.agencidev.com/r/elements/logo.json",
+        "https://trynearby-ds.agencidev.com/r/elements/qa-signs.json",
+        "https://trynearby-ds.agencidev.com/r/elements/section-head.json",
+        "https://trynearby-ds.agencidev.com/r/elements/site-footer.json",
+        "https://trynearby-ds.agencidev.com/r/elements/site-header.json",
+        "https://trynearby-ds.agencidev.com/r/elements/steps.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/creators-page.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/creators-page.js"
+        },
+        {
+          "path": "elements/creators-page.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/creators-page.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/site-header.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/site-header.js"
+        },
+        {
+          "path": "elements/site-header.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/site-header.d.ts"
+        },
+        {
+          "path": "elements/site-footer.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/site-footer.js"
+        },
+        {
+          "path": "elements/site-footer.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/site-footer.d.ts"
+        },
+        {
+          "path": "elements/section-head.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/section-head.js"
+        },
+        {
+          "path": "elements/section-head.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/section-head.d.ts"
+        },
+        {
+          "path": "elements/steps.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/steps.js"
+        },
+        {
+          "path": "elements/steps.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/steps.d.ts"
+        },
+        {
+          "path": "elements/qa-signs.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/qa-signs.js"
+        },
+        {
+          "path": "elements/qa-signs.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/qa-signs.d.ts"
+        },
+        {
+          "path": "elements/logo.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/logo.js"
+        },
+        {
+          "path": "elements/logo.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/logo.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-creators-page",
+        "tags": [
+          "tn-creators-page"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/creators-page.js",
+          "elements/button.js",
+          "elements/site-header.js",
+          "elements/site-footer.js",
+          "elements/section-head.js",
+          "elements/steps.js",
+          "elements/qa-signs.js",
+          "elements/logo.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "data-table",
+      "type": "registry:item",
+      "title": "Data table",
+      "description": "A table with filters, sorting and pages.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/elements/button.json",
+        "https://trynearby-ds.agencidev.com/r/elements/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/data-table.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/data-table.js"
+        },
+        {
+          "path": "elements/data-table.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/data-table.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/dropdown-menu.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/dropdown-menu.js"
+        },
+        {
+          "path": "elements/dropdown-menu.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/dropdown-menu.d.ts"
+        },
+        {
+          "path": "elements/menu-item.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menu-item.js"
+        },
+        {
+          "path": "elements/menu-item.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menu-item.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-data-table",
+        "tags": [
+          "tn-data-table"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/data-table.js",
+          "elements/button.js",
+          "elements/dropdown-menu.js",
+          "elements/menu-item.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "date-picker",
+      "type": "registry:item",
+      "title": "Date picker",
+      "description": "A date field that opens a calendar.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/elements/button.json",
+        "https://trynearby-ds.agencidev.com/r/elements/calendar.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/date-picker.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/date-picker.js"
+        },
+        {
+          "path": "elements/date-picker.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/date-picker.d.ts"
+        },
+        {
+          "path": "elements/calendar.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/calendar.js"
+        },
+        {
+          "path": "elements/calendar.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/calendar.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-date-picker",
+        "tags": [
+          "tn-date-picker"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/date-picker.js",
+          "elements/calendar.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "dialog",
+      "type": "registry:item",
+      "title": "Dialog",
+      "description": "A modal window with a title, content and actions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/elements/button.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/dialog.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/dialog.js"
+        },
+        {
+          "path": "elements/dialog.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/dialog.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/input.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/input.js"
+        },
+        {
+          "path": "elements/input.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/input.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-dialog",
+        "tags": [
+          "tn-dialog"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/dialog.js",
+          "elements/button.js",
+          "elements/input.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "direction",
+      "type": "registry:item",
+      "title": "Direction",
+      "description": "Sets left-to-right or right-to-left text direction for its content.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/direction.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/direction.js"
+        },
+        {
+          "path": "elements/direction.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/direction.d.ts"
+        },
+        {
+          "path": "elements/breadcrumb.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/breadcrumb.js"
+        },
+        {
+          "path": "elements/breadcrumb.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/breadcrumb.d.ts"
+        },
+        {
+          "path": "elements/badge.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/badge.js"
+        },
+        {
+          "path": "elements/badge.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/badge.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-direction",
+        "tags": [
+          "tn-direction"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/direction.js",
+          "elements/breadcrumb.js",
+          "elements/badge.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "drawer",
+      "type": "registry:item",
+      "title": "Drawer",
+      "description": "A panel that slides in from the edge of the screen.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/elements/button.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/drawer.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/drawer.js"
+        },
+        {
+          "path": "elements/drawer.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/drawer.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-drawer",
+        "tags": [
+          "tn-drawer"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/drawer.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "dropdown-menu",
+      "type": "registry:item",
+      "title": "Dropdown menu",
+      "description": "A button that opens a list of actions or options.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/dropdown-menu.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/dropdown-menu.js"
+        },
+        {
+          "path": "elements/dropdown-menu.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/dropdown-menu.d.ts"
+        },
+        {
+          "path": "elements/menu-item.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menu-item.js"
+        },
+        {
+          "path": "elements/menu-item.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menu-item.d.ts"
+        },
+        {
+          "path": "elements/menu-label.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menu-label.js"
+        },
+        {
+          "path": "elements/menu-label.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menu-label.d.ts"
+        },
+        {
+          "path": "elements/menu-separator.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menu-separator.js"
+        },
+        {
+          "path": "elements/menu-separator.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menu-separator.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-dropdown-menu",
+        "tags": [
+          "tn-dropdown-menu",
+          "tn-menu-item",
+          "tn-menu-label",
+          "tn-menu-separator"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/dropdown-menu.js",
+          "elements/menu-item.js",
+          "elements/menu-label.js",
+          "elements/menu-separator.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "empty",
+      "type": "registry:item",
+      "title": "Empty",
+      "description": "What to show when a list has nothing in it yet.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/empty.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/empty.js"
+        },
+        {
+          "path": "elements/empty.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/empty.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-empty",
+        "tags": [
+          "tn-empty"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/empty.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "feature-split",
+      "type": "registry:item",
+      "title": "Feature split",
+      "description": "A heading, text and a list beside a picture.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/elements/button.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/feature-split.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/feature-split.js"
+        },
+        {
+          "path": "elements/feature-split.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/feature-split.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/phone-frame.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/phone-frame.js"
+        },
+        {
+          "path": "elements/phone-frame.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/phone-frame.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-feature-split",
+        "tags": [
+          "tn-feature-split"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/feature-split.js",
+          "elements/button.js",
+          "elements/phone-frame.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "field",
+      "type": "registry:item",
+      "title": "Field",
+      "description": "A form field: label, control, and help or error text.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/field.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/field.js"
+        },
+        {
+          "path": "elements/field.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/field.d.ts"
+        },
+        {
+          "path": "elements/input.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/input.js"
+        },
+        {
+          "path": "elements/input.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/input.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-field",
+        "tags": [
+          "tn-field"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/field.js",
+          "elements/input.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "flip-counter",
+      "type": "registry:item",
+      "title": "Flip counter",
+      "description": "A number that flips digit by digit when it changes.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/flip-counter.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/flip-counter.js"
+        },
+        {
+          "path": "elements/flip-counter.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/flip-counter.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-flip-counter",
+        "tags": [
+          "tn-flip-counter"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/flip-counter.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "form",
+      "type": "registry:item",
+      "title": "Form",
+      "description": "Form layout with fields, an error message and actions.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/form.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/form.js"
+        },
+        {
+          "path": "elements/form.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/form.d.ts"
+        },
+        {
+          "path": "elements/field.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/field.js"
+        },
+        {
+          "path": "elements/field.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/field.d.ts"
+        },
+        {
+          "path": "elements/input.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/input.js"
+        },
+        {
+          "path": "elements/input.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/input.d.ts"
+        },
+        {
+          "path": "elements/native-select.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/native-select.js"
+        },
+        {
+          "path": "elements/native-select.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/native-select.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-form",
+        "tags": [
+          "tn-form"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/form.js",
+          "elements/field.js",
+          "elements/input.js",
+          "elements/native-select.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hero",
+      "type": "registry:item",
+      "title": "Hero",
+      "description": "The home page's top section: headline, text, buttons and the logo rings.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/elements/button.json",
+        "https://trynearby-ds.agencidev.com/r/elements/chalk-rings.json",
+        "https://trynearby-ds.agencidev.com/r/elements/logo.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/hero.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/hero.js"
+        },
+        {
+          "path": "elements/hero.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/hero.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/chalk-rings.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/chalk-rings.js"
+        },
+        {
+          "path": "elements/chalk-rings.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/chalk-rings.d.ts"
+        },
+        {
+          "path": "elements/logo.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/logo.js"
+        },
+        {
+          "path": "elements/logo.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/logo.d.ts"
+        },
+        {
+          "path": "elements/stats.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/stats.js"
+        },
+        {
+          "path": "elements/stats.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/stats.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-hero",
+        "tags": [
+          "tn-hero"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/hero.js",
+          "elements/button.js",
+          "elements/chalk-rings.js",
+          "elements/logo.js",
+          "elements/stats.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "home-page",
+      "type": "registry:item",
+      "title": "Home page",
+      "description": "The home page template.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/elements/ask-card.json",
+        "https://trynearby-ds.agencidev.com/r/elements/banner.json",
+        "https://trynearby-ds.agencidev.com/r/elements/button.json",
+        "https://trynearby-ds.agencidev.com/r/elements/chalk-rings.json",
+        "https://trynearby-ds.agencidev.com/r/elements/feature-split.json",
+        "https://trynearby-ds.agencidev.com/r/elements/flip-counter.json",
+        "https://trynearby-ds.agencidev.com/r/elements/hero.json",
+        "https://trynearby-ds.agencidev.com/r/elements/logo.json",
+        "https://trynearby-ds.agencidev.com/r/elements/offer.json",
+        "https://trynearby-ds.agencidev.com/r/elements/phone-frame.json",
+        "https://trynearby-ds.agencidev.com/r/elements/plan-card.json",
+        "https://trynearby-ds.agencidev.com/r/elements/qa-signs.json",
+        "https://trynearby-ds.agencidev.com/r/elements/quote.json",
+        "https://trynearby-ds.agencidev.com/r/elements/section-head.json",
+        "https://trynearby-ds.agencidev.com/r/elements/site-footer.json",
+        "https://trynearby-ds.agencidev.com/r/elements/site-header.json",
+        "https://trynearby-ds.agencidev.com/r/elements/stats.json",
+        "https://trynearby-ds.agencidev.com/r/elements/steps.json",
+        "https://trynearby-ds.agencidev.com/r/elements/story-cards.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/home-page.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/home-page.js"
+        },
+        {
+          "path": "elements/home-page.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/home-page.d.ts"
+        },
+        {
+          "path": "elements/site-header.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/site-header.js"
+        },
+        {
+          "path": "elements/site-header.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/site-header.d.ts"
+        },
+        {
+          "path": "elements/site-footer.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/site-footer.js"
+        },
+        {
+          "path": "elements/site-footer.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/site-footer.d.ts"
+        },
+        {
+          "path": "elements/hero.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/hero.js"
+        },
+        {
+          "path": "elements/hero.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/hero.d.ts"
+        },
+        {
+          "path": "elements/stats.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/stats.js"
+        },
+        {
+          "path": "elements/stats.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/stats.d.ts"
+        },
+        {
+          "path": "elements/quote.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/quote.js"
+        },
+        {
+          "path": "elements/quote.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/quote.d.ts"
+        },
+        {
+          "path": "elements/section-head.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/section-head.js"
+        },
+        {
+          "path": "elements/section-head.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/section-head.d.ts"
+        },
+        {
+          "path": "elements/steps.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/steps.js"
+        },
+        {
+          "path": "elements/steps.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/steps.d.ts"
+        },
+        {
+          "path": "elements/feature-split.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/feature-split.js"
+        },
+        {
+          "path": "elements/feature-split.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/feature-split.d.ts"
+        },
+        {
+          "path": "elements/phone-frame.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/phone-frame.js"
+        },
+        {
+          "path": "elements/phone-frame.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/phone-frame.d.ts"
+        },
+        {
+          "path": "elements/offer.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/offer.js"
+        },
+        {
+          "path": "elements/offer.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/offer.d.ts"
+        },
+        {
+          "path": "elements/story-cards.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/story-cards.js"
+        },
+        {
+          "path": "elements/story-cards.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/story-cards.d.ts"
+        },
+        {
+          "path": "elements/plan-card.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/plan-card.js"
+        },
+        {
+          "path": "elements/plan-card.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/plan-card.d.ts"
+        },
+        {
+          "path": "elements/qa-signs.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/qa-signs.js"
+        },
+        {
+          "path": "elements/qa-signs.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/qa-signs.d.ts"
+        },
+        {
+          "path": "elements/ask-card.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/ask-card.js"
+        },
+        {
+          "path": "elements/ask-card.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/ask-card.d.ts"
+        },
+        {
+          "path": "elements/banner.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/banner.js"
+        },
+        {
+          "path": "elements/banner.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/banner.d.ts"
+        },
+        {
+          "path": "elements/logo.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/logo.js"
+        },
+        {
+          "path": "elements/logo.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/logo.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/chalk-rings.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/chalk-rings.js"
+        },
+        {
+          "path": "elements/chalk-rings.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/chalk-rings.d.ts"
+        },
+        {
+          "path": "elements/flip-counter.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/flip-counter.js"
+        },
+        {
+          "path": "elements/flip-counter.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/flip-counter.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-home-page",
+        "tags": [
+          "tn-home-page"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/home-page.js",
+          "elements/site-header.js",
+          "elements/site-footer.js",
+          "elements/hero.js",
+          "elements/stats.js",
+          "elements/quote.js",
+          "elements/section-head.js",
+          "elements/steps.js",
+          "elements/feature-split.js",
+          "elements/phone-frame.js",
+          "elements/offer.js",
+          "elements/story-cards.js",
+          "elements/plan-card.js",
+          "elements/qa-signs.js",
+          "elements/ask-card.js",
+          "elements/banner.js",
+          "elements/logo.js",
+          "elements/button.js",
+          "elements/chalk-rings.js",
+          "elements/flip-counter.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hover-card",
+      "type": "registry:item",
+      "title": "Hover Card",
+      "description": "A card that appears when hovering over a link.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/hover-card.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/hover-card.js"
+        },
+        {
+          "path": "elements/hover-card.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/hover-card.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-hover-card",
+        "tags": [
+          "tn-hover-card"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/hover-card.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "illustration",
+      "type": "registry:item",
+      "title": "Illustration",
+      "description": "The site's illustrations: places, people and objects.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/illustration.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/illustration.js"
+        },
+        {
+          "path": "elements/illustration.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/illustration.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-illustration",
+        "tags": [
+          "tn-illustration"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/illustration.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "input-group",
+      "type": "registry:item",
+      "title": "Input Group",
+      "description": "A text field with an icon, prefix, unit or button inside it.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/input-group.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/input-group.js"
+        },
+        {
+          "path": "elements/input-group.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/input-group.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-input-group",
+        "tags": [
+          "tn-input-group"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/input-group.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "input-otp",
+      "type": "registry:item",
+      "title": "Input OTP",
+      "description": "A field for one-time codes, one box per character.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/input-otp.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/input-otp.js"
+        },
+        {
+          "path": "elements/input-otp.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/input-otp.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-input-otp",
+        "tags": [
+          "tn-input-otp"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/input-otp.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "input",
+      "type": "registry:item",
+      "title": "Input",
+      "description": "A text field.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/input.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/input.js"
+        },
+        {
+          "path": "elements/input.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/input.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-input",
+        "tags": [
+          "tn-input"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/input.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "item",
+      "type": "registry:item",
+      "title": "Item",
+      "description": "A list row with media, a title, a description and actions.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/item.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/item.js"
+        },
+        {
+          "path": "elements/item.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/item.d.ts"
+        },
+        {
+          "path": "elements/item-group.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/item-group.js"
+        },
+        {
+          "path": "elements/item-group.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/item-group.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-item",
+        "tags": [
+          "tn-item",
+          "tn-item-group"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/item.js",
+          "elements/item-group.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "kbd",
+      "type": "registry:item",
+      "title": "Kbd",
+      "description": "Shows a keyboard key or shortcut.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/kbd.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/kbd.js"
+        },
+        {
+          "path": "elements/kbd.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/kbd.d.ts"
+        },
+        {
+          "path": "elements/kbd-group.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/kbd-group.js"
+        },
+        {
+          "path": "elements/kbd-group.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/kbd-group.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-kbd",
+        "tags": [
+          "tn-kbd",
+          "tn-kbd-group"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/kbd.js",
+          "elements/kbd-group.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "label",
+      "type": "registry:item",
+      "title": "Label",
+      "description": "A label for a form control.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/label.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/label.js"
+        },
+        {
+          "path": "elements/label.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/label.d.ts"
+        },
+        {
+          "path": "elements/input.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/input.js"
+        },
+        {
+          "path": "elements/input.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/input.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-label",
+        "tags": [
+          "tn-label"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/label.js",
+          "elements/input.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "logo",
+      "type": "registry:item",
+      "title": "Logo",
+      "description": "The logo, as the mark alone or with the name, in color, ink or cream.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/logo.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/logo.js"
+        },
+        {
+          "path": "elements/logo.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/logo.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-logo",
+        "tags": [
+          "tn-logo"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/logo.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "menubar",
+      "type": "registry:item",
+      "title": "Menubar",
+      "description": "A row of menus, like an app menu bar.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/menubar.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menubar.js"
+        },
+        {
+          "path": "elements/menubar.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menubar.d.ts"
+        },
+        {
+          "path": "elements/menubar-menu.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menubar-menu.js"
+        },
+        {
+          "path": "elements/menubar-menu.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menubar-menu.d.ts"
+        },
+        {
+          "path": "elements/menubar-item.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menubar-item.js"
+        },
+        {
+          "path": "elements/menubar-item.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menubar-item.d.ts"
+        },
+        {
+          "path": "elements/menubar-label.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menubar-label.js"
+        },
+        {
+          "path": "elements/menubar-label.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menubar-label.d.ts"
+        },
+        {
+          "path": "elements/menubar-separator.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menubar-separator.js"
+        },
+        {
+          "path": "elements/menubar-separator.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/menubar-separator.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-menubar",
+        "tags": [
+          "tn-menubar",
+          "tn-menubar-menu",
+          "tn-menubar-item",
+          "tn-menubar-label",
+          "tn-menubar-separator"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/menubar.js",
+          "elements/menubar-menu.js",
+          "elements/menubar-item.js",
+          "elements/menubar-label.js",
+          "elements/menubar-separator.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "native-select",
+      "type": "registry:item",
+      "title": "Native Select",
+      "description": "The browser's own dropdown, styled to match the fields.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/native-select.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/native-select.js"
+        },
+        {
+          "path": "elements/native-select.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/native-select.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-native-select",
+        "tags": [
+          "tn-native-select"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/native-select.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "navigation-menu",
+      "type": "registry:item",
+      "title": "Navigation Menu",
+      "description": "Top navigation with dropdown panels of links.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/navigation-menu.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/navigation-menu.js"
+        },
+        {
+          "path": "elements/navigation-menu.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/navigation-menu.d.ts"
+        },
+        {
+          "path": "elements/navigation-menu-item.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/navigation-menu-item.js"
+        },
+        {
+          "path": "elements/navigation-menu-item.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/navigation-menu-item.d.ts"
+        },
+        {
+          "path": "elements/navigation-menu-link.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/navigation-menu-link.js"
+        },
+        {
+          "path": "elements/navigation-menu-link.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/navigation-menu-link.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-navigation-menu",
+        "tags": [
+          "tn-navigation-menu",
+          "tn-navigation-menu-item",
+          "tn-navigation-menu-link"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/navigation-menu.js",
+          "elements/navigation-menu-item.js",
+          "elements/navigation-menu-link.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "neighborhood",
+      "type": "registry:item",
+      "title": "Neighborhood",
+      "description": "A row of illustrated houses whose windows light up one by one.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/neighborhood.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/neighborhood.js"
+        },
+        {
+          "path": "elements/neighborhood.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/neighborhood.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-neighborhood",
+        "tags": [
+          "tn-neighborhood"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/neighborhood.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "offer",
+      "type": "registry:item",
+      "title": "Offer",
+      "description": "An offer section: illustration, title, price and numbered steps.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/elements/button.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/offer.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/offer.js"
+        },
+        {
+          "path": "elements/offer.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/offer.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-offer",
+        "tags": [
+          "tn-offer"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/offer.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pagination",
+      "type": "registry:item",
+      "title": "Pagination",
+      "description": "Previous, next and page number links.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/pagination.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/pagination.js"
+        },
+        {
+          "path": "elements/pagination.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/pagination.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-pagination",
+        "tags": [
+          "tn-pagination"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/pagination.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "phone-frame",
+      "type": "registry:item",
+      "title": "Phone frame",
+      "description": "A phone mockup that plays a video.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/phone-frame.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/phone-frame.js"
+        },
+        {
+          "path": "elements/phone-frame.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/phone-frame.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-phone-frame",
+        "tags": [
+          "tn-phone-frame"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/phone-frame.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "plan-card",
+      "type": "registry:item",
+      "title": "Plan card",
+      "description": "A pricing card with a monthly or yearly switch.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/elements/button.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/plan-card.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/plan-card.js"
+        },
+        {
+          "path": "elements/plan-card.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/plan-card.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-plan-card",
+        "tags": [
+          "tn-plan-card"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/plan-card.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "popover",
+      "type": "registry:item",
+      "title": "Popover",
+      "description": "A small panel that opens from a button.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/popover.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/popover.js"
+        },
+        {
+          "path": "elements/popover.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/popover.d.ts"
+        },
+        {
+          "path": "elements/popover-panel.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/popover-panel.js"
+        },
+        {
+          "path": "elements/popover-panel.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/popover-panel.d.ts"
+        },
+        {
+          "path": "elements/input.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/input.js"
+        },
+        {
+          "path": "elements/input.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/input.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-popover",
+        "tags": [
+          "tn-popover",
+          "tn-popover-panel"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/popover.js",
+          "elements/popover-panel.js",
+          "elements/input.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "progress",
+      "type": "registry:item",
+      "title": "Progress",
+      "description": "A progress bar.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/progress.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/progress.js"
+        },
+        {
+          "path": "elements/progress.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/progress.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-progress",
+        "tags": [
+          "tn-progress"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/progress.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "qa-signs",
+      "type": "registry:item",
+      "title": "Q&A signs",
+      "description": "Questions and answers styled as hanging signs.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/qa-signs.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/qa-signs.js"
+        },
+        {
+          "path": "elements/qa-signs.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/qa-signs.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-qa-signs",
+        "tags": [
+          "tn-qa-signs"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/qa-signs.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "quote",
+      "type": "registry:item",
+      "title": "Quote",
+      "description": "A large customer quote with the person's name, role and an illustration.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/quote.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/quote.js"
+        },
+        {
+          "path": "elements/quote.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/quote.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-quote",
+        "tags": [
+          "tn-quote"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/quote.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "radio-group",
+      "type": "registry:item",
+      "title": "Radio Group",
+      "description": "A set of options where only one can be picked.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/radio-group.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/radio-group.js"
+        },
+        {
+          "path": "elements/radio-group.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/radio-group.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-radio-group",
+        "tags": [
+          "tn-radio-group"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/radio-group.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "resizable",
+      "type": "registry:item",
+      "title": "Resizable",
+      "description": "Two panes with a draggable divider.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/resizable.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/resizable.js"
+        },
+        {
+          "path": "elements/resizable.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/resizable.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-resizable",
+        "tags": [
+          "tn-resizable"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/resizable.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "scroll-area",
+      "type": "registry:item",
+      "title": "Scroll Area",
+      "description": "A scrollable region with thin scrollbars.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/scroll-area.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/scroll-area.js"
+        },
+        {
+          "path": "elements/scroll-area.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/scroll-area.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-scroll-area",
+        "tags": [
+          "tn-scroll-area"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/scroll-area.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "section-head",
+      "type": "registry:item",
+      "title": "Section head",
+      "description": "A section title with an intro line.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/section-head.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/section-head.js"
+        },
+        {
+          "path": "elements/section-head.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/section-head.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-section-head",
+        "tags": [
+          "tn-section-head"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/section-head.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "select",
+      "type": "registry:item",
+      "title": "Select",
+      "description": "A dropdown for picking one option.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/select.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/select.js"
+        },
+        {
+          "path": "elements/select.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/select.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-select",
+        "tags": [
+          "tn-select"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/select.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "separator",
+      "type": "registry:item",
+      "title": "Separator",
+      "description": "A dividing line, horizontal or vertical.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/separator.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/separator.js"
+        },
+        {
+          "path": "elements/separator.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/separator.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-separator",
+        "tags": [
+          "tn-separator"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/separator.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sheet",
+      "type": "registry:item",
+      "title": "Sheet",
+      "description": "A side panel that opens over the page.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/sheet.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/sheet.js"
+        },
+        {
+          "path": "elements/sheet.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/sheet.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/input.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/input.js"
+        },
+        {
+          "path": "elements/input.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/input.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-sheet",
+        "tags": [
+          "tn-sheet"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/sheet.js",
+          "elements/button.js",
+          "elements/input.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sidebar",
+      "type": "registry:item",
+      "title": "Sidebar",
+      "description": "App navigation down the side of the screen.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/sidebar.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/sidebar.js"
+        },
+        {
+          "path": "elements/sidebar.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/sidebar.d.ts"
+        },
+        {
+          "path": "elements/sidebar-label.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/sidebar-label.js"
+        },
+        {
+          "path": "elements/sidebar-label.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/sidebar-label.d.ts"
+        },
+        {
+          "path": "elements/sidebar-link.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/sidebar-link.js"
+        },
+        {
+          "path": "elements/sidebar-link.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/sidebar-link.d.ts"
+        },
+        {
+          "path": "elements/logo.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/logo.js"
+        },
+        {
+          "path": "elements/logo.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/logo.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-sidebar",
+        "tags": [
+          "tn-sidebar",
+          "tn-sidebar-label",
+          "tn-sidebar-link"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/sidebar.js",
+          "elements/sidebar-label.js",
+          "elements/sidebar-link.js",
+          "elements/logo.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "signup-page",
+      "type": "registry:item",
+      "title": "Sign-up page",
+      "description": "The sign-up page template.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/elements/button.json",
+        "https://trynearby-ds.agencidev.com/r/elements/logo.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/signup-page.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/signup-page.js"
+        },
+        {
+          "path": "elements/signup-page.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/signup-page.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/logo.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/logo.js"
+        },
+        {
+          "path": "elements/logo.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/logo.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-signup-page",
+        "tags": [
+          "tn-signup-page"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/signup-page.js",
+          "elements/button.js",
+          "elements/logo.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "site-footer",
+      "type": "registry:item",
+      "title": "Site footer",
+      "description": "The site footer with links, social links and legal text.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/elements/logo.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/site-footer.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/site-footer.js"
+        },
+        {
+          "path": "elements/site-footer.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/site-footer.d.ts"
+        },
+        {
+          "path": "elements/logo.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/logo.js"
+        },
+        {
+          "path": "elements/logo.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/logo.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-site-footer",
+        "tags": [
+          "tn-site-footer"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/site-footer.js",
+          "elements/logo.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "site-header",
+      "type": "registry:item",
+      "title": "Site header",
+      "description": "The site header with the logo, menus, links and a button.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/elements/button.json",
+        "https://trynearby-ds.agencidev.com/r/elements/logo.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/site-header.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/site-header.js"
+        },
+        {
+          "path": "elements/site-header.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/site-header.d.ts"
+        },
+        {
+          "path": "elements/logo.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/logo.js"
+        },
+        {
+          "path": "elements/logo.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/logo.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-site-header",
+        "tags": [
+          "tn-site-header"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/site-header.js",
+          "elements/logo.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "skeleton",
+      "type": "registry:item",
+      "title": "Skeleton",
+      "description": "Placeholder shapes shown while content loads.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/skeleton.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/skeleton.js"
+        },
+        {
+          "path": "elements/skeleton.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/skeleton.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-skeleton",
+        "tags": [
+          "tn-skeleton"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/skeleton.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "slider",
+      "type": "registry:item",
+      "title": "Slider",
+      "description": "A slider for picking a value in a range.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/slider.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/slider.js"
+        },
+        {
+          "path": "elements/slider.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/slider.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-slider",
+        "tags": [
+          "tn-slider"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/slider.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sonner",
+      "type": "registry:item",
+      "title": "Sonner",
+      "description": "Where toast notifications stack up.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/elements/button.json",
+        "https://trynearby-ds.agencidev.com/r/elements/toast.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/sonner.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/sonner.js"
+        },
+        {
+          "path": "elements/sonner.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/sonner.d.ts"
+        },
+        {
+          "path": "elements/toast.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/toast.js"
+        },
+        {
+          "path": "elements/toast.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/toast.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-sonner",
+        "tags": [
+          "tn-sonner"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/sonner.js",
+          "elements/toast.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "spinner",
+      "type": "registry:item",
+      "title": "Spinner",
+      "description": "A loading spinner.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/spinner.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/spinner.js"
+        },
+        {
+          "path": "elements/spinner.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/spinner.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-spinner",
+        "tags": [
+          "tn-spinner"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/spinner.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "stats",
+      "type": "registry:item",
+      "title": "Stats",
+      "description": "A row of numbers with labels.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/elements/flip-counter.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/stats.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/stats.js"
+        },
+        {
+          "path": "elements/stats.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/stats.d.ts"
+        },
+        {
+          "path": "elements/flip-counter.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/flip-counter.js"
+        },
+        {
+          "path": "elements/flip-counter.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/flip-counter.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-stats",
+        "tags": [
+          "tn-stats"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/stats.js",
+          "elements/flip-counter.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "steps",
+      "type": "registry:item",
+      "title": "Steps",
+      "description": "How it works, as numbered steps with illustrations.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/steps.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/steps.js"
+        },
+        {
+          "path": "elements/steps.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/steps.d.ts"
+        },
+        {
+          "path": "elements/section-head.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/section-head.js"
+        },
+        {
+          "path": "elements/section-head.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/section-head.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-steps",
+        "tags": [
+          "tn-steps"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/steps.js",
+          "elements/section-head.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "story-cards",
+      "type": "registry:item",
+      "title": "Story cards",
+      "description": "Customer result cards with a photo, name, quote and numbers.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/story-cards.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/story-cards.js"
+        },
+        {
+          "path": "elements/story-cards.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/story-cards.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-story-cards",
+        "tags": [
+          "tn-story-cards"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/story-cards.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "switch",
+      "type": "registry:item",
+      "title": "Switch",
+      "description": "An on/off switch.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/switch.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/switch.js"
+        },
+        {
+          "path": "elements/switch.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/switch.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-switch",
+        "tags": [
+          "tn-switch"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/switch.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "table",
+      "type": "registry:item",
+      "title": "Table",
+      "description": "A table for rows of data.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/table.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/table.js"
+        },
+        {
+          "path": "elements/table.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/table.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-table",
+        "tags": [
+          "tn-table"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/table.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tabs",
+      "type": "registry:item",
+      "title": "Tabs",
+      "description": "Tabs for switching between views.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/tabs.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/tabs.js"
+        },
+        {
+          "path": "elements/tabs.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/tabs.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-tabs",
+        "tags": [
+          "tn-tabs"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/tabs.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "textarea",
+      "type": "registry:item",
+      "title": "Textarea",
+      "description": "A multi-line text field.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/textarea.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/textarea.js"
+        },
+        {
+          "path": "elements/textarea.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/textarea.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-textarea",
+        "tags": [
+          "tn-textarea"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/textarea.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "toast",
+      "type": "registry:item",
+      "title": "Toast",
+      "description": "A short notification that appears and goes away.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trynearby-ds.agencidev.com/r/elements/button.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/toast.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/toast.js"
+        },
+        {
+          "path": "elements/toast.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/toast.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-toast",
+        "tags": [
+          "tn-toast"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/toast.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "toggle-group",
+      "type": "registry:item",
+      "title": "Toggle Group",
+      "description": "A set of buttons where one or more stay pressed.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/toggle-group.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/toggle-group.js"
+        },
+        {
+          "path": "elements/toggle-group.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/toggle-group.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-toggle-group",
+        "tags": [
+          "tn-toggle-group"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/toggle-group.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "toggle",
+      "type": "registry:item",
+      "title": "Toggle",
+      "description": "A button that stays pressed when on.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/toggle.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/toggle.js"
+        },
+        {
+          "path": "elements/toggle.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/toggle.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-toggle",
+        "tags": [
+          "tn-toggle"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/toggle.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tooltip",
+      "type": "registry:item",
+      "title": "Tooltip",
+      "description": "A short label that appears on hover, for icon buttons.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/tooltip.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/tooltip.js"
+        },
+        {
+          "path": "elements/tooltip.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/tooltip.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-tooltip",
+        "tags": [
+          "tn-tooltip"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/tooltip.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "typography",
+      "type": "registry:item",
+      "title": "Typography",
+      "description": "The text styles: headings, body, labels and code.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/text.js",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/text.js"
+        },
+        {
+          "path": "elements/text.d.ts",
+          "type": "registry:file",
+          "target": "public/trynearby-ds/elements/text.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "tn-text",
+        "tags": [
+          "tn-text"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/text.js"
+        ]
+      }
+    }
+  ]
+}
